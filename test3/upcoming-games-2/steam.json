@@ -1,7 +1,7 @@
 {
   "source": "Steam store (IStoreQueryService/Query)",
   "month": "2026-11",
-  "updated": "2026-11-28T17:02:13.980Z",
+  "updated": "2026-11-28T22:53:56.648Z",
   "games": [
     {
       "appid": 4262460,
@@ -59,17 +59,6 @@
       "rank": 5
     },
     {
-      "appid": 3509380,
-      "title": "GrimKeep",
-      "date": "2026-11-30",
-      "platforms": [
-        "pc"
-      ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3509380/1705a792055eb2273704e643bad4dc895fdeb2ea/library_capsule_2x.jpg?t=1795776351",
-      "url": "https://store.steampowered.com/app/3509380/",
-      "rank": 6
-    },
-    {
       "appid": 4653750,
       "title": "The Brave Few",
       "date": "2026-11-30",
@@ -78,6 +67,17 @@
       ],
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4653750/074c886c03a2a8257af4bceb04c49b6a90a60414/library_capsule_2x.jpg?t=1795816227",
       "url": "https://store.steampowered.com/app/4653750/",
+      "rank": 6
+    },
+    {
+      "appid": 3509380,
+      "title": "GrimKeep",
+      "date": "2026-11-30",
+      "platforms": [
+        "pc"
+      ],
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3509380/1705a792055eb2273704e643bad4dc895fdeb2ea/library_capsule_2x.jpg?t=1795776351",
+      "url": "https://store.steampowered.com/app/3509380/",
       "rank": 7
     }
   ]

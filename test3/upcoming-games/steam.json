@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-11",
-  "updated": "2026-11-28T17:02:50.684Z",
+  "updated": "2026-11-28T22:54:10.124Z",
   "games": [
     {
       "appid": 4262460,
@@ -147,25 +147,6 @@
       "rank": 7
     },
     {
-      "appid": 3509380,
-      "title": "GrimKeep",
-      "date": "2026-11-30",
-      "platforms": [
-        "pc",
-        "mac"
-      ],
-      "players": [
-        "single"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": true,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3509380/1705a792055eb2273704e643bad4dc895fdeb2ea/library_capsule_2x.jpg?t=1795776351",
-      "url": "https://store.steampowered.com/app/3509380/",
-      "rank": 8
-    },
-    {
       "appid": 4653750,
       "title": "The Brave Few",
       "date": "2026-11-30",
@@ -180,9 +161,28 @@
       "arabic": false,
       "dlc": false,
       "gamePass": false,
-      "hot": false,
+      "hot": true,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4653750/074c886c03a2a8257af4bceb04c49b6a90a60414/library_capsule_2x.jpg?t=1795816227",
       "url": "https://store.steampowered.com/app/4653750/",
+      "rank": 8
+    },
+    {
+      "appid": 3509380,
+      "title": "GrimKeep",
+      "date": "2026-11-30",
+      "platforms": [
+        "pc",
+        "mac"
+      ],
+      "players": [
+        "single"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3509380/1705a792055eb2273704e643bad4dc895fdeb2ea/library_capsule_2x.jpg?t=1795776351",
+      "url": "https://store.steampowered.com/app/3509380/",
       "rank": 9
     },
     {
