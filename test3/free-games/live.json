@@ -2,7 +2,7 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-11-29T03:51:16.490Z",
+  "updated": "2026-11-29T21:52:12.497Z",
   "items": [
     {
       "id": "gp-3860",
@@ -38,6 +38,24 @@
       "image": "https://www.gamerpower.com/offers/1b/64cd77c7ac5fe.jpg",
       "url": "https://www.gamerpower.com/open/boots-quest-dx-itch-io-giveaway",
       "published": 1785499825000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3865",
+      "title": "OUTBREAK BREAKER",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "itch.io",
+      "until": 1796255940000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 399
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b0c6dc1bd9f4.jpg",
+      "url": "https://www.gamerpower.com/open/outbreak-breaker-itch-io-giveaway",
+      "published": 1795958641000,
       "source": "gamerpower"
     },
     {

@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-11",
-  "updated": "2026-11-29T13:38:49.998Z",
+  "updated": "2026-11-29T21:52:40.454Z",
   "games": [
     {
       "appid": 4262460,
@@ -199,7 +199,7 @@
       "dlc": false,
       "gamePass": false,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4264000/bf36c41eb3f735da45c5d83a8e37abe8a0637219/library_capsule_2x.jpg?t=1795953814",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4264000/bf36c41eb3f735da45c5d83a8e37abe8a0637219/library_capsule_2x.jpg?t=1795984434",
       "url": "https://store.steampowered.com/app/4264000/",
       "rank": 10
     },
@@ -224,23 +224,23 @@
       "rank": 11
     },
     {
-      "appid": 3446770,
-      "title": "Sakura Arms ~Radiant Duels~ ",
-      "date": "2026-11-29",
+      "appid": 3296990,
+      "title": "Fearwoods",
+      "date": "2026-11-30",
       "platforms": [
-        "pc",
-        "mac"
+        "pc"
       ],
       "players": [
         "single",
-        "multi"
+        "multi",
+        "coop"
       ],
-      "arabic": false,
+      "arabic": true,
       "dlc": false,
       "gamePass": false,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3446770/78ccb3ba904ec29cbef5f2c5dd8f0cc77c3bf091/library_capsule_2x.jpg?t=1795420926",
-      "url": "https://store.steampowered.com/app/3446770/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3296990/e99dc3d2b1648713805d42804185cfc8aba1336c/library_capsule_2x.jpg?t=1795786092",
+      "url": "https://store.steampowered.com/app/3296990/",
       "rank": 12
     }
   ],
