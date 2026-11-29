@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-11",
-  "updated": "2026-11-28T22:54:10.124Z",
+  "updated": "2026-11-29T13:38:49.998Z",
   "games": [
     {
       "appid": 4262460,
@@ -142,7 +142,7 @@
       "dlc": false,
       "gamePass": false,
       "hot": true,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5189950/24f629103ab4874c79f1daff305045a034a77a09/library_capsule_2x.jpg?t=1794891439",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5189950/24f629103ab4874c79f1daff305045a034a77a09/library_capsule_2x.jpg?t=1795937676",
       "url": "https://store.steampowered.com/app/5189950/",
       "rank": 7
     },
@@ -199,7 +199,7 @@
       "dlc": false,
       "gamePass": false,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4264000/bf36c41eb3f735da45c5d83a8e37abe8a0637219/library_capsule_2x.jpg?t=1795806282",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4264000/bf36c41eb3f735da45c5d83a8e37abe8a0637219/library_capsule_2x.jpg?t=1795953814",
       "url": "https://store.steampowered.com/app/4264000/",
       "rank": 10
     },
