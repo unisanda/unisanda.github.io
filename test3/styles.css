@@ -1081,68 +1081,68 @@ html[lang="ar"] .sr-name { line-height: 1.35; }
 }
 
 /* ==========================================================
-   Bitmoji peeking over the first tile + About me panel
+   Bitmoji behind a bar above the footer + About me panel
    ========================================================== */
 
-.links { position: relative; }
-
-.peeker {
-  --pw: 80px;                  /* character width */
-  position: absolute;
-  z-index: 3;
-  width: var(--pw);
-  height: calc(var(--pw) * 1.405);
+.meet {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(30px, 6vh, 56px);
+}
+.meet-btn {
+  --mw: 92px;                  /* character width */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 0;
   border: 0;
   background: none;
+  color: inherit;
   cursor: pointer;
-  pointer-events: none;        /* only the visible character reacts */
   -webkit-tap-highlight-color: transparent;
-  opacity: 0;
-  transition: opacity .4s ease;
 }
-.peeker.is-placed { opacity: 1; }
-
-/* the window clips the character at the tile's top edge */
-.peeker-win {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: 0 0 4px 4px;
-}
-.peeker-img {
+/* the window above the bar: short while hiding, tall when it comes out,
+   so the bar and footer move down and nothing above is covered */
+.meet-stage {
+  position: relative;
   display: block;
-  width: 100%;
+  width: min(320px, 82vw);
+  height: calc(var(--mw) * .42);
+  /* hide only below the bar's top edge; the sides stay open for the bubble */
+  clip-path: inset(-200px -200px 0 -200px);
+  transition: height .6s cubic-bezier(.2, 1.25, .4, 1);
+}
+.meet-img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--mw);
   height: auto;
-  pointer-events: auto;
+  transform: translate(-50%, 58%);
+  transition: transform .6s cubic-bezier(.2, 1.35, .4, 1);
+  animation: peek-bob 4.8s ease-in-out 1s infinite;
   user-select: none;
   -webkit-user-drag: none;
-  /* hidden: only the cap and eyes show above the edge */
-  transform: translateY(60%);
-  transition: transform .55s cubic-bezier(.2, 1.45, .4, 1);
-  animation: peek-bob 4.8s ease-in-out 1s infinite;
 }
 @keyframes peek-bob {
   0%, 70%, 100% { translate: 0 0; }
-  78%           { translate: 0 -7px; }
+  78%           { translate: 0 -6px; }
   86%           { translate: 0 0; }
-  92%           { translate: 0 -4px; }
+  92%           { translate: 0 -3px; }
 }
+.meet.is-out .meet-stage,
+.meet-btn:hover .meet-stage,
+.meet-btn:focus-visible .meet-stage { height: calc(var(--mw) * 1.36); }
+.meet.is-out .meet-img,
+.meet-btn:hover .meet-img,
+.meet-btn:focus-visible .meet-img { transform: translate(-50%, 4%); animation-play-state: paused; }
 
-/* pops out on hover, keyboard focus, or the occasional tease */
-.peeker:hover .peeker-img,
-.peeker:focus-visible .peeker-img,
-.peeker.is-up .peeker-img {
-  transform: translateY(10%);
-  animation-play-state: paused;
-}
-
-.peeker-bubble {
+/* speech bubble beside the head */
+.meet-bubble {
   position: absolute;
-  top: 16%;
-  /* beside the head, on the side facing the middle of the page */
-  inset-inline-end: calc(100% + 10px);
-  z-index: 1;
+  top: 10%;
+  inset-inline-start: calc(50% + var(--mw) / 2 + 6px);
   padding: 7px 14px 6px;
   border-radius: 999px;
   background: var(--ink);
@@ -1152,41 +1152,55 @@ html[lang="ar"] .sr-name { line-height: 1.35; }
   letter-spacing: .03em;
   text-transform: uppercase;
   white-space: nowrap;
-  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .6);
-  pointer-events: auto;
   opacity: 0;
   transform: scale(.6);
   transition: opacity .25s ease, transform .45s cubic-bezier(.2, 1.5, .4, 1);
 }
-/* the bubble's little tail */
-.peeker-bubble::after {
+html[dir="rtl"] .meet-bubble { inset-inline-start: auto; inset-inline-end: calc(50% + var(--mw) / 2 + 6px); }
+.meet-bubble::after {
   content: "";
   position: absolute;
   top: 50%;
-  inset-inline-end: -13px;
+  inset-inline-start: -12px;
   border: 7px solid transparent;
-  border-inline-start-color: var(--ink);
+  border-inline-end-color: var(--ink);
   transform: translateY(-50%);
 }
-.peeker:hover .peeker-bubble,
-.peeker:focus-visible .peeker-bubble,
-.peeker.is-up .peeker-bubble {
-  opacity: 1;
-  transform: none;
-  transition-delay: .12s;
+html[dir="rtl"] .meet-bubble::after { inset-inline-start: auto; inset-inline-end: -12px; border-inline-end-color: transparent; border-inline-start-color: var(--ink); }
+.meet.is-out .meet-bubble,
+.meet-btn:hover .meet-bubble,
+.meet-btn:focus-visible .meet-bubble { opacity: 1; transform: none; transition-delay: .25s; }
+html[lang="ar"] .meet-bubble { font-size: 16px; line-height: 1.3; padding: 5px 14px 4px; }
+
+/* the bar it hides behind */
+.meet-bar {
+  position: relative;
+  display: block;
+  width: min(320px, 82vw);
+  height: 46px;
+  margin-top: -2px;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 50%),
+    linear-gradient(160deg, #7a3442, #4a1822);
+  box-shadow: 0 16px 30px -16px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .2);
+  transition: transform .35s var(--ease);
 }
-html[lang="ar"] .peeker-bubble { font-size: 16px; line-height: 1.3; padding: 5px 14px 4px; }
-.peeker:focus-visible { outline: none; }
-.peeker:focus-visible .peeker-win { outline: 3px solid var(--ink); outline-offset: 2px; }
+:root[data-theme="paper"] .meet-bar { border-color: rgba(90, 37, 48, .2); }
+.meet-btn:hover .meet-bar { transform: translateY(1px); }
+.meet-btn:focus-visible { outline: none; }
+.meet-btn:focus-visible .meet-bar { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 @media (max-width: 640px) {
-  .peeker { --pw: 64px; }
-  .peeker-bubble { font-size: 12px; padding: 6px 11px 5px; }
-  html[lang="ar"] .peeker-bubble { font-size: 13px; padding: 4px 11px 3px; }
+  .meet-btn { --mw: 78px; }
+  .meet-bubble { font-size: 13px; padding: 6px 11px 5px; }
+  html[lang="ar"] .meet-bubble { font-size: 14px; padding: 4px 11px 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .peeker-img { animation: none; transition-duration: .01s; }
+  .meet-img { animation: none; }
+  .meet-stage, .meet-img { transition-duration: .01s; }
 }
 
 /* ---------- the panel ---------- */
@@ -1489,7 +1503,7 @@ html[lang="ar"] .ab-intro, html[lang="ar"] .ab-goal p { font-size: 16px; }
    Logo in the top corner + lightning that reaches the buttons
    ========================================================== */
 
-.page { padding-top: 168px; }   /* room for the top bar and the peeking Bitmoji */
+.page { padding-top: 132px; }   /* room for the top bar and the pages menu */
 
 .brand {
   --logo-w: 74px;
@@ -1559,8 +1573,7 @@ html[lang="ar"] .ab-intro, html[lang="ar"] .ab-goal p { font-size: 16px; }
 }
 
 @media (max-width: 640px) {
-  .page { padding-top: 158px; }
-  .peeker-bubble { top: 0; }
+  .page { padding-top: 118px; }
   .brand { --logo-w: 60px; inset-inline-start: max(8px, env(safe-area-inset-left)); }
 }
 
@@ -1641,6 +1654,11 @@ a.page-sq:hover, .pages-more:hover { transform: translateY(-3px) rotate(-4deg); 
   animation: info-ping 5s ease-out 2s infinite;
 }
 .pages.is-open .pages-more::after { animation: none; }
+@keyframes info-ping {
+  0%   { opacity: .55; transform: scale(1); }
+  35%  { opacity: 0;   transform: scale(1.5); }
+  100% { opacity: 0;   transform: scale(1.5); }
+}
 
 /* the list */
 .pages-list {

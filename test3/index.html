@@ -177,11 +177,6 @@
     <section class="links" id="sec-links" aria-labelledby="links-title">
       <h1 class="visually-hidden" id="links-title" data-i18n="home.h1">Unisanda links</h1>
 
-      <!-- Bitmoji peeking over the first tile; opens the About me panel -->
-      <button class="peeker" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="aboutPanel" data-i18n-attr="aria-label:about.more" aria-label="More about me">
-        <span class="peeker-bubble" aria-hidden="true" data-i18n="about.more">More about me</span>
-        <span class="peeker-win"><img class="peeker-img" src="assets/bitmoji/mohd.webp" alt="" width="395" height="555" draggable="false"></span>
-      </button>
 
       <!-- the site's other pages, as small squares above the tiles; the arrow opens the full list -->
       <nav class="pages" id="pagesNav" data-i18n-attr="aria-label:explore" aria-label="Explore">
@@ -332,6 +327,17 @@
     </section>
 
   </main>
+
+  <!-- Bitmoji hiding behind a bar above the footer; opens the About me panel -->
+  <div class="meet" id="meet">
+    <button class="meet-btn" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="aboutPanel" data-i18n-attr="aria-label:about.more" aria-label="More about me">
+      <span class="meet-stage">
+        <img class="meet-img" src="assets/bitmoji/mohd.webp" alt="" width="395" height="555" draggable="false">
+        <span class="meet-bubble" aria-hidden="true" data-i18n="about.more">More about me</span>
+      </span>
+      <span class="meet-bar" aria-hidden="true"></span>
+    </button>
+  </div>
 
   <footer class="footer" data-i18n="footer">Made with love by Unisanda</footer>
 </div>
