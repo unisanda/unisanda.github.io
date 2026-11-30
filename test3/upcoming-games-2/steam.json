@@ -1,7 +1,7 @@
 {
   "source": "Steam store (IStoreQueryService/Query)",
   "month": "2026-11",
-  "updated": "2026-11-30T03:35:43.183Z",
+  "updated": "2026-11-30T15:53:30.055Z",
   "games": [
     {
       "appid": 4262460,
@@ -48,37 +48,15 @@
       "rank": 4
     },
     {
-      "appid": 4653750,
-      "title": "The Brave Few",
+      "appid": 4388690,
+      "title": "Poor Samantha: An Agoraphobic Visual Novel",
       "date": "2026-11-30",
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4653750/074c886c03a2a8257af4bceb04c49b6a90a60414/library_capsule_2x.jpg?t=1795816227",
-      "url": "https://store.steampowered.com/app/4653750/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4388690/b17b2c4c073f4c8ab0e9d7840906cd13f73dbdc4/library_capsule_2x.jpg?t=1794857574",
+      "url": "https://store.steampowered.com/app/4388690/",
       "rank": 5
-    },
-    {
-      "appid": 3509380,
-      "title": "GrimKeep",
-      "date": "2026-11-30",
-      "platforms": [
-        "pc"
-      ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3509380/1705a792055eb2273704e643bad4dc895fdeb2ea/library_capsule_2x.jpg?t=1795776351",
-      "url": "https://store.steampowered.com/app/3509380/",
-      "rank": 6
-    },
-    {
-      "appid": 3296990,
-      "title": "Fearwoods",
-      "date": "2026-11-30",
-      "platforms": [
-        "pc"
-      ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3296990/e99dc3d2b1648713805d42804185cfc8aba1336c/library_capsule_2x.jpg?t=1795786092",
-      "url": "https://store.steampowered.com/app/3296990/",
-      "rank": 7
     }
   ]
 }

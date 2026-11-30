@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-11",
-  "updated": "2026-11-30T03:37:15.033Z",
+  "updated": "2026-11-30T15:53:45.902Z",
   "games": [
     {
       "appid": 4262460,
@@ -104,70 +104,12 @@
       "rank": 5
     },
     {
-      "appid": 3218230,
-      "title": "ArcheAge Chronicles",
-      "date": "2026-11-03",
-      "platforms": [
-        "pc",
-        "xbox"
-      ],
-      "players": [
-        "multi",
-        "coop"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3218230/library_600x900_2x.jpg?t=1795588110",
-      "url": "https://store.steampowered.com/app/3218230/",
-      "rank": 6
-    },
-    {
-      "appid": 4653750,
-      "title": "The Brave Few",
-      "date": "2026-11-30",
-      "platforms": [
-        "pc"
-      ],
-      "players": [
-        "single",
-        "multi",
-        "coop"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": true,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4653750/074c886c03a2a8257af4bceb04c49b6a90a60414/library_capsule_2x.jpg?t=1795816227",
-      "url": "https://store.steampowered.com/app/4653750/",
-      "rank": 7
-    },
-    {
-      "appid": 3509380,
-      "title": "GrimKeep",
-      "date": "2026-11-30",
+      "appid": 5527800,
+      "title": "No Asteroids",
+      "date": "2026-11-24",
       "platforms": [
         "pc",
         "mac"
-      ],
-      "players": [
-        "single"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": true,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3509380/1705a792055eb2273704e643bad4dc895fdeb2ea/library_capsule_2x.jpg?t=1795776351",
-      "url": "https://store.steampowered.com/app/3509380/",
-      "rank": 8
-    },
-    {
-      "appid": 3296990,
-      "title": "Fearwoods",
-      "date": "2026-11-30",
-      "platforms": [
-        "pc"
       ],
       "players": [
         "single",
@@ -178,13 +120,33 @@
       "dlc": false,
       "gamePass": false,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3296990/e99dc3d2b1648713805d42804185cfc8aba1336c/library_capsule_2x.jpg?t=1795786092",
-      "url": "https://store.steampowered.com/app/3296990/",
-      "rank": 9
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5527800/29ca457efc35b4fdaa5d6586fe3de0156df55d03/library_capsule_2x.jpg?t=1795785016",
+      "url": "https://store.steampowered.com/app/5527800/",
+      "rank": 6
     },
     {
-      "appid": 5347650,
-      "title": "Steel Umbrella",
+      "appid": 4388690,
+      "title": "Poor Samantha: An Agoraphobic Visual Novel",
+      "date": "2026-11-30",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "single",
+        "multi",
+        "coop"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": true,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4388690/b17b2c4c073f4c8ab0e9d7840906cd13f73dbdc4/library_capsule_2x.jpg?t=1794857574",
+      "url": "https://store.steampowered.com/app/4388690/",
+      "rank": 7
+    },
+    {
+      "appid": 5073430,
+      "title": "Worm Capitalist",
       "date": "2026-11-30",
       "platforms": [
         "pc"
@@ -195,47 +157,10 @@
       "arabic": false,
       "dlc": false,
       "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5347650/eec60555af3f65d4ea05d8a457d0fb130a11bd2d/library_capsule_2x.jpg?t=1795382352",
-      "url": "https://store.steampowered.com/app/5347650/",
-      "rank": 10
-    },
-    {
-      "appid": 4567020,
-      "title": "AMEN: The Quiet Exodus",
-      "date": "2026-11-30",
-      "platforms": [
-        "pc",
-        "mac"
-      ],
-      "players": [
-        "single"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4567020/5db6363c366c12979268ac9c8611adde2856c50d/library_capsule_2x.jpg?t=1795632207",
-      "url": "https://store.steampowered.com/app/4567020/",
-      "rank": 11
-    },
-    {
-      "appid": 4422260,
-      "title": "Hakoniwa Electric",
-      "date": "2026-11-30",
-      "platforms": [
-        "pc"
-      ],
-      "players": [
-        "single"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4422260/f6db104be35dad33f3005e55963470bec44600ac/library_capsule_2x.jpg?t=1794968736",
-      "url": "https://store.steampowered.com/app/4422260/",
-      "rank": 12
+      "hot": true,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5073430/2b52fbd365280a01a0f3ec33390eda3124326ed8/library_capsule_2x.jpg?t=1796050858",
+      "url": "https://store.steampowered.com/app/5073430/",
+      "rank": 8
     }
   ],
   "gamePassTitles": [
