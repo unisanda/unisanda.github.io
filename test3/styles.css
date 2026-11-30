@@ -193,6 +193,7 @@ body {
 /* soft storm light behind the logo */
 .logo-glow {
   position: absolute;
+  pointer-events: none;
   inset: -34%;
   border-radius: 50%;
   background:
@@ -207,6 +208,7 @@ body {
   width: 230%;
   height: 230%;
   overflow: visible;
+  pointer-events: none;   /* never block the page squares under the logo */
   filter: drop-shadow(0 0 5px rgba(var(--glow), .95));
 }
 .bolt {
@@ -1503,7 +1505,7 @@ html[lang="ar"] .ab-intro, html[lang="ar"] .ab-goal p { font-size: 16px; }
    Logo in the top corner + lightning that reaches the buttons
    ========================================================== */
 
-.page { padding-top: 132px; }   /* room for the top bar and the pages menu */
+.page { padding-top: 142px; }   /* room for the top bar and the pages menu */
 
 .brand {
   --logo-w: 74px;
@@ -1595,6 +1597,7 @@ html[lang="ar"] .ab-intro, html[lang="ar"] .ab-goal p { font-size: 16px; }
   margin-bottom: 0;
 }
 /* the nav sits in the band above the first tile */
+.links { position: relative; }
 .links > .pages { bottom: auto; top: -60px; }
 
 .pages-row {

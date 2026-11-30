@@ -1,6 +1,6 @@
 /*
   Lightning from the corner logo.
-  When the visitor points at (or taps) a link tile, a page card or one of
+  When the visitor points at (or taps) a page square or one of
   the top buttons, a jagged bolt jumps from the logo to it, the logo
   flashes and the target glows for a moment. Clicking the logo scrolls
   back to the top.
@@ -91,7 +91,7 @@
     setTimeout(function () { target.classList.remove('is-struck'); }, 520);
   }
 
-  var SELECTOR = '.tile, a.page-sq, .pages-more, .pl-item, .theme-toggle, .search-toggle, .lang-switch';
+  var SELECTOR = 'a.page-sq, .pages-more, .pl-item, .theme-toggle, .search-toggle, .lang-switch';
   document.querySelectorAll(SELECTOR).forEach(function (el) {
     el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') strike(el); });
     el.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') strike(el); });
