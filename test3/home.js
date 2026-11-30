@@ -14,6 +14,9 @@
   /* ---------- 1. section rail ---------- */
 
   var rail = document.getElementById('sectionRail');
+  // the rail is switched off for now (hidden in index.html); remove
+  // `hidden` from #sectionRail and .rail-handle to bring it back
+  if (rail && !rail.hidden) (function () {
   var btns = Array.prototype.slice.call(rail.querySelectorAll('.rail-btn'));
   var sections = btns.map(function (b) { return document.getElementById(b.dataset.target); });
 
@@ -77,6 +80,35 @@
   rail.addEventListener('pointerleave', function () { hovering = false; show(); });
   rail.addEventListener('focusin', show);
   rail.addEventListener('focusout', show);
+  })();
+
+  /* ---------- pages menu: squares + list that opens downward ---------- */
+
+  var more = document.getElementById('pagesMore');
+  var list = document.getElementById('pagesList');
+  var nav = document.getElementById('pagesNav');
+  function setOpen(open) {
+    more.setAttribute('aria-expanded', open ? 'true' : 'false');
+    nav.classList.toggle('is-open', open);
+    var k = open ? 'pages.less' : 'pages.more';
+    more.setAttribute('aria-label', I.t(k));
+    more.title = I.t(k);
+    if (open) {
+      list.hidden = false;
+      requestAnimationFrame(function () { list.classList.add('is-open'); });
+    } else {
+      list.classList.remove('is-open');
+      setTimeout(function () { if (!nav.classList.contains('is-open')) list.hidden = true; }, reduceMotion.matches ? 0 : 280);
+    }
+  }
+  more.addEventListener('click', function () { setOpen(more.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', function (e) {
+    if (nav.classList.contains('is-open') && !nav.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); more.focus(); }
+  });
+  I.onChange(function () { setOpen(nav.classList.contains('is-open')); });
 
   /* ---------- 2. search ---------- */
 
@@ -111,8 +143,8 @@
         external: t.target === '_blank'
       });
     });
-    document.querySelectorAll('a.soon-card').forEach(function (a) {
-      list.push({ name: a.querySelector('.soon-label').textContent.trim(), sub: '', url: a.getAttribute('href'), external: false });
+    document.querySelectorAll('.pages-list a.pl-item').forEach(function (a) {
+      list.push({ name: a.querySelector('.pl-name').textContent.trim(), sub: '', url: a.getAttribute('href'), external: false });
     });
     return list;
   }

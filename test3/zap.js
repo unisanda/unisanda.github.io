@@ -91,7 +91,7 @@
     setTimeout(function () { target.classList.remove('is-struck'); }, 520);
   }
 
-  var SELECTOR = '.tile, a.soon-card, .theme-toggle, .search-toggle, .lang-switch';
+  var SELECTOR = '.tile, a.page-sq, .pages-more, .pl-item, .theme-toggle, .search-toggle, .lang-switch';
   document.querySelectorAll(SELECTOR).forEach(function (el) {
     el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') strike(el); });
     el.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') strike(el); });

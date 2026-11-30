@@ -41,6 +41,8 @@
     'rail.label': ['Page sections', 'أقسام الصفحة'],
     'about.open': ['About me', 'من أنا'],
     'brand.top': ['Back to top', 'العودة للأعلى'],
+    'pages.more': ['Show all pages', 'عرض كل الصفحات'],
+    'pages.less': ['Hide the list', 'إخفاء القائمة'],
     'about.more': ['More about me', 'معلومات عني'],
     'about.close': ['Close', 'إغلاق'],
     'about.kicker': ['About me', 'من أنا'],
