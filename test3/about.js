@@ -31,6 +31,8 @@
     if (!data) return;
     $('aboutName').textContent = data.name;
     $('aboutBrand').textContent = data.brand;
+    if (data.photo) $('aboutPhoto').src = data.photo;
+    $('aboutPhoto').alt = data.name;
     $('aboutRole').textContent = txt(data.role);
     $('aboutIntro').textContent = txt(data.intro);
     $('aboutGoal').textContent = txt(data.goal);
