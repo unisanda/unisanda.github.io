@@ -47,6 +47,7 @@
   <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="#fff" d="M9 8h7.5v8H9z"/><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.6 4h16.8A2.6 2.6 0 0 1 23 6.6v.5l-11 6.6L1 7.1v-.5A2.6 2.6 0 0 1 3.6 4zM1 9.4v8A2.6 2.6 0 0 0 3.6 20h16.8a2.6 2.6 0 0 0 2.6-2.6v-8l-10.5 6.3a1 1 0 0 1-1 0z"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.6c-.3 0-.6-.1-.8-.3C6.2 17 1 12.9 1 8.2 1 5.1 3.4 2.6 6.5 2.6c2 0 3.9 1 5.5 3 1.600-2 3.500-3 5.500-3C20.600 2.600 23 5.100 23 8.200c0 4.700-5.200 8.800-10.200 13.100-.200.200-.500.300-.800.300z"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M6 9.5l6 6 6-6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M7 1.5a1 1 0 0 1 1 1V4h8V2.500a1 1 0 1 1 2 0V4h1.400A2.600 2.600 0 0 1 22 6.600v12.800A2.600 2.600 0 0 1 19.400 22H4.600A2.600 2.600 0 0 1 2 19.400V6.600A2.600 2.600 0 0 1 4.600 4H6V2.500a1 1 0 0 1 1-1zM4 10v9.400c0 .300.300.600.600.600h14.800c.300 0 .600-.300.600-.600V10zm3.500 2.500h3v3h-3z"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><path d="M8 1.800c1.700 0 3.100 1 4 2.400.900-1.400 2.300-2.400 4-2.400a3.200 3.200 0 0 1 2.800 4.700H21a1.500 1.500 0 0 1 1.500 1.500v2A1.500 1.500 0 0 1 21 11.500h-8V6.500h-2v5H3A1.500 1.500 0 0 1 1.500 10V8A1.500 1.500 0 0 1 3 6.500h2.200A3.200 3.200 0 0 1 8 1.800zm0 2a1.200 1.200 0 0 0 0 2.400h2.700C10.300 4.900 9.300 3.800 8 3.800zm8 0c-1.300 0-2.300 1.100-2.700 2.400H16a1.200 1.200 0 0 0 0-2.400zM3 13.500h8v8.700H5.600A2.600 2.600 0 0 1 3 19.600zm10 0h8v6.100a2.600 2.600 0 0 1-2.600 2.600H13z"/></symbol>
@@ -135,7 +136,7 @@
   </div>
 </div>
 
-<nav class="section-rail" id="sectionRail" data-i18n-attr="aria-label:rail.label" aria-label="Page sections">
+<nav class="section-rail" id="sectionRail" hidden data-i18n-attr="aria-label:rail.label" aria-label="Page sections">
   <a class="rail-btn" href="#sec-links" data-target="sec-links">
     <svg aria-hidden="true"><use href="#i-link2"/></svg>
     <span class="rail-tip" data-i18n="rail.links">My links</span>
@@ -145,7 +146,7 @@
     <span class="rail-tip" data-i18n="explore">Explore</span>
   </a>
 </nav>
-<span class="rail-handle" aria-hidden="true"></span>
+<span class="rail-handle" aria-hidden="true" hidden></span>
 
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch background colour" title="Switch background colour" data-i18n-attr="aria-label:theme;title:theme">
   <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
@@ -181,6 +182,60 @@
         <span class="peeker-bubble" aria-hidden="true" data-i18n="about.more">More about me</span>
         <span class="peeker-win"><img class="peeker-img" src="assets/bitmoji/mohd.webp" alt="" width="395" height="555" draggable="false"></span>
       </button>
+
+      <!-- the site's other pages, as small squares above the tiles; the arrow opens the full list -->
+      <nav class="pages" id="pagesNav" data-i18n-attr="aria-label:explore" aria-label="Explore">
+        <ul class="pages-row">
+          <li><a class="page-sq" href="upcoming-games/" data-i18n-attr="aria-label:nav.upcoming;title:nav.upcoming" aria-label="Upcoming games of this month" title="Upcoming games of this month" style="--k:0">
+            <svg aria-hidden="true"><use href="#i-calendar"/></svg>
+          </a></li>
+          <li><a class="page-sq" href="free-games/" data-i18n-attr="aria-label:nav.free;title:nav.free" aria-label="Free games" title="Free games" style="--k:1">
+            <svg aria-hidden="true"><use href="#i-gift"/></svg>
+          </a></li>
+          <li><a class="page-sq" href="useful-apps/" data-i18n-attr="aria-label:nav.apps;title:nav.apps" aria-label="Useful apps" title="Useful apps" style="--k:2">
+            <svg aria-hidden="true"><use href="#i-apps"/></svg>
+          </a></li>
+          <li><a class="page-sq" href="accounts/" data-i18n-attr="aria-label:nav.accounts;title:nav.accounts" aria-label="Accounts worth following" title="Accounts worth following" style="--k:3">
+            <svg aria-hidden="true"><use href="#i-users"/></svg>
+          </a></li>
+          <li><span class="page-sq is-locked" role="img" aria-disabled="true" data-i18n-attr="aria-label:nav.reviews;title:nav.reviews" aria-label="My reviews" title="My reviews" style="--k:4">
+            <svg aria-hidden="true"><use href="#i-star"/></svg><svg class="sq-lock" aria-hidden="true"><use href="#i-lock"/></svg>
+          </span></li>
+          <li><button class="page-sq pages-more" id="pagesMore" type="button" aria-expanded="false" aria-controls="pagesList" data-i18n-attr="aria-label:pages.more;title:pages.more" aria-label="Show all pages" title="Show all pages">
+            <svg aria-hidden="true"><use href="#i-chev-down"/></svg>
+          </button></li>
+        </ul>
+        <div class="pages-list" id="pagesList" hidden>
+          <p class="pl-title" data-i18n="explore">Explore</p>
+          <ul>
+        <li><a class="pl-item" href="upcoming-games/">
+          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span>
+          <span class="pl-name" data-i18n="nav.upcoming">Upcoming games of this month</span>
+          <span class="pl-pill" data-i18n="pill.new">New</span>
+        </a></li>
+        <li><a class="pl-item" href="free-games/">
+          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></span>
+          <span class="pl-name" data-i18n="nav.free">Free games</span>
+          <span class="pl-pill" data-i18n="pill.new">New</span>
+        </a></li>
+        <li><a class="pl-item" href="useful-apps/">
+          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-apps"/></svg></span>
+          <span class="pl-name" data-i18n="nav.apps">Useful apps</span>
+          <span class="pl-pill" data-i18n="pill.new">New</span>
+        </a></li>
+        <li><a class="pl-item" href="accounts/">
+          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+          <span class="pl-name" data-i18n="nav.accounts">Accounts worth following</span>
+          <span class="pl-pill" data-i18n="pill.new">New</span>
+        </a></li>
+        <li><span class="pl-item is-locked" aria-disabled="true">
+          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+          <span class="pl-name" data-i18n="nav.reviews">My reviews</span>
+          <span class="pl-pill"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="pill.locked">Locked</span></span>
+        </span></li>
+          </ul>
+        </div>
+      </nav>
 
       <div class="grid">
 
@@ -276,37 +331,6 @@
       </div>
     </section>
 
-    <!-- Placeholder for the pages that will be added later -->
-    <section class="more" id="sec-explore" aria-labelledby="more-title">
-      <h2 class="section-title section-title--sm" id="more-title" data-i18n="explore">Explore</h2>
-      <div class="more-grid">
-        <a class="soon-card soon-card--live" href="upcoming-games/">
-          <svg class="soon-icon" aria-hidden="true"><use href="#i-calendar"/></svg>
-          <span class="soon-label" data-i18n="nav.upcoming">Upcoming games of this month</span>
-          <span class="soon-pill" data-i18n="pill.new">New</span>
-        </a>
-        <a class="soon-card soon-card--live" href="free-games/">
-          <svg class="soon-icon" aria-hidden="true"><use href="#i-gift"/></svg>
-          <span class="soon-label" data-i18n="nav.free">Free games</span>
-          <span class="soon-pill" data-i18n="pill.new">New</span>
-        </a>
-        <a class="soon-card soon-card--live" href="useful-apps/">
-          <svg class="soon-icon" aria-hidden="true"><use href="#i-apps"/></svg>
-          <span class="soon-label" data-i18n="nav.apps">Useful apps</span>
-          <span class="soon-pill" data-i18n="pill.new">New</span>
-        </a>
-        <a class="soon-card soon-card--live" href="accounts/">
-          <svg class="soon-icon" aria-hidden="true"><use href="#i-users"/></svg>
-          <span class="soon-label" data-i18n="nav.accounts">Accounts worth following</span>
-          <span class="soon-pill" data-i18n="pill.new">New</span>
-        </a>
-        <div class="soon-card soon-card--locked" aria-disabled="true" title="Coming soon" data-i18n-attr="title:soon">
-          <svg class="soon-icon" aria-hidden="true"><use href="#i-star"/></svg>
-          <span class="soon-label" data-i18n="nav.reviews">My reviews</span>
-          <span class="soon-pill"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="pill.locked">Locked</span></span>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer" data-i18n="footer">Made with love by Unisanda</footer>
