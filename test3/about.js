@@ -43,7 +43,7 @@
     (data.languages || []).forEach(function (l, k) {
       if (k) langs.appendChild(document.createTextNode(' · '));
       var b = document.createElement('b');
-      b.textContent = l;
+      b.textContent = txt(l);
       langs.appendChild(b);
     });
 

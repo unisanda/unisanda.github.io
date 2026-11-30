@@ -57,8 +57,22 @@
     }
   ],
   "languages": [
-    "EN",
-    "AR"
+    {
+      "en": "English",
+      "ar": "إنجليزي"
+    },
+    {
+      "en": "Arabic",
+      "ar": "عربي"
+    },
+    {
+      "en": "Sindhi",
+      "ar": "سندي"
+    },
+    {
+      "en": "Urdu",
+      "ar": "أردو"
+    }
   ],
   "flags": "🇸🇦 🇵🇰",
   "email": "mohd@unisanda.com",
