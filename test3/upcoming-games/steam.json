@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-11",
-  "updated": "2026-11-29T21:52:40.454Z",
+  "updated": "2026-11-30T03:37:15.033Z",
   "games": [
     {
       "appid": 4262460,
@@ -124,29 +124,6 @@
       "rank": 6
     },
     {
-      "appid": 5189950,
-      "title": "Winx Club - Moonlight Quest",
-      "date": "2026-11-29",
-      "platforms": [
-        "pc",
-        "ps",
-        "xbox",
-        "switch"
-      ],
-      "players": [
-        "single",
-        "multi",
-        "coop"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": true,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5189950/24f629103ab4874c79f1daff305045a034a77a09/library_capsule_2x.jpg?t=1795937676",
-      "url": "https://store.steampowered.com/app/5189950/",
-      "rank": 7
-    },
-    {
       "appid": 4653750,
       "title": "The Brave Few",
       "date": "2026-11-30",
@@ -164,7 +141,7 @@
       "hot": true,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4653750/074c886c03a2a8257af4bceb04c49b6a90a60414/library_capsule_2x.jpg?t=1795816227",
       "url": "https://store.steampowered.com/app/4653750/",
-      "rank": 8
+      "rank": 7
     },
     {
       "appid": 3509380,
@@ -180,48 +157,10 @@
       "arabic": false,
       "dlc": false,
       "gamePass": false,
-      "hot": false,
+      "hot": true,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3509380/1705a792055eb2273704e643bad4dc895fdeb2ea/library_capsule_2x.jpg?t=1795776351",
       "url": "https://store.steampowered.com/app/3509380/",
-      "rank": 9
-    },
-    {
-      "appid": 4264000,
-      "title": "Orion Blue",
-      "date": "2026-11-29",
-      "platforms": [
-        "pc"
-      ],
-      "players": [
-        "single"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4264000/bf36c41eb3f735da45c5d83a8e37abe8a0637219/library_capsule_2x.jpg?t=1795984434",
-      "url": "https://store.steampowered.com/app/4264000/",
-      "rank": 10
-    },
-    {
-      "appid": 4787480,
-      "title": "STATE Z",
-      "date": "2026-11-30",
-      "platforms": [
-        "pc"
-      ],
-      "players": [
-        "single",
-        "multi",
-        "coop"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4787480/f2eebee39039ec8e9a8be331e19254e873279484/library_capsule_2x.jpg?t=1794937930",
-      "url": "https://store.steampowered.com/app/4787480/",
-      "rank": 11
+      "rank": 8
     },
     {
       "appid": 3296990,
@@ -241,6 +180,61 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3296990/e99dc3d2b1648713805d42804185cfc8aba1336c/library_capsule_2x.jpg?t=1795786092",
       "url": "https://store.steampowered.com/app/3296990/",
+      "rank": 9
+    },
+    {
+      "appid": 5347650,
+      "title": "Steel Umbrella",
+      "date": "2026-11-30",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "single"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5347650/eec60555af3f65d4ea05d8a457d0fb130a11bd2d/library_capsule_2x.jpg?t=1795382352",
+      "url": "https://store.steampowered.com/app/5347650/",
+      "rank": 10
+    },
+    {
+      "appid": 4567020,
+      "title": "AMEN: The Quiet Exodus",
+      "date": "2026-11-30",
+      "platforms": [
+        "pc",
+        "mac"
+      ],
+      "players": [
+        "single"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4567020/5db6363c366c12979268ac9c8611adde2856c50d/library_capsule_2x.jpg?t=1795632207",
+      "url": "https://store.steampowered.com/app/4567020/",
+      "rank": 11
+    },
+    {
+      "appid": 4422260,
+      "title": "Hakoniwa Electric",
+      "date": "2026-11-30",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "single"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4422260/f6db104be35dad33f3005e55963470bec44600ac/library_capsule_2x.jpg?t=1794968736",
+      "url": "https://store.steampowered.com/app/4422260/",
       "rank": 12
     }
   ],
