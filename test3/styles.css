@@ -1292,12 +1292,12 @@ html[lang="ar"] .peeker-bubble { font-size: 16px; line-height: 1.3; padding: 5px
 }
 .ab-portrait img {
   width: clamp(150px, 20vw, 220px);
-  aspect-ratio: 1;
-  padding: 18px;
-  border: 2px solid rgba(255, 255, 255, .35);
+  height: auto;
+  aspect-ratio: 1;               /* the photo stays square, never squeezed */
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, .55);
   border-radius: 30px;
-  background: radial-gradient(circle at 50% 35%, #8a3a4b, #2c0e15);
-  image-rendering: pixelated;
+  background: #2c0e15;
   box-shadow: 0 18px 36px -16px rgba(0, 0, 0, .9);
   transform: rotate(-3deg);
   animation: portrait-float 6s ease-in-out infinite;
@@ -1445,7 +1445,7 @@ html[lang="ar"] .ab-intro, html[lang="ar"] .ab-goal p { font-size: 16px; }
   .ab-card { border-radius: 28px; }
   .ab-hero { grid-template-columns: 1fr; text-align: center; min-height: 0; }
   .ab-portrait { order: -1; }
-  .ab-portrait img { width: 140px; padding: 12px; border-radius: 24px; }
+  .ab-portrait img { width: 160px; border-radius: 24px; }
   .ab-intro { margin-inline: auto; }
   .ab-close { top: -14px; inset-inline-end: -6px; width: 48px; height: 48px; }
   .ab-strip { margin: 0; padding-inline-start: 16px; gap: 10px; }
