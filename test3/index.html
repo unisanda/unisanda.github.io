@@ -152,19 +152,25 @@
   <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
 </button>
 
+<a class="brand" id="brand" href="#" data-i18n-attr="aria-label:brand.top" aria-label="Back to top">
+  <span class="logo">
+    <span class="logo-glow" aria-hidden="true"></span>
+    <svg class="logo-bolts" viewBox="0 0 200 200" aria-hidden="true">
+      <polyline class="bolt bolt-a" points="136,66 148,58 144,50 160,40 157,33 168,26 166,18 178,10"/>
+      <polyline class="bolt bolt-b" points="52,120 38,124 42,132 24,140 28,147 15,153 18,160 4,166"/>
+      <polyline class="bolt bolt-c" points="150,128 162,134 158,141 175,149 171,156 183,162 180,170 194,178"/>
+      <polyline class="bolt bolt-d" points="70,58 60,46 66,42 54,28 60,24 48,8"/>
+      <polyline class="bolt bolt-e" points="104,160 98,172 106,176 96,188 104,192 98,200"/>
+      <polyline class="bolt bolt-f" points="150,96 166,92 164,84 182,82 180,74 198,72"/>
+    </svg>
+    <img src="assets/logo.png" width="161" height="161" alt="Unisanda">
+  </span>
+</a>
+
+<svg class="zap-layer" id="zapLayer" aria-hidden="true"></svg>
+
 <div class="page">
 
-  <header class="hero">
-    <div class="logo">
-      <span class="logo-glow" aria-hidden="true"></span>
-      <svg class="logo-bolts" viewBox="0 0 200 200" aria-hidden="true">
-        <polyline class="bolt bolt-a" points="136,66 148,58 144,50 160,40 157,33 168,26"/>
-        <polyline class="bolt bolt-b" points="52,120 38,124 42,132 24,140 28,147 15,153"/>
-        <polyline class="bolt bolt-c" points="150,128 162,134 158,141 175,149 171,156 183,162"/>
-      </svg>
-      <img src="assets/logo.png" width="161" height="161" alt="Unisanda logo">
-    </div>
-  </header>
 
   <main>
     <section class="links" id="sec-links" aria-labelledby="links-title">
@@ -178,15 +184,15 @@
 
       <div class="grid">
 
-        <a class="tile tile--wide tile--twitch" href="https://www.twitch.tv/unimohd" target="_blank" rel="noopener">
-          <svg class="tile-mark" aria-hidden="true"><use href="#i-twitch"/></svg>
+        <a class="tile tile--wide tile--donate" href="https://tip.dokan.sa/iimohd" target="_blank" rel="noopener">
+          <svg class="tile-mark" aria-hidden="true"><use href="#i-heart"/></svg>
           <span class="tile-top">
-            <svg class="tile-icon" aria-hidden="true"><use href="#i-twitch"/></svg>
+            <svg class="tile-icon" style="fill:url(#gold-grad)" aria-hidden="true"><use href="#i-heart"/></svg>
             <svg class="tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
           </span>
           <span class="tile-text">
-            <span class="tile-label">Twitch</span>
-            <span class="tile-sub" data-i18n="tile.twitch.sub">Live streams · /unimohd</span>
+            <span class="tile-label" data-i18n="tile.donate">Donate here</span>
+            <span class="tile-sub" data-i18n="tile.donate.sub">Support the stream</span>
           </span>
         </a>
 
@@ -245,7 +251,19 @@
           </span>
         </a>
 
-        <a class="tile tile--email" href="mailto:mohd@unisanda.com">
+        <a class="tile tile--twitch" href="https://www.twitch.tv/unimohd" target="_blank" rel="noopener">
+          <span class="tile-top">
+            <svg class="tile-icon" aria-hidden="true"><use href="#i-twitch"/></svg>
+            <svg class="tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </span>
+          <span class="tile-text">
+            <span class="tile-label">Twitch</span>
+            <span class="tile-sub" data-i18n="tile.twitch.sub">Live streams · /unimohd</span>
+          </span>
+        </a>
+
+        <a class="tile tile--wide tile--email" href="mailto:mohd@unisanda.com">
+          <svg class="tile-mark" aria-hidden="true"><use href="#i-mail"/></svg>
           <span class="tile-top">
             <svg class="tile-icon" aria-hidden="true"><use href="#i-mail"/></svg>
             <svg class="tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -255,19 +273,6 @@
             <span class="tile-sub">mohd@unisanda.com</span>
           </span>
         </a>
-
-        <a class="tile tile--wide tile--donate" href="https://tip.dokan.sa/iimohd" target="_blank" rel="noopener">
-          <svg class="tile-mark" aria-hidden="true"><use href="#i-heart"/></svg>
-          <span class="tile-top">
-            <svg class="tile-icon" style="fill:url(#gold-grad)" aria-hidden="true"><use href="#i-heart"/></svg>
-            <svg class="tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-          </span>
-          <span class="tile-text">
-            <span class="tile-label" data-i18n="tile.donate">Donate here</span>
-            <span class="tile-sub" data-i18n="tile.donate.sub">Support the stream</span>
-          </span>
-        </a>
-
       </div>
     </section>
 
@@ -312,5 +317,6 @@
 <script src="tile-waves.js"></script>
 <script src="home.js"></script>
 <script src="about.js"></script>
+<script src="zap.js"></script>
 </body>
 </html>
