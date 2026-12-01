@@ -2,15 +2,13 @@
 
 The monthly releases page, styled after Unisanda's monthly posts, opened from "Upcoming games of this month" on the links page. (The earlier 3D poster-ring version is kept as an archive at `/test3/upcoming-games-2/`.)
 
-- Top: the round month artwork (`hero-2026-11.webp`, cut out of the November post with a transparent background).
-- Below: one framed poster per game in date order (1st → end of month, same-day games by name). The date sits above each card, platform icons below. Badges on the poster: Arabic support (green ع = supported, red ع = not), single/multiplayer, a fire on the most anticipated games, and a DLC tag. Cards tilt slightly under the mouse; nothing scrolls on its own.
+- Top: the round month artwork (`hero-2026-12.webp`, cut out of the December post with a transparent background).
+- Below: one framed poster per game in date order (1st → end of month, same-day games by name). The date sits above each card, platform icons below (PlayStation, Xbox, PC, Switch, Mac/iOS, Android, and YouTube for award shows). Badges on the poster: Arabic support (green ع = supported, red ع = not), players (one person = single player, two people = co-op, a group of three = multiplayer), a fire on the most anticipated games, and a DLC or text tag such as "1.0". Award shows (`event: true`) have no Arabic or player badges. Cards tilt slightly under the mouse; nothing scrolls on its own.
 - English/Arabic and the background switch work as on the other pages.
 
-To make a new month, replace `hero` and the `games` list in `games.js` and add posters to `posters/` (2:3 works best).
+To make a new month, replace `month`, `hero` and the `games` list in `games.js` and add posters to `posters/` (2:3 works best).
 
-Posters: Steam library art for most games. Brotato: Primal Dread (a DLC with no portrait art on Steam), Kick (not found on Steam) and Grand Theft Auto VI are cropped from the November post.
-
-Release dates follow Steam where the game is listed there (checked 23 November 2026): Wilderdark moved from 3 to 10 November, and UnderMire was removed because Steam now lists it for December 2026.
+December 2026: games, dates, platforms and badges follow Unisanda's December posts. Posters are Steam library art, except Petit Planet, Silver Palace, Wonderfall (its Steam art says "Demo out now"), Cronos: Lazarus, Silksong: Sea of Sorrow, The Game Awards and Grand Game Awards, which are cut from the posts with their badges removed.
 
 ## Top Steam games (live)
 
