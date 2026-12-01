@@ -17,10 +17,13 @@
     pc: ['p-pc', 'PC'],
     ps: ['p-ps', 'PlayStation'],
     mac: ['p-mac', 'Mac'],
-    android: ['p-android', 'Android']
+    ios: ['p-mac', 'iOS'],
+    android: ['p-android', 'Android'],
+    youtube: ['p-youtube', 'YouTube']
   };
-  var PLAYERS = { single: 'pl-single', multi: 'pl-multi', coop: 'pl-multi' };
-  // one icon per kind: single and/or group (multiplayer and co-op share it)
+  // as in the posts: one person = single player, two people = co-op,
+  // a group of three = multiplayer
+  var PLAYERS = { single: 'pl-single', coop: 'pl-multi', multi: 'pl-group' };
   function players(g) {
     var out = [];
     (g.players && g.players.length ? g.players : ['single']).forEach(function (p) {
@@ -31,7 +34,7 @@
   }
 
   // same order as the social posts, whatever order the data uses
-  var ORDER = ['mac', 'switch', 'xbox', 'pc', 'ps', 'android'];
+  var ORDER = ['mac', 'ios', 'switch', 'xbox', 'pc', 'ps', 'android', 'youtube'];
   function platformOrder(list) {
     return (list || []).slice().sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); });
   }
@@ -101,12 +104,15 @@
         '<span class="g2-poster">' +
           '<img src="' + esc(g.poster) + '" alt="" loading="lazy" decoding="async">' +
           '<span class="g2-badges">' +
+            // events (award shows) have no language or player badges
+            (g.event ? '' :
             '<span class="g2-ar ' + (g.arabic ? 'is-yes' : 'is-no') + '" aria-hidden="true">ع</span>' +
             '<span class="g2-players">' + players(g).map(function (sym) {
               return '<svg class="g2-pl" aria-hidden="true"><use href="#' + sym + '"/></svg>';
-            }).join('') + '</span>' +
+            }).join('') + '</span>') +
             (g.gamePass ? '<span class="g2-gp"><svg aria-hidden="true"><use href="#p-xbox"/></svg></span>' : '') +
             (g.dlc ? '<span class="g2-dlc">DLC</span>' : '') +
+            (g.tag ? '<span class="g2-dlc">' + esc(g.tag) + '</span>' : '') +
           '</span>' +
         '</span>' +
         '<span class="g2-platforms">' + platformOrder(g.platforms).map(function (p) {
@@ -140,15 +146,16 @@
         ? I.fmtDate(d, { month: 'long' })
         : I.fmtDate(d, { month: 'short' }).replace('.', '').toUpperCase();
       var ar = li.querySelector('.g2-ar');
-      ar.title = I.t(g.arabic ? 'up2.arabic.yes' : 'up2.arabic.no');
+      if (ar) ar.title = I.t(g.arabic ? 'up2.arabic.yes' : 'up2.arabic.no');
       var gpEl = li.querySelector('.g2-gp');
       if (gpEl) gpEl.title = I.t('up2.gamepass');
       var hot = li.querySelector('.g2-hot');
       if (hot) hot.title = I.t('up2.hot');
       var card = li.querySelector('.g2-card');
       card.setAttribute('aria-label', g.title + ', ' + I.fmtDate(d, { day: 'numeric', month: 'long' }) + ', ' +
-        (g.platforms || []).map(function (p) { return (PLATFORM[p] || [0, p])[1]; }).join(', ') + ', ' +
-        I.t(g.arabic ? 'up2.arabic.yes' : 'up2.arabic.no') + (g.gamePass ? ', ' + I.t('up2.gamepass') : ''));
+        (g.platforms || []).map(function (p) { return (PLATFORM[p] || [0, p])[1]; }).join(', ') +
+        (g.event ? '' : ', ' + I.t(g.arabic ? 'up2.arabic.yes' : 'up2.arabic.no')) +
+        (g.gamePass ? ', ' + I.t('up2.gamepass') : ''));
     });
   }
 
