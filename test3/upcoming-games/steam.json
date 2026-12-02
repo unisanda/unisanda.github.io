@@ -1,8 +1,126 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-01T07:07:54.465Z",
+  "updated": "2026-12-02T04:48:21.890Z",
   "games": [
+    {
+      "appid": 3161310,
+      "title": "Hela: of Mice & Magic",
+      "date": "2026-12-01",
+      "platforms": [
+        "pc",
+        "ps",
+        "xbox",
+        "switch"
+      ],
+      "players": [
+        "single",
+        "multi",
+        "coop"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": true,
+      "hot": true,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3161310/92909bcec058fb2dfc1dbf17bfe806ca80e5f8b1/library_capsule_2x.jpg?t=1796185061",
+      "url": "https://store.steampowered.com/app/3161310/",
+      "rank": 1
+    },
+    {
+      "appid": 5279840,
+      "title": "SCRAPSCRAP",
+      "date": "2026-12-01",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "multi",
+        "coop"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": true,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5279840/ba610e0638e277f8cbf00eb425f49f579ede67d5/library_capsule_2x.jpg?t=1796141133",
+      "url": "https://store.steampowered.com/app/5279840/",
+      "rank": 2
+    },
+    {
+      "appid": 2849750,
+      "title": "KILLDOZER SIMULATOR",
+      "date": "2026-12-01",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "single"
+      ],
+      "arabic": true,
+      "dlc": false,
+      "gamePass": false,
+      "hot": true,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849750/0cb52655aa272d969e41269f56f430971f86b16a/library_capsule_2x.jpg?t=1796145890",
+      "url": "https://store.steampowered.com/app/2849750/",
+      "rank": 3
+    },
+    {
+      "appid": 2540650,
+      "title": "Keyframes",
+      "date": "2026-12-01",
+      "platforms": [
+        "pc",
+        "mac"
+      ],
+      "players": [
+        "single"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2540650/b9e8dc9f272a28b843766622d98cd685b725dd81/library_600x900_2x.jpg?t=1796142284",
+      "url": "https://store.steampowered.com/app/2540650/",
+      "rank": 4
+    },
+    {
+      "appid": 3891160,
+      "title": "CRYMELIGHT",
+      "date": "2026-12-01",
+      "platforms": [
+        "pc",
+        "ps",
+        "switch"
+      ],
+      "players": [
+        "single"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3891160/da8e29b5d41a014268fa4a7fc514be3129c81dbe/library_capsule_2x.jpg?t=1796128122",
+      "url": "https://store.steampowered.com/app/3891160/",
+      "rank": 5
+    },
+    {
+      "appid": 4414620,
+      "title": "Book Nook",
+      "date": "2026-12-01",
+      "platforms": [
+        "pc",
+        "mac"
+      ],
+      "players": [
+        "single"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4414620/e68933fb5c211ddb9e1ee2a908c8edc0b93decc7/library_capsule_2x.jpg?t=1796162462",
+      "url": "https://store.steampowered.com/app/4414620/",
+      "rank": 6
+    },
     {
       "appid": 4534960,
       "title": "Dear Passengers",
@@ -21,7 +139,7 @@
       "hot": true,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4534960/215c905ee667e229cfd21280a335f4f049333276/library_capsule_2x.jpg?t=1787132605",
       "url": "https://store.steampowered.com/app/4534960/",
-      "rank": 1
+      "rank": 7
     },
     {
       "appid": 2272360,
@@ -39,9 +157,9 @@
       "dlc": false,
       "gamePass": false,
       "hot": true,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/c7dfb77d135e6da1b8a392af39b4272c59b1162a/library_capsule_2x.jpg?t=1796054416",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/c7dfb77d135e6da1b8a392af39b4272c59b1162a/library_capsule_2x.jpg?t=1796146711",
       "url": "https://store.steampowered.com/app/2272360/",
-      "rank": 2
+      "rank": 8
     },
     {
       "appid": 4150720,
@@ -56,32 +174,10 @@
       "arabic": false,
       "dlc": false,
       "gamePass": false,
-      "hot": true,
+      "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/2115f81764d926edd8bf36ad837495c2adce1f10/library_capsule_2x.jpg?t=1795839072",
       "url": "https://store.steampowered.com/app/4150720/",
-      "rank": 3
-    },
-    {
-      "appid": 3161310,
-      "title": "Hela: of Mice & Magic",
-      "date": "2026-12-01",
-      "platforms": [
-        "pc",
-        "xbox",
-        "switch"
-      ],
-      "players": [
-        "single",
-        "multi",
-        "coop"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": true,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3161310/92909bcec058fb2dfc1dbf17bfe806ca80e5f8b1/library_capsule_2x.jpg?t=1796004328",
-      "url": "https://store.steampowered.com/app/3161310/",
-      "rank": 4
+      "rank": 9
     },
     {
       "appid": 1752080,
@@ -100,14 +196,15 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1752080/library_600x900_2x.jpg?t=1796028801",
       "url": "https://store.steampowered.com/app/1752080/",
-      "rank": 5
+      "rank": 10
     },
     {
-      "appid": 3126410,
-      "title": "Expedition: Into Darkness",
-      "date": "2026-12-31",
+      "appid": 5246700,
+      "title": "Defilade",
+      "date": "2026-12-15",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "players": [
         "single",
@@ -118,13 +215,34 @@
       "dlc": false,
       "gamePass": false,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3126410/73e55432210525639910e67c39a148f607381b93/library_capsule_2x.jpg?t=1794489444",
-      "url": "https://store.steampowered.com/app/3126410/",
-      "rank": 6
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5246700/97e21636c08765a32f7e97479aaab92393251d79/library_capsule_2x.jpg?t=1795706388",
+      "url": "https://store.steampowered.com/app/5246700/",
+      "rank": 11
+    },
+    {
+      "appid": 1209970,
+      "title": "Blind Descent",
+      "date": "2026-12-02",
+      "platforms": [
+        "pc",
+        "xbox"
+      ],
+      "players": [
+        "single",
+        "multi",
+        "coop"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1209970/8e4624dfb1dd6f870693bfb31ffac79852425e1d/library_600x900_2x.jpg?t=1795558080",
+      "url": "https://store.steampowered.com/app/1209970/",
+      "rank": 12
     }
   ],
   "gamePassTitles": [
-    "Gravhounds",
-    "Warhammer Survivors"
+    "Hela: of Mice & Magic",
+    "REPLACED"
   ]
 }
