@@ -70,6 +70,7 @@
     list.forEach(function (g) { var id = appidOf(g.url); if (id) ids[id] = 1; names[key(g.title)] = 1; });
     ((feed && feed.games) || []).forEach(function (g) {
       if (g.date.slice(0, 7) !== month || ids[g.appid] || names[key(g.title)]) return;
+      if ((data.hide || []).indexOf(g.appid) !== -1) return;
       list.push(g);
     });
     // day 1 → 30, then name for games on the same day

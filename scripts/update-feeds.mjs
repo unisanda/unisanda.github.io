@@ -52,6 +52,11 @@ const AVATAR_DIR = new URL('test3/accounts/avatars/', ROOT);
 const PICKS_RELEASED = 4;   // games already out this month
 const PICKS_UPCOMING = 3;   // games still to come this month
 const ADULT_DESCRIPTORS = new Set([3, 4]); // adult only sexual content, frequent nudity
+// games the site owner chose not to show (Steam app ids); the next game in
+// the list takes their place
+const SKIP_APPIDS = new Set([
+  2540650   // Keyframes
+]);
 
 const UA = 'unisanda-site-feeds/1.0 (+https://unisanda.com)';
 
@@ -116,6 +121,7 @@ async function pickSteam(sort, filters, month, pages, wanted) {
       const d = new Date(ts * 1000);
       if (monthKey(d) !== month) continue;
       if ((it.content_descriptorids || []).some((c) => ADULT_DESCRIPTORS.has(c))) continue;
+      if (SKIP_APPIDS.has(it.appid)) continue;
       const poster = assetUrl(it, ['library_capsule_2x', 'library_capsule']);
       if (!poster) continue;
       picks.push({

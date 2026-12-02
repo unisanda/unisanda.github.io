@@ -19,6 +19,8 @@
     poster     image in ./posters (2:3 works best)
     url        store or official page (optional)
 
+  hide       Steam app ids from steam.json that should never be shown
+
   The page also loads steam.json (refreshed hourly by a GitHub Action):
   the month's 12 most popular Steam games, with Arabic support, player
   modes and the consoles each one is also on. Games listed here win over
@@ -32,6 +34,8 @@
 window.UPCOMING2 = {
   month: '2026-12',
   hero: 'hero-2026-12.webp',
+  // Steam games never to show, even if the hourly feed picks them
+  hide: [2540650],   // Keyframes
   games: [
     { title: 'Hela: of Mice & Magic', date: '2026-12-01', platforms: ['ps', 'xbox', 'pc', 'switch'], players: ['single', 'coop'], arabic: false, poster: 'posters/hela.jpg', url: 'https://store.steampowered.com/app/3161310/' },
     { title: 'Blind Descent', date: '2026-12-02', platforms: ['pc'], players: ['single', 'coop'], arabic: false, poster: 'posters/blind-descent.jpg', url: 'https://store.steampowered.com/app/1209970/' },
