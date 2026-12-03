@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-02T04:48:21.890Z",
+  "updated": "2026-12-03T05:24:13.096Z",
   "games": [
     {
       "appid": 3161310,
@@ -22,7 +22,7 @@
       "dlc": false,
       "gamePass": true,
       "hot": true,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3161310/92909bcec058fb2dfc1dbf17bfe806ca80e5f8b1/library_capsule_2x.jpg?t=1796185061",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3161310/92909bcec058fb2dfc1dbf17bfe806ca80e5f8b1/library_capsule_2x.jpg?t=1796224442",
       "url": "https://store.steampowered.com/app/3161310/",
       "rank": 1
     },
@@ -31,7 +31,8 @@
       "title": "SCRAPSCRAP",
       "date": "2026-12-01",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox"
       ],
       "players": [
         "multi",
@@ -41,7 +42,7 @@
       "dlc": false,
       "gamePass": false,
       "hot": true,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5279840/ba610e0638e277f8cbf00eb425f49f579ede67d5/library_capsule_2x.jpg?t=1796141133",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5279840/7737cdbdf672c1fc14dbe7407c38e4439deecce2/library_capsule_2x.jpg?t=1796264987",
       "url": "https://store.steampowered.com/app/5279840/",
       "rank": 2
     },
@@ -79,9 +80,9 @@
       "dlc": false,
       "gamePass": false,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3891160/da8e29b5d41a014268fa4a7fc514be3129c81dbe/library_capsule_2x.jpg?t=1796128122",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3891160/da8e29b5d41a014268fa4a7fc514be3129c81dbe/library_capsule_2x.jpg?t=1796193178",
       "url": "https://store.steampowered.com/app/3891160/",
-      "rank": 5
+      "rank": 4
     },
     {
       "appid": 4414620,
@@ -98,8 +99,28 @@
       "dlc": false,
       "gamePass": false,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4414620/e68933fb5c211ddb9e1ee2a908c8edc0b93decc7/library_capsule_2x.jpg?t=1796162462",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4414620/e68933fb5c211ddb9e1ee2a908c8edc0b93decc7/library_capsule_2x.jpg?t=1796252262",
       "url": "https://store.steampowered.com/app/4414620/",
+      "rank": 5
+    },
+    {
+      "appid": 3601810,
+      "title": "Clear the Snow",
+      "date": "2026-12-01",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "single",
+        "multi",
+        "coop"
+      ],
+      "arabic": true,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3601810/aef61b2c2726264b1cd499be94b5f016239656db/library_capsule_2x.jpg?t=1796259620",
+      "url": "https://store.steampowered.com/app/3601810/",
       "rank": 6
     },
     {
@@ -201,9 +222,9 @@
       "rank": 11
     },
     {
-      "appid": 1209970,
-      "title": "Blind Descent",
-      "date": "2026-12-02",
+      "appid": 2870790,
+      "title": "Dumpster Gang",
+      "date": "2026-12-03",
       "platforms": [
         "pc",
         "xbox"
@@ -217,8 +238,8 @@
       "dlc": false,
       "gamePass": false,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1209970/8e4624dfb1dd6f870693bfb31ffac79852425e1d/library_600x900_2x.jpg?t=1795558080",
-      "url": "https://store.steampowered.com/app/1209970/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2870790/e369314d4800a6210b766c6ff60c5d53fb232df9/library_capsule_2x.jpg?t=1796039923",
+      "url": "https://store.steampowered.com/app/2870790/",
       "rank": 12
     }
   ],
