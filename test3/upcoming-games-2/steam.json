@@ -1,7 +1,7 @@
 {
   "source": "Steam store (IStoreQueryService/Query)",
   "month": "2026-12",
-  "updated": "2026-12-04T06:44:16.228Z",
+  "updated": "2026-12-04T16:09:56.521Z",
   "games": [
     {
       "appid": 2272360,
@@ -10,19 +10,19 @@
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/c7dfb77d135e6da1b8a392af39b4272c59b1162a/library_capsule_2x.jpg?t=1796317720",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/c7dfb77d135e6da1b8a392af39b4272c59b1162a/library_capsule_2x.jpg?t=1796390072",
       "url": "https://store.steampowered.com/app/2272360/",
       "rank": 1
     },
     {
-      "appid": 3681610,
-      "title": "DRAGON QUEST MONSTERS: The Withered World",
+      "appid": 1752080,
+      "title": "HUNGER",
       "date": "2026-12-03",
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3681610/d0f5e0517afa8452bf58113ffca8cdebc16fd58c/library_capsule_2x.jpg?t=1796317885",
-      "url": "https://store.steampowered.com/app/3681610/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1752080/library_600x900_2x.jpg?t=1796336786",
+      "url": "https://store.steampowered.com/app/1752080/",
       "rank": 2
     },
     {
@@ -32,19 +32,19 @@
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4084710/442a7a88ce56547b328c32a66b24f511f166f01e/library_capsule_2x.jpg?t=1796318152",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4084710/442a7a88ce56547b328c32a66b24f511f166f01e/library_capsule_2x.jpg?t=1796399528",
       "url": "https://store.steampowered.com/app/4084710/",
       "rank": 3
     },
     {
-      "appid": 3161310,
-      "title": "Hela: of Mice & Magic",
-      "date": "2026-12-01",
+      "appid": 3681610,
+      "title": "DRAGON QUEST MONSTERS: The Withered World",
+      "date": "2026-12-03",
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3161310/92909bcec058fb2dfc1dbf17bfe806ca80e5f8b1/library_capsule_2x.jpg?t=1796310992",
-      "url": "https://store.steampowered.com/app/3161310/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3681610/d0f5e0517afa8452bf58113ffca8cdebc16fd58c/library_capsule_2x.jpg?t=1796383469",
+      "url": "https://store.steampowered.com/app/3681610/",
       "rank": 4
     },
     {
