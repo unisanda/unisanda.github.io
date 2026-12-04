@@ -1,0 +1,297 @@
+/* ==========================================================
+   My games: currently playing, recently finished, favorites
+   Uses the tokens, wave background and theme switch from ../styles.css.
+   The cover styles (.mgc) are in ../styles.css, shared with the widget.
+   ========================================================== */
+
+.mg-page { overflow-x: hidden; }
+
+/* ---------- back link (same as the other pages) ---------- */
+
+.back-link {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 16px 0 10px;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.back-link span { padding-top: 3px; }
+.back-link svg { width: 20px; height: 20px; transition: transform .3s var(--ease); }
+.back-link:hover svg { transform: translateX(-3px); }
+.back-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+html[lang="ar"] .back-link span { padding-top: 0; }
+
+/* ---------- page ---------- */
+
+.mg {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(74px, 11vh, 104px) clamp(16px, 3.1vw, 42px) 30px;
+}
+
+.mg-head { text-align: center; margin-bottom: clamp(18px, 4vh, 40px); }
+.mg-kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.mg-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 4.4vw, 60px);
+  line-height: 1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, .18);
+}
+:root[data-theme="paper"] .mg-title { text-shadow: none; }
+html[lang="ar"] .mg-kicker { letter-spacing: 0; font-size: 14px; }
+html[lang="ar"] .mg-title { line-height: 1.3; }
+
+/* ---------- sections ---------- */
+
+.mg-sec { margin-bottom: clamp(26px, 5vh, 46px); }
+
+.mg-sec-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 2.3vw, 30px);
+  line-height: 1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+html[lang="ar"] .mg-sec-title { line-height: 1.35; }
+
+.mg-sec-icon {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--glass-line);
+  border-radius: 13px;
+  background: var(--glass);
+}
+.mg-sec-icon svg { width: 22px; height: 22px; fill: currentColor; color: var(--ink); }
+.mg-fav svg { fill: #ff8fab; }
+:root[data-theme="paper"] .mg-fav svg { fill: #d9466a; }
+/* a small "live" dot on Currently playing */
+.mg-live::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  inset-inline-end: -3px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: #3ddc84;
+  animation: mg-pulse 2.4s ease-out infinite;
+}
+@keyframes mg-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(61, 220, 132, .55); }
+  70%  { box-shadow: 0 0 0 8px rgba(61, 220, 132, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0); }
+}
+
+.mg-count {
+  min-width: 28px;
+  padding: 4px 9px 2px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.mg-count:empty { display: none; }
+
+/* ---------- cards ---------- */
+
+.mg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: clamp(12px, 1.6vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  perspective: 1200px;
+}
+/* playing gets bigger cards */
+.mg-sec--playing .mg-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+
+.mg-card { animation: mg-in .6s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes mg-in { from { opacity: 0; transform: translateY(18px); } }
+
+.mg-card-in {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px 8px 12px;
+  border-radius: 22px;
+  background: var(--tile-bg);
+  color: #fff;
+  text-decoration: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 230, 236, .12),
+    0 16px 30px -18px rgba(20, 4, 8, .75);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .5s var(--ease), box-shadow .3s ease;
+}
+.mg-card-in.is-hover { transition: transform .12s linear, box-shadow .3s ease; }
+a.mg-card-in:hover,
+a.mg-card-in:focus-visible {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 230, 236, .24),
+    0 26px 40px -18px rgba(20, 4, 8, .8);
+}
+a.mg-card-in:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+:root[data-theme="maroon"] .mg-card-in {
+  color: #1d0d12;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .5),
+    0 16px 30px -18px rgba(20, 4, 8, .7);
+}
+
+.mg-card-in .mgc { border-radius: 15px; }
+
+.mg-info { display: grid; gap: 5px; padding: 10px 4px 0; min-width: 0; }
+
+.mg-name {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.05;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+html[lang="ar"] .mg-name { line-height: 1.35; }
+
+.mg-plat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: .72;
+}
+.mg-plat svg { flex: none; width: 15px; height: 15px; fill: currentColor; }
+.mg-plat-names { margin-inline-start: 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+.mg-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  justify-self: start;
+  margin-top: 2px;
+  padding: 4px 9px 3px 7px;
+  border-radius: 999px;
+  background: rgba(61, 220, 132, .16);
+  color: #1f9c5a;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mg-date svg { width: 13px; height: 13px; }
+:root[data-theme="paper"] .mg-date { color: #7ff0b2; background: rgba(61, 220, 132, .14); }
+
+/* heart on favorites, dot on currently playing */
+.mg-heart {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(20, 6, 10, .55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.mg-heart svg { width: 17px; height: 17px; fill: #ff8fab; }
+.mg-now {
+  position: absolute;
+  top: 18px;
+  inset-inline-end: 18px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #3ddc84;
+  animation: mg-pulse 2.4s ease-out infinite;
+}
+
+.mg-empty {
+  grid-column: 1 / -1;
+  padding: 22px;
+  border: 1.5px dashed var(--glass-line);
+  border-radius: 20px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.mg-note {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 640px) {
+  .mg { padding-top: 76px; }
+  .mg-grid,
+  .mg-sec--playing .mg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .mg-card-in { padding: 6px 6px 10px; border-radius: 18px; }
+  .mg-card-in .mgc { border-radius: 13px; }
+  .mg-name { font-size: 15px; }
+  .mg-plat-names { display: none; }
+  .mg-date { font-size: 11px; padding: 3px 8px 2px 6px; }
+  .mg-heart { top: 12px; inset-inline-end: 12px; width: 28px; height: 28px; }
+  .mg-heart svg { width: 15px; height: 15px; }
+  .mg-sec-icon { width: 34px; height: 34px; border-radius: 11px; }
+  .mg-sec-icon svg { width: 19px; height: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-card, .mg-live::after, .mg-now { animation: none; }
+  .mg-card-in { transition: none; }
+}

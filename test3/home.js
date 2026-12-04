@@ -135,15 +135,21 @@
   // everything on the page a visitor might look for: link tiles and pages
   function items() {
     var list = [];
+    var seen = {};
     document.querySelectorAll('.tile').forEach(function (t) {
+      // most tiles are links; the My games tile holds its link inside
+      var a = t.matches('a[href]') ? t : t.querySelector('a[href]');
+      if (!a) return;
+      seen[a.getAttribute('href')] = 1;
       list.push({
         name: t.querySelector('.tile-label').textContent.trim(),
         sub: (t.querySelector('.tile-sub') || {}).textContent || '',
-        url: t.getAttribute('href'),
-        external: t.target === '_blank'
+        url: a.getAttribute('href'),
+        external: a.target === '_blank'
       });
     });
     document.querySelectorAll('.pages-list a.pl-item').forEach(function (a) {
+      if (seen[a.getAttribute('href')]) return;   // already listed as a tile
       list.push({ name: a.querySelector('.pl-name').textContent.trim(), sub: '', url: a.getAttribute('href'), external: false });
     });
     return list;
