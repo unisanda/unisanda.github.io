@@ -2,26 +2,8 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-03T05:23:55.651Z",
+  "updated": "2026-12-04T06:44:16.828Z",
   "items": [
-    {
-      "id": "gp-3857",
-      "title": "Bread and Fred",
-      "type": "keep",
-      "kind": "game",
-      "store": "epic",
-      "storeLabel": "Epic Games",
-      "until": 1796342340000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 1499
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6b0857f437cbd.jpg",
-      "url": "https://www.gamerpower.com/open/bread-and-fred-epic-games-giveaway",
-      "published": 1795690916000,
-      "source": "gamerpower"
-    },
     {
       "id": "gp-3862",
       "title": "Ba Bị",
@@ -77,6 +59,42 @@
       "source": "gamerpower"
     },
     {
+      "id": "gp-3825",
+      "title": "MAFIA HOTEL",
+      "type": "keep",
+      "kind": "game",
+      "store": "epic",
+      "storeLabel": "Epic Games",
+      "until": 1796687940000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 199
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6add376bc36a0.jpg",
+      "url": "https://www.gamerpower.com/open/mafia-hotel-epic-games-giveaway",
+      "published": 1796287368000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3869",
+      "title": "Strange Antiquities",
+      "type": "keep",
+      "kind": "game",
+      "store": "epic",
+      "storeLabel": "Epic Games",
+      "until": 1796947140000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 1799
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b119210cd1c2.jpg",
+      "url": "https://www.gamerpower.com/open/strange-antiquities-epic-games-giveaway",
+      "published": 1796295616000,
+      "source": "gamerpower"
+    },
+    {
       "id": "gp-3861",
       "title": "Rulebound",
       "type": "keep",
@@ -92,6 +110,24 @@
       "image": "https://www.gamerpower.com/offers/1b/6b0a0de4276dc.jpg",
       "url": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway",
       "published": 1795803028000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-1294",
+      "title": "Die Young",
+      "type": "keep",
+      "kind": "game",
+      "store": "indiegala",
+      "storeLabel": "IndieGala",
+      "until": null,
+      "untilPrecision": null,
+      "price": {
+        "currency": "USD",
+        "old": 1999
+      },
+      "image": "https://www.gamerpower.com/offers/1b/61aa6ac241369.jpg",
+      "url": "https://www.gamerpower.com/open/die-young",
+      "published": 1796303364000,
       "source": "gamerpower"
     },
     {
