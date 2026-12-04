@@ -1,7 +1,7 @@
 {
   "source": "Steam store (IStoreQueryService/Query)",
   "month": "2026-12",
-  "updated": "2026-12-04T16:09:56.521Z",
+  "updated": "2026-12-04T23:24:02.752Z",
   "games": [
     {
       "appid": 2272360,
@@ -10,7 +10,7 @@
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/c7dfb77d135e6da1b8a392af39b4272c59b1162a/library_capsule_2x.jpg?t=1796390072",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/c7dfb77d135e6da1b8a392af39b4272c59b1162a/library_capsule_2x.jpg?t=1796418993",
       "url": "https://store.steampowered.com/app/2272360/",
       "rank": 1
     },
@@ -32,7 +32,7 @@
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4084710/442a7a88ce56547b328c32a66b24f511f166f01e/library_capsule_2x.jpg?t=1796399528",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4084710/442a7a88ce56547b328c32a66b24f511f166f01e/library_capsule_2x.jpg?t=1796401127",
       "url": "https://store.steampowered.com/app/4084710/",
       "rank": 3
     },
