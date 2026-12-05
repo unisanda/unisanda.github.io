@@ -2,26 +2,8 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-04T06:44:16.828Z",
+  "updated": "2026-12-05T08:09:28.714Z",
   "items": [
-    {
-      "id": "gp-3862",
-      "title": "Ba Bị",
-      "type": "keep",
-      "kind": "game",
-      "store": "itch",
-      "storeLabel": "itch.io",
-      "until": 1796428740000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 499
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6b0a1024d09c7.jpg",
-      "url": "https://www.gamerpower.com/open/n-a",
-      "published": 1795803604000,
-      "source": "gamerpower"
-    },
     {
       "id": "gp-3866",
       "title": "Overclocked: A History of Violence",
