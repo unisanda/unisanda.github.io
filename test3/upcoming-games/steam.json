@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-04T23:24:25.349Z",
+  "updated": "2026-12-05T17:22:02.682Z",
   "games": [
     {
       "appid": 2272360,
@@ -66,6 +66,27 @@
       "rank": 3
     },
     {
+      "appid": 5275590,
+      "title": "Dirt Town",
+      "date": "2026-12-04",
+      "platforms": [
+        "pc",
+        "mac"
+      ],
+      "players": [
+        "single",
+        "multi",
+        "coop"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/6ce1124c96cfa948c053162ce696a2e89cb3a71d/library_capsule_2x.jpg?t=1796392453",
+      "url": "https://store.steampowered.com/app/5275590/",
+      "rank": 4
+    },
+    {
       "appid": 3681610,
       "title": "DRAGON QUEST MONSTERS: The Withered World",
       "date": "2026-12-03",
@@ -86,7 +107,7 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3681610/d0f5e0517afa8452bf58113ffca8cdebc16fd58c/library_capsule_2x.jpg?t=1796383469",
       "url": "https://store.steampowered.com/app/3681610/",
-      "rank": 4
+      "rank": 5
     },
     {
       "appid": 3161310,
@@ -109,27 +130,6 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3161310/92909bcec058fb2dfc1dbf17bfe806ca80e5f8b1/library_capsule_2x.jpg?t=1796310992",
       "url": "https://store.steampowered.com/app/3161310/",
-      "rank": 5
-    },
-    {
-      "appid": 4200960,
-      "title": "Thief: The Dark Project Remastered",
-      "date": "2026-12-03",
-      "platforms": [
-        "pc",
-        "ps",
-        "xbox",
-        "switch"
-      ],
-      "players": [
-        "single"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4200960/ee92cf2fe3e95e3c5a0784585b03bd1ef930b523/library_capsule_2x.jpg?t=1796347648",
-      "url": "https://store.steampowered.com/app/4200960/",
       "rank": 6
     },
     {

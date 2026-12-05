@@ -1,7 +1,7 @@
 {
   "source": "Steam store (IStoreQueryService/Query)",
   "month": "2026-12",
-  "updated": "2026-12-04T23:24:02.752Z",
+  "updated": "2026-12-05T17:21:15.040Z",
   "games": [
     {
       "appid": 2272360,
@@ -37,14 +37,14 @@
       "rank": 3
     },
     {
-      "appid": 3681610,
-      "title": "DRAGON QUEST MONSTERS: The Withered World",
-      "date": "2026-12-03",
+      "appid": 5275590,
+      "title": "Dirt Town",
+      "date": "2026-12-04",
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3681610/d0f5e0517afa8452bf58113ffca8cdebc16fd58c/library_capsule_2x.jpg?t=1796383469",
-      "url": "https://store.steampowered.com/app/3681610/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/6ce1124c96cfa948c053162ce696a2e89cb3a71d/library_capsule_2x.jpg?t=1796392453",
+      "url": "https://store.steampowered.com/app/5275590/",
       "rank": 4
     },
     {
