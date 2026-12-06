@@ -2,26 +2,8 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-05T08:09:28.714Z",
+  "updated": "2026-12-06T07:54:15.087Z",
   "items": [
-    {
-      "id": "gp-3866",
-      "title": "Overclocked: A History of Violence",
-      "type": "keep",
-      "kind": "game",
-      "store": "gog",
-      "storeLabel": "GOG",
-      "until": 1796515140000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 1499
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6b1025ea2cb90.jpg",
-      "url": "https://www.gamerpower.com/open/overclocked-a-history-of-violence-gog-giveaway",
-      "published": 1796202394000,
-      "source": "gamerpower"
-    },
     {
       "id": "gp-3863",
       "title": "Lonely in the Winter",
