@@ -1,7 +1,7 @@
 {
   "source": "Steam store (IStoreQueryService/Query)",
   "month": "2026-12",
-  "updated": "2026-12-05T17:21:15.040Z",
+  "updated": "2026-12-06T17:19:10.687Z",
   "games": [
     {
       "appid": 2272360,
@@ -26,17 +26,6 @@
       "rank": 2
     },
     {
-      "appid": 4084710,
-      "title": "Rayman Legends Retold",
-      "date": "2026-12-03",
-      "platforms": [
-        "pc"
-      ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4084710/442a7a88ce56547b328c32a66b24f511f166f01e/library_capsule_2x.jpg?t=1796401127",
-      "url": "https://store.steampowered.com/app/4084710/",
-      "rank": 3
-    },
-    {
       "appid": 5275590,
       "title": "Dirt Town",
       "date": "2026-12-04",
@@ -45,6 +34,17 @@
       ],
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/6ce1124c96cfa948c053162ce696a2e89cb3a71d/library_capsule_2x.jpg?t=1796392453",
       "url": "https://store.steampowered.com/app/5275590/",
+      "rank": 3
+    },
+    {
+      "appid": 4084710,
+      "title": "Rayman Legends Retold",
+      "date": "2026-12-03",
+      "platforms": [
+        "pc"
+      ],
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4084710/442a7a88ce56547b328c32a66b24f511f166f01e/library_capsule_2x.jpg?t=1796401127",
+      "url": "https://store.steampowered.com/app/4084710/",
       "rank": 4
     },
     {

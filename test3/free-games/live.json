@@ -2,26 +2,8 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-06T07:54:15.087Z",
+  "updated": "2026-12-06T17:19:10.770Z",
   "items": [
-    {
-      "id": "gp-3863",
-      "title": "Lonely in the Winter",
-      "type": "keep",
-      "kind": "game",
-      "store": "itch",
-      "storeLabel": "itch.io",
-      "until": 1796601540000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 299
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6b0a113ba497d.jpg",
-      "url": "https://www.gamerpower.com/open/lonely-in-the-winter-itch-io-giveaway",
-      "published": 1795803883000,
-      "source": "gamerpower"
-    },
     {
       "id": "gp-3825",
       "title": "MAFIA HOTEL",

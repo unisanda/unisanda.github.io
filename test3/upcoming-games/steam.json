@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-05T17:22:02.682Z",
+  "updated": "2026-12-06T17:19:37.034Z",
   "games": [
     {
       "appid": 2272360,
@@ -43,6 +43,27 @@
       "rank": 2
     },
     {
+      "appid": 5275590,
+      "title": "Dirt Town",
+      "date": "2026-12-04",
+      "platforms": [
+        "pc",
+        "mac"
+      ],
+      "players": [
+        "single",
+        "multi",
+        "coop"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": true,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/6ce1124c96cfa948c053162ce696a2e89cb3a71d/library_capsule_2x.jpg?t=1796392453",
+      "url": "https://store.steampowered.com/app/5275590/",
+      "rank": 3
+    },
+    {
       "appid": 4084710,
       "title": "Rayman Legends Retold",
       "date": "2026-12-03",
@@ -60,30 +81,9 @@
       "arabic": false,
       "dlc": false,
       "gamePass": false,
-      "hot": true,
+      "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4084710/442a7a88ce56547b328c32a66b24f511f166f01e/library_capsule_2x.jpg?t=1796401127",
       "url": "https://store.steampowered.com/app/4084710/",
-      "rank": 3
-    },
-    {
-      "appid": 5275590,
-      "title": "Dirt Town",
-      "date": "2026-12-04",
-      "platforms": [
-        "pc",
-        "mac"
-      ],
-      "players": [
-        "single",
-        "multi",
-        "coop"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/6ce1124c96cfa948c053162ce696a2e89cb3a71d/library_capsule_2x.jpg?t=1796392453",
-      "url": "https://store.steampowered.com/app/5275590/",
       "rank": 4
     },
     {
@@ -110,14 +110,12 @@
       "rank": 5
     },
     {
-      "appid": 3161310,
-      "title": "Hela: of Mice & Magic",
-      "date": "2026-12-01",
+      "appid": 2870790,
+      "title": "Dumpster Gang",
+      "date": "2026-12-03",
       "platforms": [
         "pc",
-        "ps",
-        "xbox",
-        "switch"
+        "xbox"
       ],
       "players": [
         "single",
@@ -128,8 +126,8 @@
       "dlc": false,
       "gamePass": true,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3161310/92909bcec058fb2dfc1dbf17bfe806ca80e5f8b1/library_capsule_2x.jpg?t=1796310992",
-      "url": "https://store.steampowered.com/app/3161310/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2870790/e369314d4800a6210b766c6ff60c5d53fb232df9/library_capsule_2x.jpg?t=1796397053",
+      "url": "https://store.steampowered.com/app/2870790/",
       "rank": 6
     },
     {
