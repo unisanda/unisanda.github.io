@@ -32,7 +32,8 @@
           : '') +
         '<span class="mg-info">' +
           '<span class="mg-name" dir="auto">' + U.esc(U.title(g)) +
-            (g.dlc ? ' <span class="mg-dlc">DLC</span>' : '') + '</span>' +
+            (g.dlc ? ' <span class="mg-dlc">DLC</span>' : '') +
+            (g.tag ? ' <span class="mg-dlc">' + U.esc(g.tag) + '</span>' : '') + '</span>' +
           (plats.length
             ? '<span class="mg-plat">' +
                 plats.map(function (p) {
@@ -49,7 +50,7 @@
       '</' + tag + '>';
     if (g.url) {
       li.firstChild.setAttribute('aria-label',
-        U.title(g) + (g.dlc ? ' (DLC)' : '') + (names.length ? ', ' + names.join(', ') : '') +
+        U.title(g) + (g.dlc ? ' (DLC)' : '') + (g.tag ? ' (' + g.tag + ')' : '') + (names.length ? ', ' + names.join(', ') : '') +
         (date ? ', ' + I.t('mg.finishedOn') + ' ' + date : '') +
         (g.rating != null ? ', ' + I.t('mg.rating') + ' ' + g.rating + '/10' : ''));
     }

@@ -15,9 +15,11 @@
     url         optional link: store page, your review or a video
     rating      your score out of 10 (optional, shown as a small badge)
     dlc         true for an expansion (shows a "DLC" tag)
+    tag         any other short tag, e.g. 'Remake'
 
-  finished and want come from the Stash profile (screenshots, Dec 2026),
-  in the same order; ratings are the Stash scores. Covers are Steam art.
+  playing, finished and want come from the Stash profile (screenshots,
+  Dec 2026), in the same order; ratings are the Stash scores. Covers are
+  Steam art, except GTA VI and The Last of Us (2013), cut from Stash.
   The entries with placeholder: true are samples to preview the layout and
   show a "Placeholder" label. Replace them with your own games, e.g.:
 
@@ -28,14 +30,15 @@ window.MY_GAMES = {
   // "Full list on Stash" link at the top of the page (leave empty to hide)
   profile: 'https://stash.games/users/iiMOHD',
 
+  // Stash "Playing"
   playing: [
-    { placeholder: true, platforms: ['pc'] },
-    { placeholder: true, platforms: ['ps'] }
+    { title: 'The Last of Us Part I', tag: 'Remake', cover: 'covers/the-last-of-us-part-1.jpg', url: 'https://store.steampowered.com/app/1888930/' },
+    { title: 'Grand Theft Auto VI', cover: 'covers/gta-6.jpg', url: 'https://www.rockstargames.com/VI' }
   ],
 
   // Stash "Beaten", newest first as on Stash (no finish dates there yet)
   finished: [
-    { title: 'The Last of Us', rating: 9, cover: 'covers/the-last-of-us-part-1.jpg' },
+    { title: 'The Last of Us', rating: 9, cover: 'covers/the-last-of-us.jpg' },
     { title: 'Call of Duty: Modern Warfare 4', rating: 10, cover: 'covers/cod-mw4.jpg', url: 'https://store.steampowered.com/app/4435490/' },
     { title: 'The Usual, Please', rating: 8, cover: 'covers/the-usual-please.jpg', url: 'https://store.steampowered.com/app/5394070/' },
     { title: 'Cronos: Lazarus', rating: 8, dlc: true, cover: 'covers/cronos-lazarus.jpg', url: 'https://store.steampowered.com/app/4768180/' },
