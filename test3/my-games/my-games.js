@@ -25,8 +25,15 @@
           ? '<span class="mg-heart" title="' + U.esc(I.t('mg.favorite')) + '"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>'
           : '') +
         (list === 'playing' ? '<span class="mg-now" aria-hidden="true"></span>' : '') +
+        // score out of 10, as on Stash
+        (g.rating != null
+          ? '<span class="mg-rating" title="' + U.esc(I.t('mg.rating')) + '"><svg aria-hidden="true"><use href="#i-star"/></svg>' +
+              U.esc(g.rating) + '</span>'
+          : '') +
         '<span class="mg-info">' +
-          '<span class="mg-name" dir="auto">' + U.esc(U.title(g)) + '</span>' +
+          '<span class="mg-name" dir="auto">' + U.esc(U.title(g)) +
+            (g.dlc ? ' <span class="mg-dlc">DLC</span>' : '') +
+            (g.tag ? ' <span class="mg-dlc">' + U.esc(g.tag) + '</span>' : '') + '</span>' +
           (plats.length
             ? '<span class="mg-plat">' +
                 plats.map(function (p) {
@@ -43,7 +50,9 @@
       '</' + tag + '>';
     if (g.url) {
       li.firstChild.setAttribute('aria-label',
-        U.title(g) + (names.length ? ', ' + names.join(', ') : '') + (date ? ', ' + I.t('mg.finishedOn') + ' ' + date : ''));
+        U.title(g) + (g.dlc ? ' (DLC)' : '') + (g.tag ? ' (' + g.tag + ')' : '') + (names.length ? ', ' + names.join(', ') : '') +
+        (date ? ', ' + I.t('mg.finishedOn') + ' ' + date : '') +
+        (g.rating != null ? ', ' + I.t('mg.rating') + ' ' + g.rating + '/10' : ''));
     }
     bindTilt(li.firstChild);
     return li;
@@ -51,7 +60,13 @@
 
   function render() {
     var L = U.lists();
-    ['playing', 'finished', 'favorites'].forEach(function (name) {
+    // link to the full list on Stash, when games.js has one
+    var prof = document.getElementById('mgProfile');
+    if (prof) {
+      prof.hidden = !U.data.profile;
+      if (U.data.profile) prof.href = U.data.profile;
+    }
+    ['playing', 'finished', 'want', 'favorites'].forEach(function (name) {
       var ul = document.querySelector('.mg-grid[data-list="' + name + '"]');
       var count = document.querySelector('.mg-count[data-list="' + name + '"]');
       var games = L[name];

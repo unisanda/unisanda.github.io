@@ -2,7 +2,7 @@
   My games: the list behind the "My games" page and the small widget on the
   links page. Edit only this file to update both.
 
-  Three lists: playing, finished and favorites. Each game:
+  Four lists: playing, finished, want and favorites. Each game:
 
     title       game name
     title_ar    Arabic name (optional; the English title is used if left out)
@@ -13,24 +13,47 @@
     finished    'YYYY-MM-DD', only for games in `finished`. Newest first
                 is automatic, and the widget shows the two newest.
     url         optional link: store page, your review or a video
+    rating      your score out of 10 (optional, shown as a small badge)
+    dlc         true for an expansion (shows a "DLC" tag)
+    tag         any other short tag, e.g. 'Remake'
 
-  The entries below are placeholders (placeholder: true) so the layout can
-  be previewed. They show a "Placeholder" label. Delete them and add your
-  own games, for example:
+  playing, finished and want come from the Stash profile (screenshots,
+  Dec 2026), in the same order; ratings are the Stash scores. Covers are
+  Steam art, except GTA VI and The Last of Us (2013), cut from Stash.
+  The entries with placeholder: true are samples to preview the layout and
+  show a "Placeholder" label. Replace them with your own games, e.g.:
 
     { title: 'Game name', platforms: ['ps', 'pc'], cover: 'covers/game-name.jpg' }
     { title: 'Game name', platforms: ['switch'], finished: '2026-11-28', cover: 'covers/game-name.jpg' }
 */
 window.MY_GAMES = {
+  // "Full list on Stash" link at the top of the page (leave empty to hide)
+  profile: 'https://stash.games/users/iiMOHD',
+
+  // Stash "Playing"
   playing: [
-    { placeholder: true, platforms: ['pc'] },
-    { placeholder: true, platforms: ['ps'] }
+    { title: 'The Last of Us Part I', tag: 'Remake', cover: 'covers/the-last-of-us-part-1.jpg', url: 'https://store.steampowered.com/app/1888930/' },
+    { title: 'Grand Theft Auto VI', cover: 'covers/gta-6.jpg', url: 'https://www.rockstargames.com/VI' }
   ],
 
+  // Stash "Beaten", newest first as on Stash (no finish dates there yet)
   finished: [
-    { placeholder: true, platforms: ['switch'], finished: '2026-11-28' },
-    { placeholder: true, platforms: ['pc', 'xbox'], finished: '2026-11-12' },
-    { placeholder: true, platforms: ['ps'], finished: '2026-10-30' }
+    { title: 'The Last of Us', rating: 9, cover: 'covers/the-last-of-us.jpg' },
+    { title: 'Silent Hill: Townfall', rating: 8, cover: 'covers/silent-hill-townfall.jpg', url: 'https://store.steampowered.com/app/1636440/' },
+    { title: 'Call of Duty: Modern Warfare 4', rating: 10, cover: 'covers/cod-mw4.jpg', url: 'https://store.steampowered.com/app/4435490/' },
+    { title: 'The Usual, Please', rating: 8, cover: 'covers/the-usual-please.jpg', url: 'https://store.steampowered.com/app/5394070/' },
+    { title: 'Cronos: Lazarus', rating: 8, dlc: true, cover: 'covers/cronos-lazarus.jpg', url: 'https://store.steampowered.com/app/4768180/' },
+    { title: 'Meccha Chameleon', rating: 7, cover: 'covers/meccha-chameleon.jpg', url: 'https://store.steampowered.com/app/4704690/' }
+  ],
+
+  // Stash "Want"
+  want: [
+    { title: 'Beast of Reincarnation', cover: 'covers/beast-of-reincarnation.jpg', url: 'https://store.steampowered.com/app/2001760/' },
+    { title: 'Resonance: A Plague Tale Legacy', cover: 'covers/resonance-a-plague-tale-legacy.jpg', url: 'https://store.steampowered.com/app/2713000/' },
+    { title: 'Dying Light: The Beast', cover: 'covers/dying-light-the-beast.jpg', url: 'https://store.steampowered.com/app/3008130/' },
+    { title: 'Sons of the Forest', cover: 'covers/sons-of-the-forest.jpg', url: 'https://store.steampowered.com/app/1326470/' },
+    { title: 'Subnautica', cover: 'covers/subnautica.jpg', url: 'https://store.steampowered.com/app/264710/' },
+    { title: 'Little Misfortune', cover: 'covers/little-misfortune.jpg', url: 'https://store.steampowered.com/app/714120/' }
   ],
 
   favorites: [

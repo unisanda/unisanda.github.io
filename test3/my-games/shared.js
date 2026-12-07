@@ -69,12 +69,13 @@
     return {
       playing: (data.playing || []).slice(),
       finished: finished,
+      want: (data.want || []).slice(),
       favorites: (data.favorites || []).slice()
     };
   }
 
   window.MyGamesUI = {
     I: I, PLATFORMS: PLATFORMS, esc: esc, title: title, date: date,
-    cover: cover, platforms: platforms, lists: lists
+    cover: cover, platforms: platforms, lists: lists, data: data
   };
 })();
