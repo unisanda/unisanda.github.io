@@ -39,6 +39,7 @@ window.MY_GAMES = {
   // Stash "Beaten", newest first as on Stash (no finish dates there yet)
   finished: [
     { title: 'The Last of Us', rating: 9, cover: 'covers/the-last-of-us.jpg' },
+    { title: 'Silent Hill: Townfall', rating: 8, cover: 'covers/silent-hill-townfall.jpg', url: 'https://store.steampowered.com/app/1636440/' },
     { title: 'Call of Duty: Modern Warfare 4', rating: 10, cover: 'covers/cod-mw4.jpg', url: 'https://store.steampowered.com/app/4435490/' },
     { title: 'The Usual, Please', rating: 8, cover: 'covers/the-usual-please.jpg', url: 'https://store.steampowered.com/app/5394070/' },
     { title: 'Cronos: Lazarus', rating: 8, dlc: true, cover: 'covers/cronos-lazarus.jpg', url: 'https://store.steampowered.com/app/4768180/' },
