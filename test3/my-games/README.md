@@ -17,10 +17,11 @@ Edit only `games.js`. It has four lists: `playing`, `finished`, `want` (Want to 
 | `rating` | your score out of 10, shown as a ★ badge |
 | `dlc` | `true` for an expansion (adds a DLC tag) |
 | `tag` | any other short tag, e.g. `'Remake'` |
+| `review` | id of a review in `../my-reviews/reviews.js`: the card then shows a "MOHD's review" button and opens the review |
 
 The tile on the links page shows the first two `playing` games and the two most recently finished.
 
-Currently playing, Recently finished and Want to play come from my Stash profile (https://stash.games/users/iiMOHD), copied from screenshots in the same order, with the Stash scores; covers are Steam art (GTA VI and the original The Last of Us are cut from the Stash screenshots). Stash can't be read automatically (it sits behind a Cloudflare bot check and has no public API), so new games are added here by hand. Favorites are still placeholders (`placeholder: true`, labelled "Placeholder").
+Currently playing, Recently finished and Want to play come from my Stash profile (https://stash.games/users/iiMOHD), copied from screenshots in the same order, with the Stash scores; covers are Steam art (GTA VI is cut from the Stash screenshot). Stash can't be read automatically (it sits behind a Cloudflare bot check and has no public API), so new games are added here by hand. Favorites are still placeholders (`placeholder: true`, labelled "Placeholder").
 
 ## Files
 

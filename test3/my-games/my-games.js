@@ -12,8 +12,12 @@
     var li = document.createElement('li');
     li.className = 'mg-card';
     li.style.setProperty('--i', k);
-    var tag = g.url ? 'a' : 'div';
-    var link = g.url ? ' href="' + U.esc(g.url) + '" target="_blank" rel="noopener"' : '';
+    // a game with a review opens it (same tab); otherwise its url, if any
+    var rv = g.review && (window.REVIEWS || []).filter(function (r) { return r.id === g.review; })[0];
+    var href = rv ? '../my-reviews/' + rv.id + '/' : g.url;
+    var tag = href ? 'a' : 'div';
+    var link = rv ? ' href="' + U.esc(href) + '"'
+      : g.url ? ' href="' + U.esc(g.url) + '" target="_blank" rel="noopener"' : '';
     var plats = U.platforms(g);
     var names = plats.map(function (p) { return U.PLATFORMS[p][1]; });
     var date = list === 'finished' && g.finished ? U.date(g.finished) : '';
@@ -46,10 +50,14 @@
             ? '<span class="mg-date"><svg aria-hidden="true"><use href="#i-check"/></svg>' +
                 U.esc(I.t('mg.finishedOn') + ' ' + date) + '</span>'
             : '') +
+          (rv
+            ? '<span class="mg-review"><svg aria-hidden="true"><use href="#i-star"/></svg>' +
+                U.esc(I.t('rv.by')) + '<svg class="mg-review-go" aria-hidden="true"><use href="#i-chev"/></svg></span>'
+            : '') +
         '</span>' +
       '</' + tag + '>';
-    if (g.url) {
-      li.firstChild.setAttribute('aria-label',
+    if (href) {
+      li.firstChild.setAttribute('aria-label', (rv ? I.t('rv.by') + ': ' : '') +
         U.title(g) + (g.dlc ? ' (DLC)' : '') + (g.tag ? ' (' + g.tag + ')' : '') + (names.length ? ', ' + names.join(', ') : '') +
         (date ? ', ' + I.t('mg.finishedOn') + ' ' + date : '') +
         (g.rating != null ? ', ' + I.t('mg.rating') + ' ' + g.rating + '/10' : ''));
