@@ -2,26 +2,8 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-06T17:19:10.770Z",
+  "updated": "2026-12-07T23:05:47.752Z",
   "items": [
-    {
-      "id": "gp-3825",
-      "title": "MAFIA HOTEL",
-      "type": "keep",
-      "kind": "game",
-      "store": "epic",
-      "storeLabel": "Epic Games",
-      "until": 1796687940000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 199
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6add376bc36a0.jpg",
-      "url": "https://www.gamerpower.com/open/mafia-hotel-epic-games-giveaway",
-      "published": 1796287368000,
-      "source": "gamerpower"
-    },
     {
       "id": "gp-3869",
       "title": "Strange Antiquities",
@@ -38,6 +20,42 @@
       "image": "https://www.gamerpower.com/offers/1b/6b119210cd1c2.jpg",
       "url": "https://www.gamerpower.com/open/strange-antiquities-epic-games-giveaway",
       "published": 1796295616000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3874",
+      "title": "Zi",
+      "type": "keep",
+      "kind": "game",
+      "store": "epic",
+      "storeLabel": "Epic Games",
+      "until": 1797292740000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 899
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b16def33d391.jpg",
+      "url": "https://www.gamerpower.com/open/zi-epic-games-giveaway",
+      "published": 1796642979000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3873",
+      "title": "Julai",
+      "type": "keep",
+      "kind": "game",
+      "store": "epic",
+      "storeLabel": "Epic Games",
+      "until": 1797292740000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 899
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b16dd6860538.jpg",
+      "url": "https://www.gamerpower.com/open/julai-epic-games-giveaway",
+      "published": 1796642584000,
       "source": "gamerpower"
     },
     {
