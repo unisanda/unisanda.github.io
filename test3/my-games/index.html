@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="mg.doc">My Games — Unisanda</title>
-<meta name="description" content="The games Unisanda is playing now, has finished recently and loves most.">
+<meta name="description" content="The games Unisanda is playing now, has finished recently, wants to play and loves most.">
 <meta name="theme-color" content="#5a2530">
 <link rel="icon" type="image/png" href="../../favicon.png.png">
 <link rel="preload" href="../assets/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,6 +37,9 @@
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.6c-.3 0-.6-.1-.8-.3C6.2 17 1 12.9 1 8.2 1 5.1 3.4 2.6 6.5 2.6c2 0 3.9 1 5.5 3 1.600-2 3.500-3 5.500-3C20.600 2.600 23 5.100 23 8.200c0 4.700-5.200 8.800-10.200 13.100-.200.200-.500.300-.800.300z"/></symbol>
   <symbol id="i-gamepad" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 6.5h10a5 5 0 0 1 4.9 6l-.9 4.4a2.6 2.6 0 0 1-4.6 1.1l-1.7-2.3H9.3L7.6 18a2.6 2.6 0 0 1-4.6-1.1l-.9-4.4A5 5 0 0 1 7 6.5zM7.4 9.2v1.7H5.7v1.6h1.7v1.7H9v-1.7h1.7v-1.6H9V9.2zm8.8.1a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm2 2.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 2.5h11a1.5 1.5 0 0 1 1.5 1.5v17.2a.6.6 0 0 1-.95.5L12 17.4l-6.05 4.3a.6.6 0 0 1-.95-.5V4a1.5 1.5 0 0 1 1.5-1.5z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
 </svg>
 
 <canvas class="waves" id="waves" aria-hidden="true"></canvas>
@@ -56,6 +59,10 @@
   <header class="mg-head">
     <p class="mg-kicker" data-i18n="mg.kicker">My gaming shelf</p>
     <h1 class="mg-title" data-i18n="mg.h1">My games</h1>
+    <a class="mg-profile" id="mgProfile" href="https://stash.games/users/iiMOHD" target="_blank" rel="noopener" hidden>
+      <span data-i18n="mg.stash">Full list on Stash</span>
+      <svg aria-hidden="true"><use href="#i-ext"/></svg>
+    </a>
   </header>
 
   <section class="mg-sec mg-sec--playing" aria-labelledby="mg-playing">
@@ -74,6 +81,15 @@
       <span class="mg-count" data-list="finished"></span>
     </h2>
     <ul class="mg-grid" data-list="finished"></ul>
+  </section>
+
+  <section class="mg-sec" aria-labelledby="mg-want">
+    <h2 class="mg-sec-title" id="mg-want">
+      <span class="mg-sec-icon" aria-hidden="true"><svg><use href="#i-bookmark"/></svg></span>
+      <span data-i18n="mg.want">Want to play</span>
+      <span class="mg-count" data-list="want"></span>
+    </h2>
+    <ul class="mg-grid" data-list="want"></ul>
   </section>
 
   <section class="mg-sec" aria-labelledby="mg-favorites">
