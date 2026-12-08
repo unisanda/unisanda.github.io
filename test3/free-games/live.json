@@ -2,7 +2,7 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-07T23:05:47.752Z",
+  "updated": "2026-12-08T20:43:33.429Z",
   "items": [
     {
       "id": "gp-3869",
@@ -74,24 +74,6 @@
       "image": "https://www.gamerpower.com/offers/1b/6b0a0de4276dc.jpg",
       "url": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway",
       "published": 1795803028000,
-      "source": "gamerpower"
-    },
-    {
-      "id": "gp-1294",
-      "title": "Die Young",
-      "type": "keep",
-      "kind": "game",
-      "store": "indiegala",
-      "storeLabel": "IndieGala",
-      "until": null,
-      "untilPrecision": null,
-      "price": {
-        "currency": "USD",
-        "old": 1999
-      },
-      "image": "https://www.gamerpower.com/offers/1b/61aa6ac241369.jpg",
-      "url": "https://www.gamerpower.com/open/die-young",
-      "published": 1796303364000,
       "source": "gamerpower"
     },
     {
