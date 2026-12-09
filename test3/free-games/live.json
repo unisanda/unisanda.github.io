@@ -2,7 +2,7 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-08T20:43:33.429Z",
+  "updated": "2026-12-09T21:27:53.632Z",
   "items": [
     {
       "id": "gp-3869",
@@ -20,6 +20,24 @@
       "image": "https://www.gamerpower.com/offers/1b/6b119210cd1c2.jpg",
       "url": "https://www.gamerpower.com/open/strange-antiquities-epic-games-giveaway",
       "published": 1796295616000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-1302",
+      "title": "Call of Juarez: Gunslinger",
+      "type": "keep",
+      "kind": "game",
+      "store": "steam",
+      "storeLabel": "Steam",
+      "until": 1797033540000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 1499
+      },
+      "image": "https://www.gamerpower.com/offers/1b/61b24798b4c85.jpg",
+      "url": "https://www.gamerpower.com/open/call-of-juarez-gunslinger",
+      "published": 1796821838000,
       "source": "gamerpower"
     },
     {
