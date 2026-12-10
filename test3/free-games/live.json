@@ -2,7 +2,7 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-09T21:27:53.632Z",
+  "updated": "2026-12-10T10:33:52.261Z",
   "items": [
     {
       "id": "gp-3869",
@@ -77,6 +77,24 @@
       "source": "gamerpower"
     },
     {
+      "id": "gp-3878",
+      "title": "TTPK",
+      "type": "keep",
+      "kind": "game",
+      "store": "stove",
+      "storeLabel": "Stove",
+      "until": 1797983940000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 299
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b1a0b99b867e.jpg",
+      "url": "https://www.gamerpower.com/open/ttpk-stove-giveaway",
+      "published": 1796851017000,
+      "source": "gamerpower"
+    },
+    {
       "id": "gp-3861",
       "title": "Rulebound",
       "type": "keep",
@@ -92,6 +110,42 @@
       "image": "https://www.gamerpower.com/offers/1b/6b0a0de4276dc.jpg",
       "url": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway",
       "published": 1795803028000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3877",
+      "title": "PInlody Midnight Gold",
+      "type": "keep",
+      "kind": "game",
+      "store": "epic",
+      "storeLabel": "Epic Games",
+      "until": 1799539140000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 499
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b1a077733ee3.jpg",
+      "url": "https://www.gamerpower.com/open/pinlody-midnight-gold-epic-games-giveaway",
+      "published": 1796849959000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3876",
+      "title": "Wondering Heart",
+      "type": "keep",
+      "kind": "game",
+      "store": "epic",
+      "storeLabel": "Epic Games",
+      "until": 1799539140000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 499
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b1a056d75138.jpg",
+      "url": "https://www.gamerpower.com/open/wondering-heart-epic-games-giveaway",
+      "published": 1796849437000,
       "source": "gamerpower"
     },
     {

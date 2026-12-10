@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-09T21:28:15.837Z",
+  "updated": "2026-12-10T10:34:24.933Z",
   "games": [
     {
       "appid": 2272360,
@@ -19,7 +19,7 @@
       "dlc": false,
       "gamePass": false,
       "hot": true,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/c7dfb77d135e6da1b8a392af39b4272c59b1162a/library_capsule_2x.jpg?t=1796830479",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/c7dfb77d135e6da1b8a392af39b4272c59b1162a/library_capsule_2x.jpg?t=1796889810",
       "url": "https://store.steampowered.com/app/2272360/",
       "rank": 1
     },
@@ -64,6 +64,42 @@
       "rank": 3
     },
     {
+      "appid": 2916700,
+      "title": "Attack on Titan 3 / A.O.T. 3",
+      "date": "2026-12-10",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "single"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2916700/b7fac268df18e16d8281f6abf487657451c6cb8b/library_capsule_2x.jpg?t=1796867515",
+      "url": "https://store.steampowered.com/app/2916700/",
+      "rank": 4
+    },
+    {
+      "appid": 4150720,
+      "title": "Drunken Goddess Reflux",
+      "date": "2026-12-08",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "single"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/2115f81764d926edd8bf36ad837495c2adce1f10/library_capsule_2x.jpg?t=1796777147",
+      "url": "https://store.steampowered.com/app/4150720/",
+      "rank": 5
+    },
+    {
       "appid": 2870790,
       "title": "Dumpster Gang",
       "date": "2026-12-03",
@@ -82,47 +118,6 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2870790/e369314d4800a6210b766c6ff60c5d53fb232df9/library_capsule_2x.jpg?t=1796397053",
       "url": "https://store.steampowered.com/app/2870790/",
-      "rank": 4
-    },
-    {
-      "appid": 4084710,
-      "title": "Rayman Legends Retold",
-      "date": "2026-12-03",
-      "platforms": [
-        "pc",
-        "ps",
-        "xbox",
-        "switch"
-      ],
-      "players": [
-        "single",
-        "multi",
-        "coop"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4084710/442a7a88ce56547b328c32a66b24f511f166f01e/library_capsule_2x.jpg?t=1796401127",
-      "url": "https://store.steampowered.com/app/4084710/",
-      "rank": 5
-    },
-    {
-      "appid": 4150720,
-      "title": "Drunken Goddess Reflux",
-      "date": "2026-12-08",
-      "platforms": [
-        "pc"
-      ],
-      "players": [
-        "single"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/2115f81764d926edd8bf36ad837495c2adce1f10/library_capsule_2x.jpg?t=1796777147",
-      "url": "https://store.steampowered.com/app/4150720/",
       "rank": 6
     },
     {
@@ -180,27 +175,9 @@
       "dlc": false,
       "gamePass": false,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2828020/ff1991f541f1146276e1770d1a170b1cd1ca5c93/library_600x900_2x.jpg?t=1796422819",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2828020/ff1991f541f1146276e1770d1a170b1cd1ca5c93/library_600x900_2x.jpg?t=1796869737",
       "url": "https://store.steampowered.com/app/2828020/",
       "rank": 9
-    },
-    {
-      "appid": 2916700,
-      "title": "Attack on Titan 3 / A.O.T. 3",
-      "date": "2026-12-10",
-      "platforms": [
-        "pc"
-      ],
-      "players": [
-        "single"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2916700/b7fac268df18e16d8281f6abf487657451c6cb8b/library_capsule_2x.jpg?t=1796086815",
-      "url": "https://store.steampowered.com/app/2916700/",
-      "rank": 10
     },
     {
       "appid": 3216520,
@@ -217,14 +194,14 @@
       "dlc": false,
       "gamePass": false,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3216520/5e1426c06e5e9f399abfcd73cee0fb5bc3c7fd02/library_capsule_2x.jpg?t=1796490461",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3216520/5e1426c06e5e9f399abfcd73cee0fb5bc3c7fd02/library_capsule_2x.jpg?t=1796897280",
       "url": "https://store.steampowered.com/app/3216520/",
-      "rank": 11
+      "rank": 10
     },
     {
-      "appid": 3797790,
-      "title": "Abyssal Lapidary",
-      "date": "2026-12-10",
+      "appid": 3238940,
+      "title": "A Simple Life with My Unobtrusive Sister",
+      "date": "2026-12-31",
       "platforms": [
         "pc"
       ],
@@ -235,8 +212,28 @@
       "dlc": false,
       "gamePass": false,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3797790/10c84a75abdbfd06c6e21505db6ec0503b314a86/library_capsule_2x.jpg?t=1796728665",
-      "url": "https://store.steampowered.com/app/3797790/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3238940/3873eea9c1933dcb136cc041766a69dc29867a8e/library_capsule_2x.jpg?t=1792806635",
+      "url": "https://store.steampowered.com/app/3238940/",
+      "rank": 11
+    },
+    {
+      "appid": 4824220,
+      "title": "Meltdown Crew",
+      "date": "2026-12-10",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "single",
+        "multi",
+        "coop"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/337565c49ba314a1d007a587e89cf317d03e56f3/library_capsule_2x.jpg?t=1796826891",
+      "url": "https://store.steampowered.com/app/4824220/",
       "rank": 12
     }
   ],
