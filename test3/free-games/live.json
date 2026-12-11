@@ -2,26 +2,8 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-11T04:32:48.019Z",
+  "updated": "2026-12-11T22:12:30.611Z",
   "items": [
-    {
-      "id": "gp-1302",
-      "title": "Call of Juarez: Gunslinger",
-      "type": "keep",
-      "kind": "game",
-      "store": "steam",
-      "storeLabel": "Steam",
-      "until": 1797033540000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 1499
-      },
-      "image": "https://www.gamerpower.com/offers/1b/61b24798b4c85.jpg",
-      "url": "https://www.gamerpower.com/open/call-of-juarez-gunslinger",
-      "published": 1796821838000,
-      "source": "gamerpower"
-    },
     {
       "id": "gp-3874",
       "title": "Zi",
@@ -110,6 +92,24 @@
       "image": "https://www.gamerpower.com/offers/1b/6b0a0de4276dc.jpg",
       "url": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway",
       "published": 1795803028000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-1482",
+      "title": "Will Glow the Wisp",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "itchio",
+      "until": 1799193599000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 299
+      },
+      "image": "https://www.gamerpower.com/offers/1b/626ffdf25e02f.jpg",
+      "url": "https://www.gamerpower.com/open/will-glow-the-wisp-itchio",
+      "published": 1796985524000,
       "source": "gamerpower"
     },
     {

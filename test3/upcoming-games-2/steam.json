@@ -1,7 +1,7 @@
 {
   "source": "Steam store (IStoreQueryService/Query)",
   "month": "2026-12",
-  "updated": "2026-12-11T04:32:47.831Z",
+  "updated": "2026-12-11T22:12:30.405Z",
   "games": [
     {
       "appid": 2272360,
@@ -26,6 +26,17 @@
       "rank": 2
     },
     {
+      "appid": 2694490,
+      "title": "Path of Exile 2",
+      "date": "2026-12-11",
+      "platforms": [
+        "pc"
+      ],
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/c7c5fdc822e3dcb4cc39faf79d90d2d7d9a8834e/library_capsule_2x.jpg?t=1797012584",
+      "url": "https://store.steampowered.com/app/2694490/",
+      "rank": 3
+    },
+    {
       "appid": 5275590,
       "title": "Dirt Town",
       "date": "2026-12-04",
@@ -34,17 +45,6 @@
       ],
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/6ce1124c96cfa948c053162ce696a2e89cb3a71d/library_capsule_2x.jpg?t=1796392453",
       "url": "https://store.steampowered.com/app/5275590/",
-      "rank": 3
-    },
-    {
-      "appid": 2916700,
-      "title": "Attack on Titan 3 / A.O.T. 3",
-      "date": "2026-12-10",
-      "platforms": [
-        "pc"
-      ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2916700/b7fac268df18e16d8281f6abf487657451c6cb8b/library_capsule_2x.jpg?t=1796961515",
-      "url": "https://store.steampowered.com/app/2916700/",
       "rank": 4
     },
     {
