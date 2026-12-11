@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-10T10:34:24.933Z",
+  "updated": "2026-12-11T04:38:29.537Z",
   "games": [
     {
       "appid": 2272360,
@@ -77,7 +77,7 @@
       "dlc": false,
       "gamePass": false,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2916700/b7fac268df18e16d8281f6abf487657451c6cb8b/library_capsule_2x.jpg?t=1796867515",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2916700/b7fac268df18e16d8281f6abf487657451c6cb8b/library_capsule_2x.jpg?t=1796961515",
       "url": "https://store.steampowered.com/app/2916700/",
       "rank": 4
     },
@@ -162,24 +162,6 @@
       "rank": 8
     },
     {
-      "appid": 2828020,
-      "title": "Citystate Metropolis",
-      "date": "2026-12-10",
-      "platforms": [
-        "pc"
-      ],
-      "players": [
-        "single"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2828020/ff1991f541f1146276e1770d1a170b1cd1ca5c93/library_600x900_2x.jpg?t=1796869737",
-      "url": "https://store.steampowered.com/app/2828020/",
-      "rank": 9
-    },
-    {
       "appid": 3216520,
       "title": "Sandcastle",
       "date": "2026-12-15",
@@ -196,7 +178,7 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3216520/5e1426c06e5e9f399abfcd73cee0fb5bc3c7fd02/library_capsule_2x.jpg?t=1796897280",
       "url": "https://store.steampowered.com/app/3216520/",
-      "rank": 10
+      "rank": 9
     },
     {
       "appid": 3238940,
@@ -214,12 +196,12 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3238940/3873eea9c1933dcb136cc041766a69dc29867a8e/library_capsule_2x.jpg?t=1792806635",
       "url": "https://store.steampowered.com/app/3238940/",
-      "rank": 11
+      "rank": 10
     },
     {
-      "appid": 4824220,
-      "title": "Meltdown Crew",
-      "date": "2026-12-10",
+      "appid": 2402470,
+      "title": "World of Anterra",
+      "date": "2026-12-31",
       "platforms": [
         "pc"
       ],
@@ -232,8 +214,27 @@
       "dlc": false,
       "gamePass": false,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/337565c49ba314a1d007a587e89cf317d03e56f3/library_capsule_2x.jpg?t=1796826891",
-      "url": "https://store.steampowered.com/app/4824220/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2402470/library_600x900_2x.jpg?t=1793381322",
+      "url": "https://store.steampowered.com/app/2402470/",
+      "rank": 11
+    },
+    {
+      "appid": 4868310,
+      "title": "Character House -Desktop Companion-",
+      "date": "2026-12-31",
+      "platforms": [
+        "pc",
+        "mac"
+      ],
+      "players": [
+        "single"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4868310/84564aa29b1fa66b1b2cf251976233552b8ddcfc/library_capsule_2x.jpg?t=1793034077",
+      "url": "https://store.steampowered.com/app/4868310/",
       "rank": 12
     }
   ],

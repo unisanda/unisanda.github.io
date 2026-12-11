@@ -1,7 +1,7 @@
 {
   "source": "Steam store (IStoreQueryService/Query)",
   "month": "2026-12",
-  "updated": "2026-12-10T10:33:51.876Z",
+  "updated": "2026-12-11T04:32:47.831Z",
   "games": [
     {
       "appid": 2272360,
@@ -43,7 +43,7 @@
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2916700/b7fac268df18e16d8281f6abf487657451c6cb8b/library_capsule_2x.jpg?t=1796867515",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2916700/b7fac268df18e16d8281f6abf487657451c6cb8b/library_capsule_2x.jpg?t=1796961515",
       "url": "https://store.steampowered.com/app/2916700/",
       "rank": 4
     },
@@ -70,14 +70,14 @@
       "rank": 6
     },
     {
-      "appid": 2828020,
-      "title": "Citystate Metropolis",
-      "date": "2026-12-10",
+      "appid": 3216520,
+      "title": "Sandcastle",
+      "date": "2026-12-15",
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2828020/ff1991f541f1146276e1770d1a170b1cd1ca5c93/library_600x900_2x.jpg?t=1796869737",
-      "url": "https://store.steampowered.com/app/2828020/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3216520/5e1426c06e5e9f399abfcd73cee0fb5bc3c7fd02/library_capsule_2x.jpg?t=1796897280",
+      "url": "https://store.steampowered.com/app/3216520/",
       "rank": 7
     }
   ]
