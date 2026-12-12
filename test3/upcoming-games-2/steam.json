@@ -1,7 +1,7 @@
 {
   "source": "Steam store (IStoreQueryService/Query)",
   "month": "2026-12",
-  "updated": "2026-12-11T22:12:30.405Z",
+  "updated": "2026-12-12T11:54:09.125Z",
   "games": [
     {
       "appid": 2272360,
@@ -15,6 +15,17 @@
       "rank": 1
     },
     {
+      "appid": 2694490,
+      "title": "Path of Exile 2",
+      "date": "2026-12-11",
+      "platforms": [
+        "pc"
+      ],
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/c7c5fdc822e3dcb4cc39faf79d90d2d7d9a8834e/library_capsule_2x.jpg?t=1797031047",
+      "url": "https://store.steampowered.com/app/2694490/",
+      "rank": 2
+    },
+    {
       "appid": 1752080,
       "title": "HUNGER",
       "date": "2026-12-03",
@@ -23,17 +34,6 @@
       ],
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1752080/library_600x900_2x.jpg?t=1796336786",
       "url": "https://store.steampowered.com/app/1752080/",
-      "rank": 2
-    },
-    {
-      "appid": 2694490,
-      "title": "Path of Exile 2",
-      "date": "2026-12-11",
-      "platforms": [
-        "pc"
-      ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/c7c5fdc822e3dcb4cc39faf79d90d2d7d9a8834e/library_capsule_2x.jpg?t=1797012584",
-      "url": "https://store.steampowered.com/app/2694490/",
       "rank": 3
     },
     {
@@ -54,7 +54,7 @@
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4534960/215c905ee667e229cfd21280a335f4f049333276/library_capsule_2x.jpg?t=1787132605",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4534960/215c905ee667e229cfd21280a335f4f049333276/library_capsule_2x.jpg?t=1797031255",
       "url": "https://store.steampowered.com/app/4534960/",
       "rank": 5
     },
