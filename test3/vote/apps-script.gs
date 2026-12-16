@@ -3,13 +3,17 @@
  *
  * Paste this into the Apps Script editor of a Google Sheet
  * (Extensions → Apps Script) and deploy it as a web app. It records every
- * vote sent by test3/vote/ in a sheet called "Votes", and keeps a
- * "Results" sheet with the number of votes for every choice.
+ * vote sent by test3/vote/ in a tab called "Votes", and keeps two result
+ * tabs up to date:
+ *   Results  votes for each nominee, per award, most voted first
+ *   Written  the game names followers wrote themselves, with the number
+ *            of votes for each name
  * Step-by-step setup is in README.md next to this file.
  */
 
 var VOTES = 'Votes';
 var RESULTS = 'Results';
+var WRITTEN = 'Written';
 var MAX_TEXT = 60;       // longest written answer
 
 // the vote page sends each vote here
@@ -57,15 +61,23 @@ function votesSheet() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(VOTES) || ss.insertSheet(VOTES);
   if (sh.getLastRow() === 0) {
-    sh.appendRow(['Time', 'Poll', 'Category', 'Choice', 'Kind', 'Language', 'Voter']);
+    sh.appendRow(['Time', 'Poll', 'Award', 'Choice', 'Kind', 'Language', 'Voter']);
     sh.setFrozenRows(1);
   }
   if (!ss.getSheetByName(RESULTS)) {
-    // votes per choice, most voted first, for every category
+    // votes for each nominee, per award, most voted first
     ss.insertSheet(RESULTS).getRange('A1').setFormula(
-      '=QUERY(' + VOTES + '!A:G,"select B, C, D, count(A) where A is not null ' +
+      '=IFERROR(QUERY(' + VOTES + '!A:G,"select B, C, D, count(A) where E = \'option\' ' +
       'group by B, C, D order by B, C, count(A) desc ' +
-      'label B \'Poll\', C \'Category\', D \'Choice\', count(A) \'Votes\'",1)');
+      'label B \'Poll\', C \'Award\', D \'Nominee\', count(A) \'Votes\'",1),"No votes for the nominees yet")');
+  }
+  if (!ss.getSheetByName(WRITTEN)) {
+    // names followers wrote, per award, most written first. lower() counts
+    // "Hades" and "hades" together (it shows them in lower case).
+    ss.insertSheet(WRITTEN).getRange('A1').setFormula(
+      '=IFERROR(QUERY(' + VOTES + '!A:G,"select B, C, lower(D), count(A) where E = \'written\' ' +
+      'group by B, C, lower(D) order by B, C, count(A) desc ' +
+      'label B \'Poll\', C \'Award\', lower(D) \'Written game\', count(A) \'Votes\'",1),"No written games yet")');
   }
   return sh;
 }

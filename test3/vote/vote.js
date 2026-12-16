@@ -14,7 +14,12 @@
   var I = window.UniI18n || {
     t: function (k) { return k; }, isAr: function () { return false; }, onChange: function () {}
   };
-  var cfg = window.UNI_VOTE || { categories: [] };
+  var cfg = window.UNI_VOTE || { sections: [] };
+  // sections of the page, each with its categories; a plain `categories`
+  // list (no sections) still works as one untitled section
+  var sections = cfg.sections && cfg.sections.length ? cfg.sections : [{ categories: cfg.categories || [] }];
+  var cats = [];                      // every category, in page order
+  sections.forEach(function (s) { (s.categories || []).forEach(function (c) { cats.push(c); }); });
   var root = document.getElementById('voteCats');
   var MAX = 60;                       // longest written answer
   var KEY = 'uni-vote-' + (cfg.id || 'vote');
@@ -103,11 +108,12 @@
   function drawCat(cat, n) {
     var sec = document.createElement('section');
     sec.className = 'vt-cat';
-    sec.style.setProperty('--i', n);
+    sec.setAttribute('data-cat', cat.id);
+    sec.style.setProperty('--i', n % 6);
     var v = store.votes[cat.id];
     var isClosed = closed();
     var hid = 'vt-h-' + cat.id;
-    var head = '<h2 class="vt-cat-title" id="' + hid + '"><span class="vt-num">' + (n + 1) + '</span>' + esc(txt(cat.title)) + '</h2>';
+    var head = '<h3 class="vt-cat-title" id="' + hid + '"><span class="vt-num">' + (n + 1) + '</span>' + esc(txt(cat.title)) + '</h3>';
 
     // already voted: show the choice
     if (v && !editing[cat.id]) {
@@ -230,11 +236,11 @@
 
   function redraw(id, justVoted) {
     var k = -1;
-    cfg.categories.forEach(function (c, n) { if (c.id === id) k = n; });
-    var old = root.children[k];
-    var fresh = drawCat(cfg.categories[k], k);
+    cats.forEach(function (c, n) { if (c.id === id) k = n; });
+    var old = root.querySelector('.vt-cat[data-cat="' + id + '"]');
+    var fresh = drawCat(cats[k], k);
     fresh.style.animation = 'none';
-    root.replaceChild(fresh, old);
+    old.parentNode.replaceChild(fresh, old);
     if (justVoted) {
       fresh.classList.add('just-voted');
       var b = fresh.querySelector('.vt-change');
@@ -245,9 +251,21 @@
     }
   }
 
+  function votedIn(list) { return list.filter(function (c) { return store.votes[c.id]; }).length; }
+
   function progress() {
-    var total = cfg.categories.length;
-    var n = cfg.categories.filter(function (c) { return store.votes[c.id]; }).length;
+    var total = cats.length;
+    var n = votedIn(cats);
+    // how many are done in each section, on its heading and its jump button
+    sections.forEach(function (s, k) {
+      var list = s.categories || [];
+      var txtN = votedIn(list) + '/' + list.length;
+      var all = list.length > 0 && votedIn(list) === list.length;
+      ['vt-sec-count-' + k, 'vt-jump-count-' + k].forEach(function (id) {
+        var e = document.getElementById(id);
+        if (e) { e.textContent = txtN; e.classList.toggle('is-done', all); }
+      });
+    });
     var el = document.getElementById('voteProgress');
     var done = total > 0 && n === total;
     el.textContent = done ? I.t('vt.thanks') : I.t('vt.count').replace('{n}', n).replace('{m}', total);
@@ -257,6 +275,8 @@
 
   function draw() {
     document.getElementById('voteTitle').textContent = txt(cfg.title) || I.t('nav.vote');
+    var sub = document.getElementById('voteSub');
+    sub.textContent = txt(cfg.subtitle) || I.t('vt.kicker');
     var banner = document.getElementById('voteBanner');
     var isClosed = closed();
     banner.hidden = !(isClosed || preview);
@@ -264,7 +284,37 @@
     banner.classList.toggle('is-closed', isClosed);
     document.getElementById('voteNote').hidden = isClosed;
     root.innerHTML = '';
-    cfg.categories.forEach(function (c, n) { root.appendChild(drawCat(c, n)); });
+    var jump = document.getElementById('voteJump');
+    jump.innerHTML = '';
+    var titled = sections.filter(function (s) { return txt(s.title); }).length;
+    jump.hidden = titled < 2;
+    var n = 0;
+    sections.forEach(function (s, k) {
+      var wrap = document.createElement('section');
+      wrap.className = 'vt-sec';
+      wrap.id = 'sec-' + (k + 1);
+      var title = txt(s.title);
+      if (title) {
+        wrap.setAttribute('aria-labelledby', 'vt-sec-h-' + k);
+        wrap.innerHTML =
+          '<h2 class="vt-sec-title" id="vt-sec-h-' + k + '">' +
+            '<span class="vt-sec-part">' + esc(I.t('vt.part') + ' ' + (k + 1)) + '</span>' +
+            '<span class="vt-sec-name">' + esc(title) + '</span>' +
+            '<span class="vt-sec-count" id="vt-sec-count-' + k + '"></span>' +
+          '</h2>';
+        var a = document.createElement('a');
+        a.className = 'vt-jump-btn';
+        a.href = '#sec-' + (k + 1);
+        a.innerHTML = '<span>' + esc(title) + '</span><b id="vt-jump-count-' + k + '"></b>';
+        jump.appendChild(a);
+      }
+      var grid = document.createElement('div');
+      grid.className = 'vt-cats';
+      grid.setAttribute('data-n', (s.categories || []).length);
+      (s.categories || []).forEach(function (c) { grid.appendChild(drawCat(c, n++)); });
+      wrap.appendChild(grid);
+      root.appendChild(wrap);
+    });
     progress();
   }
 

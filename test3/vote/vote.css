@@ -116,6 +116,85 @@ html[lang="ar"] .vt-title { line-height: 1.3; }
 }
 .vt-banner.is-closed { border-style: solid; font-size: 15px; }
 
+/* ---------- sections ---------- */
+
+/* buttons that jump to each section, with how many are voted in it */
+.vt-jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px auto 0;
+}
+.vt-jump[hidden] { display: none; }
+.vt-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 7px 14px;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color .25s ease;
+}
+html[dir="rtl"] .vt-jump-btn { padding: 7px 14px 8px 8px; }
+.vt-jump-btn:hover { background: rgba(255, 255, 255, .14); }
+:root[data-theme="paper"] .vt-jump-btn:hover { background: rgba(90, 37, 48, .12); }
+.vt-jump-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.vt-jump-btn b, .vt-sec-count {
+  padding: 3px 9px 2px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  direction: ltr;
+}
+.vt-jump-btn b.is-done, .vt-sec-count.is-done { background: #1f9c5a; color: #fff; }
+
+.vt-sec { margin-top: clamp(30px, 5vh, 48px); scroll-margin-top: 76px; }
+.vt-sec-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 2px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+html[lang="ar"] .vt-sec-title { line-height: 1.4; }
+.vt-sec-part {
+  padding: 5px 12px 3px;
+  border-radius: 10px;
+  background: #f0b429;
+  color: #2a1208;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+html[lang="ar"] .vt-sec-part { letter-spacing: 0; font-size: 14px; padding: 2px 12px 4px; }
+.vt-sec .vt-cats { margin-top: 16px; }
+
+.vt-end {
+  margin: clamp(30px, 5vh, 46px) auto 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
 /* ---------- categories ---------- */
 
 .vt-cats {
@@ -377,6 +456,11 @@ html[lang="ar"] .vt-submit { font-size: 20px; padding-bottom: 3px; }
 html[lang="ar"] .vt-change, html[lang="ar"] .vt-cancel { font-size: 15px; padding-bottom: 2px; }
 .vt-cat.just-voted .vt-done { animation: vt-pop .5s var(--ease); }
 @keyframes vt-pop { from { transform: scale(.94); opacity: 0; } }
+
+/* four awards sit 2 × 2 on wide screens instead of 3 + 1 */
+@media (min-width: 1040px) {
+  .vt-cats[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* ---------- phone ---------- */
 
