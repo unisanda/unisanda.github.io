@@ -2,7 +2,7 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-16T03:01:40.082Z",
+  "updated": "2026-12-16T22:42:26.866Z",
   "items": [
     {
       "id": "gp-3879",
@@ -20,6 +20,24 @@
       "image": "https://www.gamerpower.com/offers/1b/6b1acda17369a.jpg",
       "url": "https://www.gamerpower.com/open/skull-and-bones-deluxe-edition-epic-games-giveaway",
       "published": 1796900689000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3829",
+      "title": "MOLOKAUST",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "itch.io",
+      "until": 1797811140000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 1000
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6ae25ef1a9917.jpg",
+      "url": "https://www.gamerpower.com/open/molokaust-itch-io-giveaway",
+      "published": 1793205937000,
       "source": "gamerpower"
     },
     {
