@@ -1608,7 +1608,7 @@ a.page-sq:hover, .pages-more:hover { transform: translateY(-3px) rotate(-4deg); 
 @keyframes sq-in { from { opacity: 0; transform: translateY(10px) scale(.85); } }
 
 /* the arrow square stands out a little */
-.pages-more { --k: 6; background: var(--ink); color: var(--bg); border-color: transparent; }
+.pages-more { --k: 7; background: var(--ink); color: var(--bg); border-color: transparent; }
 .pages-more svg { transition: transform .4s var(--ease); fill: none; }
 .pages.is-open .pages-more svg { transform: rotate(180deg); }
 .pages-more::after {          /* soft pulse so it gets noticed */

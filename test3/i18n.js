@@ -38,6 +38,25 @@
     'nav.accounts': ['Accounts worth following', 'حسابات تستحق المتابعة'],
     'nav.reviews': ['My reviews', 'مراجعاتي'],
     'nav.mygames': ['My games', 'ألعابي'],
+    'nav.vote': ['Vote', 'تصويت'],
+
+    /* community vote */
+    'vt.doc': ['Vote — Unisanda', 'تصويت — Unisanda'],
+    'vt.kicker': ['Your voice counts', 'صوتك يفرق'],
+    'vt.note': ['One vote per category. You can change it until voting ends.', 'صوت واحد لكل فئة، وتقدر تغيّره لين ينتهي التصويت.'],
+    'vt.other': ['Another game', 'لعبة ثانية'],
+    'vt.other.ph': ['Write its name', 'اكتب اسمها'],
+    'vt.submit': ['Vote', 'صوّت'],
+    'vt.sending': ['Sending…', 'جاري الإرسال…'],
+    'vt.yours': ['Your vote', 'صوتك'],
+    'vt.change': ['Change my vote', 'غيّر صوتي'],
+    'vt.cancel': ['Cancel', 'إلغاء'],
+    'vt.thanks': ['Thanks for voting!', 'شكرًا على تصويتك!'],
+    'vt.count': ['{n} of {m} voted', 'صوّتت في {n} من {m}'],
+    'vt.error': ['Your vote could not be sent. Check your connection and try again.', 'ما قدرنا نرسل صوتك. تأكد من الاتصال وحاول مرة ثانية.'],
+    'vt.preview': ['Preview: votes are not being recorded yet.', 'معاينة: الأصوات ما تتسجل للحين.'],
+    'vt.closed': ['Voting has ended. Thank you!', 'انتهى التصويت. شكرًا لكم!'],
+    'vt.nominee': ['Nominee', 'مرشح'],
 
     /* My games: widget on the links page + full page */
     'mg.doc': ['My Games — Unisanda', 'ألعابي — Unisanda'],
