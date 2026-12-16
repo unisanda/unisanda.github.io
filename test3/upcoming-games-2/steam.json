@@ -1,7 +1,7 @@
 {
   "source": "Steam store (IStoreQueryService/Query)",
   "month": "2026-12",
-  "updated": "2026-12-12T11:54:09.125Z",
+  "updated": "2026-12-16T03:01:39.900Z",
   "games": [
     {
       "appid": 2272360,
@@ -48,36 +48,36 @@
       "rank": 4
     },
     {
-      "appid": 4534960,
-      "title": "Dear Passengers",
+      "appid": 3238940,
+      "title": "A Simple Life with My Unobtrusive Sister",
       "date": "2026-12-31",
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4534960/215c905ee667e229cfd21280a335f4f049333276/library_capsule_2x.jpg?t=1797031255",
-      "url": "https://store.steampowered.com/app/4534960/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3238940/3873eea9c1933dcb136cc041766a69dc29867a8e/library_capsule_2x.jpg?t=1792806635",
+      "url": "https://store.steampowered.com/app/3238940/",
       "rank": 5
     },
     {
-      "appid": 5246700,
-      "title": "Defilade",
-      "date": "2026-12-15",
+      "appid": 2402470,
+      "title": "World of Anterra",
+      "date": "2026-12-31",
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5246700/97e21636c08765a32f7e97479aaab92393251d79/library_capsule_2x.jpg?t=1795706388",
-      "url": "https://store.steampowered.com/app/5246700/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2402470/library_600x900_2x.jpg?t=1793381322",
+      "url": "https://store.steampowered.com/app/2402470/",
       "rank": 6
     },
     {
-      "appid": 3216520,
-      "title": "Sandcastle",
-      "date": "2026-12-15",
+      "appid": 4868310,
+      "title": "Character House -Desktop Companion-",
+      "date": "2026-12-31",
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3216520/5e1426c06e5e9f399abfcd73cee0fb5bc3c7fd02/library_capsule_2x.jpg?t=1796897280",
-      "url": "https://store.steampowered.com/app/3216520/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4868310/84564aa29b1fa66b1b2cf251976233552b8ddcfc/library_capsule_2x.jpg?t=1793034077",
+      "url": "https://store.steampowered.com/app/4868310/",
       "rank": 7
     }
   ]

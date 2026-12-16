@@ -2,26 +2,8 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-15T06:53:08.557Z",
+  "updated": "2026-12-16T03:01:40.082Z",
   "items": [
-    {
-      "id": "gp-3843",
-      "title": "Letter Quest: Grimm's Journey Remastered Steam",
-      "type": "keep",
-      "kind": "game",
-      "store": "steam",
-      "storeLabel": null,
-      "until": 1797379140000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 699
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6aeb27dbc0e38.jpg",
-      "url": "https://www.gamerpower.com/open/letter-quest-grimm-s-journey-remastered-steam-key-giveaway",
-      "published": 1797239206000,
-      "source": "gamerpower"
-    },
     {
       "id": "gp-3879",
       "title": "Skull and Bones Deluxe Edition",
@@ -92,6 +74,24 @@
       "image": "https://www.gamerpower.com/offers/1b/6b0a0de4276dc.jpg",
       "url": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway",
       "published": 1795803028000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3887",
+      "title": "Courier of the Dead",
+      "type": "keep",
+      "kind": "game",
+      "store": "epic",
+      "storeLabel": "Epic Games",
+      "until": 1799020740000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 699
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b21cfbee416f.jpg",
+      "url": "https://www.gamerpower.com/open/courier-of-the-dead-epic-games-giveaway",
+      "published": 1797360125000,
       "source": "gamerpower"
     },
     {
