@@ -38,6 +38,28 @@
     'nav.accounts': ['Accounts worth following', 'حسابات تستحق المتابعة'],
     'nav.reviews': ['My reviews', 'مراجعاتي'],
     'nav.mygames': ['My games', 'ألعابي'],
+    'nav.vote': ['Awards 2026', 'جوائز 2026'],
+
+    /* community vote */
+    'vt.doc': ["UNISANDA Awards 2026 — Players' Choice", 'جوائز UNISANDA 2026 — اختيارات اللاعبين'],
+    'vt.kicker': ['Your voice counts', 'صوتك يفرق'],
+    'vt.note': ['One vote per category. Skip any category whose games you haven\'t played. You can change a vote until voting ends.', 'صوت واحد لكل فئة، وتقدر تتخطّى أي فئة ما لعبت ألعابها. وتقدر تغيّر صوتك لين ينتهي التصويت.'],
+    'vt.part': ['Part', 'القسم'],
+    'vt.sections': ['Sections', 'الأقسام'],
+    'vt.end': ['Done? Thanks for voting. You can come back and finish the rest any time.', 'خلصت؟ شكرًا على تصويتك. وتقدر ترجع وتكمل الباقي أي وقت.'],
+    'vt.other': ['Another game?', 'لعبة ثانية؟'],
+    'vt.other.ph': ['Write its name', 'اكتب اسمها'],
+    'vt.submit': ['Vote', 'صوّت'],
+    'vt.sending': ['Sending…', 'جاري الإرسال…'],
+    'vt.yours': ['Your vote', 'صوتك'],
+    'vt.change': ['Change my vote', 'غيّر صوتي'],
+    'vt.cancel': ['Cancel', 'إلغاء'],
+    'vt.thanks': ['Thanks for voting!', 'شكرًا على تصويتك!'],
+    'vt.count': ['{n} of {m} voted', 'صوّتت في {n} من {m}'],
+    'vt.error': ['Your vote could not be sent. Check your connection and try again.', 'ما قدرنا نرسل صوتك. تأكد من الاتصال وحاول مرة ثانية.'],
+    'vt.preview': ['Preview: votes are not being recorded yet.', 'معاينة: الأصوات ما تتسجل للحين.'],
+    'vt.closed': ['Voting has ended. Thank you!', 'انتهى التصويت. شكرًا لكم!'],
+    'vt.nominee': ['Nominee', 'مرشح'],
 
     /* My games: widget on the links page + full page */
     'mg.doc': ['My Games — Unisanda', 'ألعابي — Unisanda'],
