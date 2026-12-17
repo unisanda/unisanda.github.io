@@ -11,11 +11,11 @@ Each award has 5 nominees and a sixth choice, "Another game? Write its name".
 - One vote per award, and any award can be skipped. The page remembers each visitor's choices on their device, shows them back, and lets them change a vote until voting ends.
 - Votes are recorded in a Google Sheet through a small Google Apps Script (`apps-script.gs`). No paid service or API key.
 - Until `endpoint` is set in `polls.js` the page is a **preview**: it works, but votes stay on the visitor's own device, and a banner says so.
-- The nominees are empty for now and show as "Nominee 1…5" with a "Placeholder" label.
+- The nominees (five per award) are in `polls.js`. A slot can be left empty with `{ placeholder: true }`; it then shows as "Nominee N" with a "Placeholder" label.
 
 ## Changing the awards and nominees
 
-Edit `polls.js` (each field is explained at the top of the file). To add the nominees, replace each `{ placeholder: true }` with a name, or with `{ name, cover }` and a cover image in `vote/covers/`. `other: true` adds the write-in choice. `open: false` or a `closes` date ends the voting. Change `id` to start a new round.
+Edit `polls.js` (each field is explained at the top of the file). Each nominee is a name, or `{ name, cover }` with a cover image in `vote/covers/`. `other: true` adds the write-in choice. `open: false` or a `closes` date ends the voting. Change `id` to start a new round.
 
 ## Recording the votes (one-time setup, about 5 minutes)
 
