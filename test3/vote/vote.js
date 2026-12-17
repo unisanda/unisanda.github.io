@@ -101,7 +101,10 @@
   var draft = {};        // category id -> { k, text } picked but not sent yet
 
   function votedLabel(cat, v) {
-    if (!v.custom && v.k != null && cat.options[v.k]) return optLabel(cat.options[v.k], v.k);
+    var o = !v.custom && v.k != null ? cat.options[v.k] : null;
+    // the option's label (it may be translated), as long as that slot still
+    // holds the game the vote was cast for
+    if (o && optValue(o, v.k) === v.choice) return optLabel(o, v.k);
     return v.choice;
   }
 

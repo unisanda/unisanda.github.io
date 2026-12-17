@@ -21,9 +21,12 @@
                or with a cover:  { name: 'Game name', cover: 'covers/game.jpg' }
                (covers go in vote/covers/, portrait images work best)
 
-  The nominees are empty for now: every { placeholder: true } shows as
-  "Nominee 1", "Nominee 2", … with a "Placeholder" label. Replace each one
-  with the real nominee when the list is ready.
+  To leave a nominee slot empty for now, use  { placeholder: true }  : it
+  shows as "Nominee 3" (its position) with a "Placeholder" label.
+
+  Nominees: Unisanda's shortlist of 17 Dec 2026, five per award, picked
+  from the games nominated for the same category at this season's award
+  shows.
 */
 window.UNI_VOTE = {
   id: 'awards-2026',
@@ -42,8 +45,11 @@ window.UNI_VOTE = {
           title: { en: 'Game of the Year', ar: 'لعبة السنة' },
           other: true,
           options: [
-            { placeholder: true }, { placeholder: true }, { placeholder: true },
-            { placeholder: true }, { placeholder: true }
+            'Resident Evil Requiem',
+            'Phantom Blade Zero',
+            'CONTROL Resonant',
+            '007 First Light',
+            'Grand Theft Auto VI'
           ]
         },
         {
@@ -51,8 +57,11 @@ window.UNI_VOTE = {
           title: { en: 'Best Indie Game', ar: 'أفضل لعبة مستقلة (إندي)' },
           other: true,
           options: [
-            { placeholder: true }, { placeholder: true }, { placeholder: true },
-            { placeholder: true }, { placeholder: true }
+            'Big Walk',
+            'Cairn',
+            'Mewgenics',
+            'Mina the Hollower',
+            'Denshattack!'
           ]
         },
         {
@@ -60,8 +69,11 @@ window.UNI_VOTE = {
           title: { en: 'Best Multiplayer Game (online or co-op)', ar: 'أفضل لعبة جماعية (أونلاين أو تعاوني)' },
           other: true,
           options: [
-            { placeholder: true }, { placeholder: true }, { placeholder: true },
-            { placeholder: true }, { placeholder: true }
+            'Big Walk',
+            'Marathon',
+            'Meccha Chameleon',
+            'REANIMAL',
+            'Gears of War: E-Day'
           ]
         },
         {
@@ -69,8 +81,11 @@ window.UNI_VOTE = {
           title: { en: 'Best Mobile Game', ar: 'أفضل لعبة جوال' },
           other: true,
           options: [
-            { placeholder: true }, { placeholder: true }, { placeholder: true },
-            { placeholder: true }, { placeholder: true }
+            'Arknights: Endfield',
+            'Where Winds Meet',
+            'Neverness to Everness',
+            'Monster Hunter Outlanders',
+            'Pokémon Champions'
           ]
         }
       ]
@@ -83,8 +98,11 @@ window.UNI_VOTE = {
           title: { en: 'Best Story', ar: 'أفضل قصة' },
           other: true,
           options: [
-            { placeholder: true }, { placeholder: true }, { placeholder: true },
-            { placeholder: true }, { placeholder: true }
+            '007 First Light',
+            'The Blood of Dawnwalker',
+            'Resident Evil Requiem',
+            'Grand Theft Auto VI',
+            'CONTROL Resonant'
           ]
         },
         {
@@ -92,8 +110,11 @@ window.UNI_VOTE = {
           title: { en: 'Best Art Direction', ar: 'أفضل توجه فني' },
           other: true,
           options: [
-            { placeholder: true }, { placeholder: true }, { placeholder: true },
-            { placeholder: true }, { placeholder: true }
+            'CONTROL Resonant',
+            'MOUSE: P.I. For Hire',
+            'Grand Theft Auto VI',
+            'Saros',
+            'Tenebris Somnia'
           ]
         },
         {
@@ -101,8 +122,11 @@ window.UNI_VOTE = {
           title: { en: 'Best Soundtrack', ar: 'أفضل موسيقى تصويرية' },
           other: true,
           options: [
-            { placeholder: true }, { placeholder: true }, { placeholder: true },
-            { placeholder: true }, { placeholder: true }
+            'Mixtape',
+            'Grand Theft Auto VI',
+            'Ace Combat 8: Wings of Theve',
+            '007 First Light',
+            'Silver Pines'
           ]
         }
       ]
@@ -115,8 +139,11 @@ window.UNI_VOTE = {
           title: { en: 'Best Action Game', ar: 'أفضل لعبة أكشن' },
           other: true,
           options: [
-            { placeholder: true }, { placeholder: true }, { placeholder: true },
-            { placeholder: true }, { placeholder: true }
+            'Phantom Blade Zero',
+            'Onimusha: Way of the Sword',
+            'Saros',
+            'Gears of War: E-Day',
+            'Ace Combat 8: Wings of Theve'
           ]
         },
         {
@@ -124,8 +151,11 @@ window.UNI_VOTE = {
           title: { en: 'Best Action-Adventure Game', ar: 'أفضل لعبة أكشن ومغامرات' },
           other: true,
           options: [
-            { placeholder: true }, { placeholder: true }, { placeholder: true },
-            { placeholder: true }, { placeholder: true }
+            'Grand Theft Auto VI',
+            'Resident Evil Requiem',
+            'CONTROL Resonant',
+            '007 First Light',
+            'PRAGMATA'
           ]
         },
         {
@@ -133,8 +163,11 @@ window.UNI_VOTE = {
           title: { en: 'Best RPG', ar: 'أفضل لعبة تقمّص أدوار (RPG)' },
           other: true,
           options: [
-            { placeholder: true }, { placeholder: true }, { placeholder: true },
-            { placeholder: true }, { placeholder: true }
+            'The Blood of Dawnwalker',
+            'Final Fantasy Resonance',
+            'Fire Emblem: Fortune’s Weave',
+            'Monster Hunter Stories 3: Twisted Reflection',
+            'Trails in the Sky 2nd Chapter'
           ]
         },
         {
@@ -142,8 +175,11 @@ window.UNI_VOTE = {
           title: { en: 'Best Horror Game', ar: 'أفضل لعبة رعب' },
           other: true,
           options: [
-            { placeholder: true }, { placeholder: true }, { placeholder: true },
-            { placeholder: true }, { placeholder: true }
+            'Clive Barker’s Hellraiser: Revival',
+            'Resident Evil Requiem',
+            'Silent Hill: Townfall',
+            'REANIMAL',
+            'Tenebris Somnia'
           ]
         },
         {
@@ -151,8 +187,11 @@ window.UNI_VOTE = {
           title: { en: 'Best Racing Game', ar: 'أفضل لعبة سباقات' },
           other: true,
           options: [
-            { placeholder: true }, { placeholder: true }, { placeholder: true },
-            { placeholder: true }, { placeholder: true }
+            'Star Wars: Galactic Racer',
+            'Screamer',
+            'Forza Horizon 6',
+            'MotoGP 26',
+            'RIDE 6'
           ]
         }
       ]
