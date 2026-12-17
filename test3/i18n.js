@@ -103,6 +103,8 @@
     'pages.more': ['Show all pages', 'عرض كل الصفحات'],
     'pages.less': ['Hide the list', 'إخفاء القائمة'],
     'about.more': ['More about me', 'معلومات عني'],
+    'about.hi': ['Hi!', 'هلا!'],
+    'about.sub': ['Who is behind Unisanda?', 'مين ورا Unisanda؟'],
     'about.close': ['Close', 'إغلاق'],
     'about.kicker': ['About me', 'من أنا'],
     'about.speaks': ['I speak', 'أتكلم'],
