@@ -1,5 +1,5 @@
 /*
-  "About me" panel, opened from the i button next to the logo (or #about in
+  "About me" panel, opened from the About me card at the end of the page (or #about in
   the address). Text comes from about.json; X and TikTok follower counts
   are read live from the accounts page data.
 */
@@ -131,20 +131,26 @@
 
   btn.addEventListener('click', open);
 
-  /* ---------- the Bitmoji behind the bar above the footer ---------- */
+  /* ---------- the About me card at the end of the page ---------- */
 
-  // It comes out when the bottom of the page scrolls into view (the bar and
-  // the footer slide down to make room, so nothing above is covered), and
-  // goes back when the visitor scrolls away. Hover or keyboard focus also
-  // brings it out.
+  // The character rises from inside the card the first time the card is on
+  // screen, and then stays. It happens once and never changes the size of
+  // anything, so the page can't jump while scrolling.
   var meet = document.getElementById('meet');
-  if ('IntersectionObserver' in window && meet) {
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { meet.classList.toggle('is-out', en.isIntersecting); });
-    }, { threshold: 0.9 }).observe(meet);
-  } else if (meet) {
-    meet.classList.add('is-out');
+  if (meet) {
+    if ('IntersectionObserver' in window) {
+      var seen = new IntersectionObserver(function (entries) {
+        if (entries.some(function (en) { return en.isIntersecting; })) {
+          meet.classList.add('is-in');
+          seen.disconnect();
+        }
+      }, { threshold: 0.6 });
+      seen.observe(meet.querySelector('.meet-card'));
+    } else {
+      meet.classList.add('is-in');
+    }
   }
+
   closeBtn.addEventListener('click', close);
   panel.addEventListener('click', function (e) { if (e.target === panel) close(); });
   document.addEventListener('keydown', function (e) {

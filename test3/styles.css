@@ -1083,126 +1083,171 @@ html[lang="ar"] .sr-name { line-height: 1.35; }
 }
 
 /* ==========================================================
-   Bitmoji behind a bar above the footer + About me panel
+   About me card at the end of the page + About me panel
    ========================================================== */
 
+/* The card has a fixed size. The character stands in it with its head
+   above the top edge; the space for the head is the card's top margin.
+   Showing the character only moves the character (transform), never the
+   layout, so the page cannot jump. */
 .meet {
+  --mw: 104px;                       /* character width */
+  --head: calc(var(--mw) * .62);     /* how far the head stands above the card */
   display: flex;
   justify-content: center;
-  margin-top: clamp(30px, 6vh, 56px);
+  /* fixed sizes only: a margin based on the screen height would change
+     whenever a phone browser shows or hides its toolbar */
+  margin-top: calc(var(--head) + 36px);
 }
-.meet-btn {
-  --mw: 92px;                  /* character width */
+
+.meet-card {
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  padding: 0;
+  gap: 12px;
+  width: min(460px, 100%);
+  min-height: 92px;
+  padding: 16px 20px;
+  padding-inline-start: calc(var(--mw) + 34px);
   border: 0;
-  background: none;
-  color: inherit;
+  border-radius: var(--radius);
+  background: var(--tile-bg);
+  color: #fff;
+  font: inherit;
+  text-align: start;
   cursor: pointer;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 230, 236, .12),
+    0 16px 30px -18px rgba(20, 4, 8, .75);
+  transition: box-shadow .35s ease, translate .45s var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
-/* the window above the bar: short while hiding, tall when it comes out,
-   so the bar and footer move down and nothing above is covered */
-.meet-stage {
-  position: relative;
-  display: block;
-  width: min(320px, 82vw);
-  height: calc(var(--mw) * .42);
-  /* hide only below the bar's top edge; the sides stay open for the bubble */
-  clip-path: inset(-200px -200px 0 -200px);
-  transition: height .6s cubic-bezier(.2, 1.25, .4, 1);
+:root[data-theme="maroon"] .meet-card {
+  color: #1d0d12;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .5),
+    0 16px 30px -18px rgba(20, 4, 8, .7);
+}
+.meet-card:hover { translate: 0 -2px; }
+.meet-card:hover,
+.meet-card:focus-visible {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 230, 236, .24),
+    0 26px 40px -18px rgba(20, 4, 8, .8);
+}
+:root[data-theme="maroon"] .meet-card:hover,
+:root[data-theme="maroon"] .meet-card:focus-visible {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .7),
+    0 26px 40px -18px rgba(20, 4, 8, .75);
+}
+.meet-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* the character: a window that ends at the card's bottom edge and is open
+   above, so it can rise out of the card */
+.meet-figure {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 24px;
+  width: var(--mw);
+  height: calc(100% + var(--head));
+  /* hidden, not just clipped: while the character waits below the card's
+     edge it must not make the page any longer */
+  overflow: hidden;
+  pointer-events: none;
 }
 .meet-img {
   position: absolute;
   bottom: 0;
-  left: 50%;
-  width: var(--mw);
+  left: 0;
+  width: 100%;
   height: auto;
-  transform: translate(-50%, 58%);
-  transition: transform .6s cubic-bezier(.2, 1.35, .4, 1);
-  animation: peek-bob 4.8s ease-in-out 1s infinite;
+  transform: translateY(104%);                 /* waiting below the card's edge */
+  transition: transform .9s cubic-bezier(.2, 1.3, .4, 1);
   user-select: none;
   -webkit-user-drag: none;
 }
+.meet.is-in .meet-img {
+  transform: translateY(9%);
+  animation: peek-bob 5.2s ease-in-out 2s infinite;
+}
+.meet-card:hover .meet-img { animation-duration: 1.6s; animation-delay: 0s; }
 @keyframes peek-bob {
   0%, 70%, 100% { translate: 0 0; }
-  78%           { translate: 0 -6px; }
+  78%           { translate: 0 -5px; }
   86%           { translate: 0 0; }
   92%           { translate: 0 -3px; }
 }
-.meet.is-out .meet-stage,
-.meet-btn:hover .meet-stage,
-.meet-btn:focus-visible .meet-stage { height: calc(var(--mw) * 1.36); }
-.meet.is-out .meet-img,
-.meet-btn:hover .meet-img,
-.meet-btn:focus-visible .meet-img { transform: translate(-50%, 4%); animation-play-state: paused; }
 
-/* speech bubble beside the head */
-.meet-bubble {
+/* small greeting beside the head, above the card */
+.meet-hi {
   position: absolute;
-  top: 10%;
-  inset-inline-start: calc(50% + var(--mw) / 2 + 6px);
-  padding: 7px 14px 6px;
+  bottom: calc(100% + 8px);
+  inset-inline-start: calc(24px + var(--mw) + 4px);
+  padding: 5px 12px 4px;
   border-radius: 999px;
   background: var(--ink);
   color: var(--bg);
   font-family: var(--font-display);
   font-size: 15px;
+  line-height: 1.1;
   letter-spacing: .03em;
   text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
-  transform: scale(.6);
-  transition: opacity .25s ease, transform .45s cubic-bezier(.2, 1.5, .4, 1);
+  transform: scale(.5);
+  transform-origin: bottom left;
+  transition: opacity .25s ease, transform .5s cubic-bezier(.2, 1.5, .4, 1);
+  pointer-events: none;
 }
-html[dir="rtl"] .meet-bubble { inset-inline-start: auto; inset-inline-end: calc(50% + var(--mw) / 2 + 6px); }
-.meet-bubble::after {
+html[dir="rtl"] .meet-hi { transform-origin: bottom right; }
+html[lang="ar"] .meet-hi { font-size: 16px; line-height: 1.3; padding: 3px 12px 5px; }
+.meet-hi::after {                 /* tail pointing at the head */
   content: "";
   position: absolute;
-  top: 50%;
-  inset-inline-start: -12px;
-  border: 7px solid transparent;
-  border-inline-end-color: var(--ink);
-  transform: translateY(-50%);
+  top: 60%;
+  inset-inline-start: -5px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border-radius: 2px;
+  transform: rotate(45deg);
 }
-html[dir="rtl"] .meet-bubble::after { inset-inline-start: auto; inset-inline-end: -12px; border-inline-end-color: transparent; border-inline-start-color: var(--ink); }
-.meet.is-out .meet-bubble,
-.meet-btn:hover .meet-bubble,
-.meet-btn:focus-visible .meet-bubble { opacity: 1; transform: none; transition-delay: .25s; }
-html[lang="ar"] .meet-bubble { font-size: 16px; line-height: 1.3; padding: 5px 14px 4px; }
+.meet.is-in .meet-hi { opacity: 1; transform: none; transition-delay: .75s; }
 
-/* the bar it hides behind */
-.meet-bar {
-  position: relative;
-  display: block;
-  width: min(320px, 82vw);
-  height: 46px;
-  margin-top: -2px;
-  border: 1px solid rgba(255, 255, 255, .25);
-  border-radius: 16px;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 50%),
-    linear-gradient(160deg, #7a3442, #4a1822);
-  box-shadow: 0 16px 30px -16px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .2);
-  transition: transform .35s var(--ease);
+.meet-text { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }
+.meet-title {
+  font-family: var(--font-display);
+  font-size: clamp(21px, 2.1vw, 27px);
+  line-height: 1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
 }
-:root[data-theme="paper"] .meet-bar { border-color: rgba(90, 37, 48, .2); }
-.meet-btn:hover .meet-bar { transform: translateY(1px); }
-.meet-btn:focus-visible { outline: none; }
-.meet-btn:focus-visible .meet-bar { outline: 3px solid var(--ink); outline-offset: 3px; }
+html[lang="ar"] .meet-title { line-height: 1.35; }
+.meet-sub { font-size: 12.5px; font-weight: 600; opacity: .62; }
+html[lang="ar"] .meet-sub { font-size: 13.5px; }
+
+.meet-arrow {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  opacity: .5;
+  transition: opacity .3s ease, transform .45s var(--ease);
+}
+html[dir="rtl"] .meet-arrow { scale: -1 1; }
+.meet-card:hover .meet-arrow, .meet-card:focus-visible .meet-arrow { opacity: .95; transform: translate(2px, -2px); }
 
 @media (max-width: 640px) {
-  .meet-btn { --mw: 78px; }
-  .meet-bubble { font-size: 13px; padding: 6px 11px 5px; }
-  html[lang="ar"] .meet-bubble { font-size: 14px; padding: 4px 11px 3px; }
+  .meet { --mw: 88px; }
+  .meet-card { min-height: 84px; padding: 14px 16px; padding-inline-start: calc(var(--mw) + 26px); }
+  .meet-figure { inset-inline-start: 18px; }
+  .meet-hi { inset-inline-start: calc(18px + var(--mw) + 2px); font-size: 13px; }
+  html[lang="ar"] .meet-hi { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .meet-img { animation: none; }
-  .meet-stage, .meet-img { transition-duration: .01s; }
+  .meet-img, .meet-hi, .meet-card, .meet-arrow { transition: none; }
+  .meet.is-in .meet-img { animation: none; }
 }
 
 /* ---------- the panel ---------- */
