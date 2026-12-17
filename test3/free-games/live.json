@@ -2,7 +2,7 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-16T22:42:26.866Z",
+  "updated": "2026-12-17T16:46:29.881Z",
   "items": [
     {
       "id": "gp-3879",
@@ -20,6 +20,24 @@
       "image": "https://www.gamerpower.com/offers/1b/6b1acda17369a.jpg",
       "url": "https://www.gamerpower.com/open/skull-and-bones-deluxe-edition-epic-games-giveaway",
       "published": 1796900689000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3888",
+      "title": "My Time at Sandrock",
+      "type": "keep",
+      "kind": "game",
+      "store": "epic",
+      "storeLabel": "Epic Games",
+      "until": 1797638340000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 3999
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b24080c80934.jpg",
+      "url": "https://www.gamerpower.com/open/my-time-at-sandrock-epic-games-giveaway",
+      "published": 1797505602000,
       "source": "gamerpower"
     },
     {
