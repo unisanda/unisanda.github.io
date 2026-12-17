@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-16T22:44:24.058Z",
+  "updated": "2026-12-17T03:23:44.462Z",
   "games": [
     {
       "appid": 2272360,
@@ -199,25 +199,6 @@
       "rank": 10
     },
     {
-      "appid": 4234750,
-      "title": "Kaiju Princess: Super Survivor Showdown",
-      "date": "2026-12-17",
-      "platforms": [
-        "pc",
-        "mac"
-      ],
-      "players": [
-        "single"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4234750/9124aa7816a5449551ffa856a2451c9281403c19/library_capsule_2x.jpg?t=1796805408",
-      "url": "https://store.steampowered.com/app/4234750/",
-      "rank": 11
-    },
-    {
       "appid": 5489350,
       "title": "Galaxy Unwritten",
       "date": "2026-12-18",
@@ -233,6 +214,25 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5489350/571abbf922551fad0668a7188c6a159bff97e361/library_capsule_2x.jpg?t=1797343280",
       "url": "https://store.steampowered.com/app/5489350/",
+      "rank": 11
+    },
+    {
+      "appid": 3135380,
+      "title": "Verse Project",
+      "date": "2026-12-31",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "multi",
+        "coop"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3135380/10fa21d191612d908a160b541db11857a618c23b/library_capsule_2x.jpg?t=1788364795",
+      "url": "https://store.steampowered.com/app/3135380/",
       "rank": 12
     }
   ],
