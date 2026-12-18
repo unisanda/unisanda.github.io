@@ -1,6 +1,6 @@
 {
   "source": "TikTok public profile pages",
-  "updated": "2026-12-17T21:24:14.189Z",
+  "updated": "2026-12-18T01:36:12.747Z",
   "profiles": [
     {
       "handle": "iunisanda",
@@ -10,11 +10,11 @@
       "link": "Unisanda.com",
       "verified": false,
       "following": 340,
-      "followers": 52216,
-      "likes": 638144,
+      "followers": 52213,
+      "likes": 638188,
       "videos": 695,
       "url": "https://www.tiktok.com/@iunisanda",
-      "avatarKey": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-avt-0068/18fa6773439560fcc9e715d949365fca",
+      "avatarKey": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-avt-0068/18fa6773439560fcc9e715d949365fca",
       "avatar": "avatars/tt-iunisanda.jpg"
     },
     {
@@ -25,11 +25,11 @@
       "link": "Linktr.ee/rage.ggez",
       "verified": false,
       "following": 43,
-      "followers": 10908,
-      "likes": 160929,
+      "followers": 10904,
+      "likes": 161166,
       "videos": 190,
       "url": "https://www.tiktok.com/@rage.thereal",
-      "avatarKey": "https://p19-common-sign.tiktokcdn-us.com/tos-alisg-avt-0068/a24bc50685bf331c2d460dd13be3b513",
+      "avatarKey": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-avt-0068/a24bc50685bf331c2d460dd13be3b513",
       "avatar": "avatars/tt-rage.thereal.jpg"
     }
   ]
