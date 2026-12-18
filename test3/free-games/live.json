@@ -2,7 +2,7 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-17T21:24:10.353Z",
+  "updated": "2026-12-18T15:52:58.901Z",
   "items": [
     {
       "id": "gp-3888",
@@ -23,6 +23,24 @@
       "source": "gamerpower"
     },
     {
+      "id": "gp-2994",
+      "title": "Breathedge",
+      "type": "keep",
+      "kind": "game",
+      "store": "steam",
+      "storeLabel": "Steam",
+      "until": 1797724740000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 2499
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6747512096284.jpg",
+      "url": "https://www.gamerpower.com/open/breathedge-steam-key-giveaway",
+      "published": 1797584456000,
+      "source": "gamerpower"
+    },
+    {
       "id": "gp-3829",
       "title": "MOLOKAUST",
       "type": "keep",
@@ -38,6 +56,24 @@
       "image": "https://www.gamerpower.com/offers/1b/6ae25ef1a9917.jpg",
       "url": "https://www.gamerpower.com/open/molokaust-itch-io-giveaway",
       "published": 1793205937000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3894",
+      "title": "Circle Empires",
+      "type": "keep",
+      "kind": "game",
+      "store": "gog",
+      "storeLabel": "GOG",
+      "until": 1797897540000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 899
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b253db08cc1f.jpg",
+      "url": "https://www.gamerpower.com/open/circle-empires-gog-giveaway",
+      "published": 1797585255000,
       "source": "gamerpower"
     },
     {
