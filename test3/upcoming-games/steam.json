@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-18T15:55:22.590Z",
+  "updated": "2026-12-18T20:45:35.955Z",
   "games": [
     {
       "appid": 2272360,
@@ -199,24 +199,6 @@
       "rank": 10
     },
     {
-      "appid": 5489350,
-      "title": "Galaxy Unwritten",
-      "date": "2026-12-18",
-      "platforms": [
-        "pc"
-      ],
-      "players": [
-        "single"
-      ],
-      "arabic": true,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5489350/571abbf922551fad0668a7188c6a159bff97e361/library_capsule_2x.jpg?t=1797343280",
-      "url": "https://store.steampowered.com/app/5489350/",
-      "rank": 11
-    },
-    {
       "appid": 3135380,
       "title": "Verse Project",
       "date": "2026-12-31",
@@ -233,6 +215,24 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3135380/10fa21d191612d908a160b541db11857a618c23b/library_capsule_2x.jpg?t=1788364795",
       "url": "https://store.steampowered.com/app/3135380/",
+      "rank": 11
+    },
+    {
+      "appid": 1779610,
+      "title": "Farm Renovator",
+      "date": "2026-12-31",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "single"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1779610/168e72d545191003f6acb4ee6b5667f656b68e93/library_capsule_2x.jpg?t=1784544151",
+      "url": "https://store.steampowered.com/app/1779610/",
       "rank": 12
     }
   ],
