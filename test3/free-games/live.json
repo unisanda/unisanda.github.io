@@ -2,42 +2,42 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-18T20:39:51.561Z",
+  "updated": "2026-12-19T18:38:31.217Z",
   "items": [
     {
-      "id": "gp-3895",
-      "title": "PlateUp!",
+      "id": "gp-3899",
+      "title": "1000xRESIST",
       "type": "keep",
       "kind": "game",
       "store": "epic",
       "storeLabel": "Epic Games",
-      "until": 1797724740000,
+      "until": 1797811140000,
       "untilPrecision": "day",
       "price": {
         "currency": "USD",
         "old": 1999
       },
-      "image": "https://www.gamerpower.com/offers/1b/6b255922cf6b2.jpg",
-      "url": "https://www.gamerpower.com/open/plateup-epic-games-giveaway",
-      "published": 1797591847000,
+      "image": "https://www.gamerpower.com/offers/1b/6b26ab3809a03.jpg",
+      "url": "https://www.gamerpower.com/open/1000xresist-epic-games-giveaway",
+      "published": 1797678363000,
       "source": "gamerpower"
     },
     {
-      "id": "gp-2994",
-      "title": "Breathedge",
+      "id": "gp-3898",
+      "title": "Town of illustive",
       "type": "keep",
       "kind": "game",
-      "store": "steam",
-      "storeLabel": "Steam",
-      "until": 1797724740000,
+      "store": "stove",
+      "storeLabel": "STOVE",
+      "until": 1797811140000,
       "untilPrecision": "day",
       "price": {
         "currency": "USD",
-        "old": 2499
+        "old": 999
       },
-      "image": "https://www.gamerpower.com/offers/1b/6747512096284.jpg",
-      "url": "https://www.gamerpower.com/open/breathedge-steam-key-giveaway",
-      "published": 1797584456000,
+      "image": "https://www.gamerpower.com/offers/1b/6b26a318536cc.jpg",
+      "url": "https://www.gamerpower.com/open/town-of-illustive-stove-giveaway",
+      "published": 1797678047000,
       "source": "gamerpower"
     },
     {
