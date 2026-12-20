@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-19T13:30:45.127Z",
+  "updated": "2026-12-20T15:22:12.094Z",
   "games": [
     {
       "appid": 2272360,
@@ -86,25 +86,6 @@
       "rank": 4
     },
     {
-      "appid": 1752080,
-      "title": "HUNGER",
-      "date": "2026-12-03",
-      "platforms": [
-        "pc"
-      ],
-      "players": [
-        "multi",
-        "coop"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1752080/library_600x900_2x.jpg?t=1796336786",
-      "url": "https://store.steampowered.com/app/1752080/",
-      "rank": 5
-    },
-    {
       "appid": 5246700,
       "title": "Defilade",
       "date": "2026-12-15",
@@ -123,6 +104,25 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5246700/97e21636c08765a32f7e97479aaab92393251d79/library_capsule_2x.jpg?t=1797346593",
       "url": "https://store.steampowered.com/app/5246700/",
+      "rank": 5
+    },
+    {
+      "appid": 1752080,
+      "title": "HUNGER",
+      "date": "2026-12-03",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "multi",
+        "coop"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1752080/library_600x900_2x.jpg?t=1796336786",
+      "url": "https://store.steampowered.com/app/1752080/",
       "rank": 6
     },
     {
@@ -197,7 +197,7 @@
       "dlc": false,
       "gamePass": false,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2764530/afb694dc120bc1e11dc51336b39d1a79359869ec/library_capsule_2x.jpg?t=1791893020",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2764530/074102329b0a2b776373ee1e865e21c0a255af39/library_capsule_2x.jpg?t=1797762573",
       "url": "https://store.steampowered.com/app/2764530/",
       "rank": 10
     },
