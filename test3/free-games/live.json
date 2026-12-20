@@ -2,7 +2,7 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-20T02:03:03.049Z",
+  "updated": "2026-12-20T08:29:53.343Z",
   "items": [
     {
       "id": "gp-3899",
@@ -20,24 +20,6 @@
       "image": "https://www.gamerpower.com/offers/1b/6b26ab3809a03.jpg",
       "url": "https://www.gamerpower.com/open/1000xresist-epic-games-giveaway",
       "published": 1797678363000,
-      "source": "gamerpower"
-    },
-    {
-      "id": "gp-3898",
-      "title": "Town of illustive",
-      "type": "keep",
-      "kind": "game",
-      "store": "stove",
-      "storeLabel": "STOVE",
-      "until": 1797811140000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 999
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6b26a318536cc.jpg",
-      "url": "https://www.gamerpower.com/open/town-of-illustive-stove-giveaway",
-      "published": 1797678047000,
       "source": "gamerpower"
     },
     {
