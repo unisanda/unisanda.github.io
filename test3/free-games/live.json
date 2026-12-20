@@ -2,7 +2,7 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-19T18:38:31.217Z",
+  "updated": "2026-12-20T02:03:03.049Z",
   "items": [
     {
       "id": "gp-3899",
@@ -236,6 +236,24 @@
       "image": "https://www.gamerpower.com/offers/1b/6b1a056d75138.jpg",
       "url": "https://www.gamerpower.com/open/wondering-heart-epic-games-giveaway",
       "published": 1796849437000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3900",
+      "title": "Bebok Invasion",
+      "type": "keep",
+      "kind": "game",
+      "store": "other",
+      "storeLabel": "Xbox",
+      "until": null,
+      "untilPrecision": null,
+      "price": {
+        "currency": "USD",
+        "old": 449
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b27162120ac1.jpg",
+      "url": "https://www.gamerpower.com/open/bebok-invasion-xbox-giveaway",
+      "published": 1797706528000,
       "source": "gamerpower"
     },
     {
