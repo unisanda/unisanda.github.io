@@ -2,60 +2,24 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-20T08:29:53.343Z",
+  "updated": "2026-12-20T19:27:19.449Z",
   "items": [
     {
-      "id": "gp-3899",
-      "title": "1000xRESIST",
+      "id": "gp-3901",
+      "title": "Graveyard Keeper",
       "type": "keep",
       "kind": "game",
       "store": "epic",
       "storeLabel": "Epic Games",
-      "until": 1797811140000,
+      "until": 1797897540000,
       "untilPrecision": "day",
       "price": {
         "currency": "USD",
         "old": 1999
       },
-      "image": "https://www.gamerpower.com/offers/1b/6b26ab3809a03.jpg",
-      "url": "https://www.gamerpower.com/open/1000xresist-epic-games-giveaway",
-      "published": 1797678363000,
-      "source": "gamerpower"
-    },
-    {
-      "id": "gp-3896",
-      "title": "Vampire Party",
-      "type": "keep",
-      "kind": "game",
-      "store": "steam",
-      "storeLabel": "Steam",
-      "until": 1797811140000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 199
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6b256a77eb1bf.jpg",
-      "url": "https://www.gamerpower.com/open/vampire-party-steam-giveaway",
-      "published": 1797596298000,
-      "source": "gamerpower"
-    },
-    {
-      "id": "gp-3829",
-      "title": "MOLOKAUST",
-      "type": "keep",
-      "kind": "game",
-      "store": "itch",
-      "storeLabel": "itch.io",
-      "until": 1797811140000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 1000
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6ae25ef1a9917.jpg",
-      "url": "https://www.gamerpower.com/open/molokaust-itch-io-giveaway",
-      "published": 1793205937000,
+      "image": "https://www.gamerpower.com/offers/1b/6b27fc3faeadd.jpg",
+      "url": "https://www.gamerpower.com/open/graveyard-keeper-epic-games-giveaway",
+      "published": 1797764678000,
       "source": "gamerpower"
     },
     {
