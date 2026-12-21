@@ -2,42 +2,24 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-20T19:27:19.449Z",
+  "updated": "2026-12-21T23:09:51.801Z",
   "items": [
     {
-      "id": "gp-3901",
-      "title": "Graveyard Keeper",
+      "id": "gp-3902",
+      "title": "Demonic Mahjong",
       "type": "keep",
       "kind": "game",
       "store": "epic",
       "storeLabel": "Epic Games",
-      "until": 1797897540000,
+      "until": 1797983940000,
       "untilPrecision": "day",
       "price": {
         "currency": "USD",
-        "old": 1999
+        "old": 1699
       },
-      "image": "https://www.gamerpower.com/offers/1b/6b27fc3faeadd.jpg",
-      "url": "https://www.gamerpower.com/open/graveyard-keeper-epic-games-giveaway",
-      "published": 1797764678000,
-      "source": "gamerpower"
-    },
-    {
-      "id": "gp-3894",
-      "title": "Circle Empires",
-      "type": "keep",
-      "kind": "game",
-      "store": "gog",
-      "storeLabel": "GOG",
-      "until": 1797897540000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 899
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6b253db08cc1f.jpg",
-      "url": "https://www.gamerpower.com/open/circle-empires-gog-giveaway",
-      "published": 1797585255000,
+      "image": "https://www.gamerpower.com/offers/1b/6b294df24ad5d.jpg",
+      "url": "https://www.gamerpower.com/open/demonic-mahjong-epic-games-giveaway",
+      "published": 1797851113000,
       "source": "gamerpower"
     },
     {
