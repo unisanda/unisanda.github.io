@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-20T15:22:12.094Z",
+  "updated": "2026-12-21T15:55:57.034Z",
   "games": [
     {
       "appid": 2272360,
@@ -19,7 +19,7 @@
       "dlc": false,
       "gamePass": false,
       "hot": true,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/c7dfb77d135e6da1b8a392af39b4272c59b1162a/library_capsule_2x.jpg?t=1796889810",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/c7dfb77d135e6da1b8a392af39b4272c59b1162a/library_capsule_2x.jpg?t=1797861289",
       "url": "https://store.steampowered.com/app/2272360/",
       "rank": 1
     },
@@ -164,25 +164,6 @@
       "rank": 8
     },
     {
-      "appid": 4868310,
-      "title": "Character House -Desktop Companion-",
-      "date": "2026-12-31",
-      "platforms": [
-        "pc",
-        "mac"
-      ],
-      "players": [
-        "single"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4868310/84564aa29b1fa66b1b2cf251976233552b8ddcfc/library_capsule_2x.jpg?t=1793034077",
-      "url": "https://store.steampowered.com/app/4868310/",
-      "rank": 9
-    },
-    {
       "appid": 2764530,
       "title": "Purble Place 3D",
       "date": "2026-12-31",
@@ -197,9 +178,9 @@
       "dlc": false,
       "gamePass": false,
       "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2764530/074102329b0a2b776373ee1e865e21c0a255af39/library_capsule_2x.jpg?t=1797762573",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2764530/074102329b0a2b776373ee1e865e21c0a255af39/library_capsule_2x.jpg?t=1797859942",
       "url": "https://store.steampowered.com/app/2764530/",
-      "rank": 10
+      "rank": 9
     },
     {
       "appid": 3135380,
@@ -218,7 +199,7 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3135380/10fa21d191612d908a160b541db11857a618c23b/library_capsule_2x.jpg?t=1788364795",
       "url": "https://store.steampowered.com/app/3135380/",
-      "rank": 11
+      "rank": 10
     },
     {
       "appid": 1779610,
@@ -236,6 +217,26 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1779610/168e72d545191003f6acb4ee6b5667f656b68e93/library_capsule_2x.jpg?t=1784544151",
       "url": "https://store.steampowered.com/app/1779610/",
+      "rank": 11
+    },
+    {
+      "appid": 4170840,
+      "title": "Akina",
+      "date": "2026-12-31",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "single",
+        "multi",
+        "coop"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4170840/ddc162d4840950478be13d724a4a0f5a9f65260d/library_capsule_2x.jpg?t=1773280523",
+      "url": "https://store.steampowered.com/app/4170840/",
       "rank": 12
     }
   ],
