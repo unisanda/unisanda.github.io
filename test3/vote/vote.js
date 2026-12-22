@@ -217,6 +217,8 @@
       if (!vote || !submit || submit.disabled) return;
       submit.disabled = true;
       submit.textContent = I.t('vt.sending');
+      // the small one-colour loader next to "Sending…"
+      if (window.UniLoader) submit.insertBefore(UniLoader.make({ size: 'sm', decorative: true }), submit.firstChild);
       sec.classList.add('is-sending');
       send(cat, vote, form.querySelector('.vt-hp').value).then(function () {
         store.votes[cat.id] = vote;

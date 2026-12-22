@@ -393,6 +393,10 @@ html[lang="ar"] .vt-tag { letter-spacing: 0; font-size: 11px; padding: 1px 8px 2
   -webkit-tap-highlight-color: transparent;
 }
 .vt-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   flex: 1 1 auto;
   height: 48px;
   background: #5a2530;
@@ -405,6 +409,7 @@ html[lang="ar"] .vt-tag { letter-spacing: 0; font-size: 11px; padding: 1px 8px 2
 .vt-submit:hover:not(:disabled) { background: #7a2f40; transform: translateY(-1px); }
 :root[data-theme="paper"] .vt-submit:hover:not(:disabled) { background: #ffe3ea; }
 .vt-submit:disabled { opacity: .4; cursor: default; }
+.vt-cat.is-sending .vt-submit:disabled { opacity: .85; }   /* sending: keep the loader readable */
 .vt-cancel {
   flex: none;
   height: 48px;

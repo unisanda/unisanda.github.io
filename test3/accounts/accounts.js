@@ -124,10 +124,11 @@
     }
   }
 
+  var wait = window.UniLoader ? UniLoader.show(host) : { done: function () {} };
   fetch('profiles.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) { profiles = (d && d.profiles) || []; render(); })
-    .catch(function () { render(); });
+    .then(function (d) { profiles = (d && d.profiles) || []; wait.done(); render(); })
+    .catch(function () { wait.done(); render(); });
 
   I.onChange(function () { cards.forEach(texts); });
 })();

@@ -21,6 +21,7 @@
     'lang.ar': ['العربية', 'العربية'],
     'theme': ['Switch background colour', 'تبديل لون الخلفية'],
     'back': ['Links', 'الروابط'],
+    'loading': ['Loading', 'جاري التحميل'],
     'back.aria': ['Back to links', 'رجوع إلى الروابط'],
 
     /* links page */

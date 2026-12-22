@@ -312,3 +312,7 @@ html[dir="rtl"] .g2-hot { right: auto; left: -10px; }
 @media (prefers-reduced-motion: reduce) {
   .up2-hero-art, .g2, .g2-hot { animation: none; }
 }
+
+/* placeholder cards while the list loads (see loader.js) */
+.g2--ghost { animation: none; }
+.g2--ghost .uni-ghost { width: 100%; aspect-ratio: 2 / 3.4; margin-top: 36px; border-radius: 40px; }

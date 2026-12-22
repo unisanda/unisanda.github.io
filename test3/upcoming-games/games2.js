@@ -80,10 +80,37 @@
     return { month: month, games: list };
   }
 
+  // The month's artwork comes from games.js, so it can show at once instead
+  // of leaving an empty frame while the Steam list loads. (If the feed says
+  // a different month, build() swaps it for the month title.)
+  var now = new Date();
+  if (data.hero && data.month === now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0')) {
+    hero.src = data.hero;
+    hero.hidden = false;
+  }
+
+  // while steam.json is on its way: the loader above the grid and ghost
+  // cards where the posters will be (only if the wait is noticeable)
+  var wait = window.UniLoader
+    ? UniLoader.show(grid, {
+        place: 'before', size: 'lg',
+        onShow: function () {
+          UniLoader.ghosts(6).forEach(function (g) {
+            var li = document.createElement('li');
+            li.className = 'g2 g2--ghost';
+            li.appendChild(g);
+            grid.appendChild(li);
+          });
+        }
+      })
+    : { done: function () {} };
+
   var started = false;
   function go(feed) {
     if (started) return;
     started = true;
+    wait.done();
+    grid.innerHTML = '';
     var m = merge(feed);
     build(m.games, m.month);
   }
