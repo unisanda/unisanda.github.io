@@ -168,7 +168,14 @@
     if (img && name) img.alt = I.t('acc.avatar') + ' ' + name.textContent;
   }
 
-  function fill(host, list, make) {
+  function waitIn(id) {
+    return window.UniLoader ? UniLoader.show(document.getElementById(id)) : { done: function () {} };
+  }
+  var igWait = waitIn('accounts-ig');
+  var ttWait = waitIn('accounts-tt');
+
+  function fill(host, list, make, wait) {
+    wait.done();
     host.innerHTML = '';
     var cards = list.map(make);
     cards.forEach(function (c) { texts(c); host.appendChild(c); });
@@ -183,13 +190,13 @@
 
   fetch('accounts.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) { igCards = fill(document.getElementById('accounts-ig'), (d && d.instagram) || [], igCard); })
-    .catch(function () { igCards = fill(document.getElementById('accounts-ig'), [], igCard); });
+    .then(function (d) { igCards = fill(document.getElementById('accounts-ig'), (d && d.instagram) || [], igCard, igWait); })
+    .catch(function () { igCards = fill(document.getElementById('accounts-ig'), [], igCard, igWait); });
 
   fetch('tiktok.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) { ttCards = fill(document.getElementById('accounts-tt'), (d && d.profiles) || [], ttCard); })
-    .catch(function () { ttCards = fill(document.getElementById('accounts-tt'), [], ttCard); });
+    .then(function (d) { ttCards = fill(document.getElementById('accounts-tt'), (d && d.profiles) || [], ttCard, ttWait); })
+    .catch(function () { ttCards = fill(document.getElementById('accounts-tt'), [], ttCard, ttWait); });
 
   I.onChange(function () { igCards.concat(ttCards).forEach(texts); });
 })();

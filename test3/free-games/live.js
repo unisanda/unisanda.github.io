@@ -85,6 +85,7 @@
   var grid = el('div', 'live-grid');
   grid.setAttribute('role', 'list');
   var empty = el('p', 'live-empty');
+  var loading = true;            // until live.json has arrived (or failed)
   grid.id = 'live-grid';
   var more = el('button', 'live-more',
     '<span class="live-more-text"></span>' +
@@ -202,6 +203,8 @@
   }
 
   function render() {
+    // still waiting for live.json: no "nothing here" text yet, the loader shows instead
+    if (loading) { empty.hidden = true; headText(); return; }
     var items = current((feed && feed.items) || []);
     grid.innerHTML = '';
     cards = items.map(makeCard);
@@ -244,10 +247,12 @@
   /* ---------- load ---------- */
 
   render();
+  var wait = window.UniLoader ? UniLoader.show(grid) : { done: function () {} };
+  function loaded(data) { loading = false; wait.done(); feed = data; render(); }
   fetch('live.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (data) { feed = data || { items: [] }; render(); })
-    .catch(function () { feed = null; render(); });
+    .then(function (data) { loaded(data || { items: [] }); })
+    .catch(function () { loaded(null); });
 
   I.onChange(function () { headText(); cards.forEach(cardText); moreText(); empty.textContent = I.t(feed && feed.updated ? 'live.empty' : 'live.waiting'); });
 })();

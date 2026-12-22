@@ -1983,3 +1983,175 @@ html[dir="rtl"] .tile--games:hover .mgw-btn svg { transform: translate(-2px, -2p
   .mgw-btn { grid-area: btn; justify-content: center; font-size: 15px; padding: 11px 16px 10px; }
   html[dir="rtl"] .mgw-btn { padding-inline: 16px; }
 }
+
+/* ==========================================================
+   Unisanda loader (loader.js): the unicorn logo with lightning
+   striking around it, one bolt after another, and "Loading…"
+   Also .uni-ghost: a shimmering placeholder block.
+   ========================================================== */
+
+.uni-loader {
+  --size: 68px;
+  --bolt: rgba(255, 245, 248, .95);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--size) * .34);
+  color: var(--ink);
+  animation: uni-loader-in .35s ease backwards;
+}
+@keyframes uni-loader-in { from { opacity: 0; } }
+:root[data-theme="paper"] .uni-loader { --bolt: #c2405c; }
+.uni-loader--lg { --size: 96px; }
+
+/* as its own block in a page: centred, with room for the bolts */
+.uni-loader--block {
+  display: flex;
+  width: 100%;
+  grid-column: 1 / -1;
+  padding: calc(var(--size) * .7) 16px calc(var(--size) * .5);
+}
+
+.uni-loader-mark {
+  position: relative;
+  flex: none;
+  width: var(--size);
+  aspect-ratio: 1;
+}
+.uni-loader-logo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .35)) drop-shadow(0 0 14px rgba(var(--glow), .35));
+  animation: uni-loader-charge 1.5s ease-in-out infinite;
+}
+:root[data-theme="paper"] .uni-loader-logo {
+  filter:
+    drop-shadow(0 0 1.5px rgba(90, 37, 48, .9))
+    drop-shadow(0 5px 10px rgba(90, 37, 48, .4))
+    drop-shadow(0 0 18px rgba(90, 37, 48, .4));
+}
+/* the logo swells a little as each pair of bolts strikes */
+@keyframes uni-loader-charge {
+  0%, 100% { transform: scale(.96); }
+  50%      { transform: scale(1.05); }
+}
+
+.uni-loader-glow {
+  position: absolute;
+  inset: -34%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--glow), .5), rgba(var(--glow), .14) 48%, transparent 72%);
+  filter: blur(8px);
+  animation: uni-loader-glow 1.5s ease-in-out infinite;
+}
+@keyframes uni-loader-glow {
+  0%, 100% { opacity: .45; transform: scale(.94); }
+  50%      { opacity: .95; transform: scale(1.08); }
+}
+
+/* six bolts, struck in turn around the logo: a spinner made of lightning */
+.uni-loader-bolts {
+  position: absolute;
+  inset: -65%;
+  width: 230%;
+  height: 230%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(var(--glow), .9));
+}
+.uni-loader-bolts polyline {
+  fill: none;
+  stroke: var(--bolt);
+  stroke-width: 2.6;
+  stroke-linejoin: bevel;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: uni-loader-zap 1.5s linear infinite;
+  animation-delay: calc(var(--k) * .25s);
+}
+@keyframes uni-loader-zap {
+  0%   { opacity: 0; }
+  3%   { opacity: 1; }
+  8%   { opacity: .15; }
+  12%  { opacity: .9; }
+  24%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.uni-loader-text {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+html[lang="ar"] .uni-loader-text { letter-spacing: 0; font-size: 17px; line-height: 1.4; }
+.uni-loader-dots i { font-style: normal; animation: uni-loader-dot 1.5s ease-in-out infinite; }
+.uni-loader-dots i:nth-child(2) { animation-delay: .2s; }
+.uni-loader-dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes uni-loader-dot {
+  0%, 60%, 100% { opacity: .2; }
+  30%           { opacity: 1; }
+}
+
+/* small, inside a button or next to text: one colour, the text colour */
+.uni-loader--sm {
+  --size: 28px;
+  --bolt: currentColor;
+  flex-direction: row;
+  gap: 8px;
+  color: inherit;
+  vertical-align: middle;
+}
+:root[data-theme="paper"] .uni-loader--sm { --bolt: currentColor; }
+.uni-loader--sm .uni-loader-glow { display: none; }
+.uni-loader--sm .uni-loader-bolts { inset: -45%; width: 190%; height: 190%; filter: none; }
+.uni-loader--sm .uni-loader-bolts polyline { stroke-width: 9; }
+.uni-loader-sil {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+  animation: uni-loader-charge 1.5s ease-in-out infinite;
+}
+.uni-loader--sm .uni-loader-text { color: inherit; font-size: inherit; letter-spacing: inherit; }
+
+/* ---------- placeholder block while content loads ---------- */
+
+.uni-ghost {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+  animation: uni-loader-in .4s ease backwards;
+  animation-delay: calc(var(--k, 0) * 60ms);
+}
+.uni-ghost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(var(--glow), .16) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: uni-ghost-sweep 1.5s ease-in-out infinite;
+  animation-delay: calc(var(--k, 0) * 90ms);
+}
+@keyframes uni-ghost-sweep { to { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  /* no flicker: a still logo with two faint bolts, and the word "Loading" */
+  .uni-loader, .uni-loader-logo, .uni-loader-sil, .uni-loader-glow,
+  .uni-loader-bolts polyline, .uni-loader-dots i, .uni-ghost, .uni-ghost::after { animation: none; }
+  .uni-loader-bolts polyline:nth-child(1), .uni-loader-bolts polyline:nth-child(4) { opacity: .55; }
+  .uni-loader-dots i { opacity: 1; }
+}
