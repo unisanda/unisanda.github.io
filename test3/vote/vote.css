@@ -312,6 +312,7 @@ html[lang="ar"] .vt-cat-title { line-height: 1.4; }
 }
 .vt-opt-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .vt-opt-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.vt-opt-from { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; opacity: .62; }
 
 /* placeholder label on sample options */
 .vt-tag {

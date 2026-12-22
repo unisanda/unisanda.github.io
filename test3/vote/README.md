@@ -1,10 +1,10 @@
 # UNISANDA Awards 2026 – Players' Choice
 
-The voting page for followers at `/test3/vote/` ("Awards 2026" in the pages menu on the links page). 12 awards in 3 sections:
+The voting page for followers at `/test3/vote/` ("Awards 2026" in the pages menu on the links page). 16 awards in 3 sections:
 
-1. **Main game awards:** Game of the Year, Best Indie Game, Best Multiplayer Game (online or co-op), Best Mobile Game
-2. **Story, art and sound:** Best Story, Best Art Direction, Best Soundtrack
-3. **Best games by genre:** Action, Action-Adventure, RPG, Horror, Racing
+1. **Main game awards:** Game of the Year, Best Indie Game, Best Multiplayer Game (online or co-op), Best Mobile Game, Best Ongoing Game, Most Anticipated Game
+2. **Story, art and sound:** Best Story, Best Art Direction, Best Soundtrack, Best Character
+3. **Best games by genre:** Action, Action-Adventure, RPG, Horror, Racing, Family
 
 Each award has 5 nominees and a sixth choice, "Another game? Write its name".
 

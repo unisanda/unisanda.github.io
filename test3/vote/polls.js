@@ -17,16 +17,17 @@
                (01-, 02-, …) so the results sort in the same order.
       title    { en, ar }
       other    true adds the "Another game? Write its name" choice
+      otherLabel  { en, ar }, optional: other wording for that choice
       options  the 5 nominees. Either a name:  'Game name'
                or with a cover:  { name: 'Game name', cover: 'covers/game.jpg' }
                (covers go in vote/covers/, portrait images work best)
+               Add  from: 'Game name'  to show a small line under the name
+               (used for the characters).
 
   To leave a nominee slot empty for now, use  { placeholder: true }  : it
   shows as "Nominee 3" (its position) with a "Placeholder" label.
 
-  Nominees: Unisanda's shortlist of 17 Dec 2026, five per award, picked
-  from the games nominated for the same category at this season's award
-  shows.
+  Nominees: Unisanda's own picks, last updated 22 Dec 2026.
 */
 window.UNI_VOTE = {
   id: 'awards-2026',
@@ -58,7 +59,7 @@ window.UNI_VOTE = {
           other: true,
           options: [
             'Big Walk',
-            'Cairn',
+            'Orbitals',
             'Mewgenics',
             'Mina the Hollower',
             'Denshattack!'
@@ -73,7 +74,7 @@ window.UNI_VOTE = {
             'Marathon',
             'Meccha Chameleon',
             'REANIMAL',
-            'Gears of War: E-Day'
+            'Call of Duty: Modern Warfare 4'
           ]
         },
         {
@@ -87,6 +88,30 @@ window.UNI_VOTE = {
             'Monster Hunter Outlanders',
             'Pokémon Champions'
           ]
+        },
+        {
+          id: '05-ongoing',
+          title: { en: 'Best Ongoing Game', ar: 'أفضل لعبة مستمرة' },
+          other: true,
+          options: [
+            'No Man\'s Sky',
+            'Fortnite',
+            'ARC Raiders',
+            'Warframe',
+            'Helldivers 2'
+          ]
+        },
+        {
+          id: '06-anticipated',
+          title: { en: 'Most Anticipated Game', ar: 'أكثر لعبة منتظرة' },
+          other: true,
+          options: [
+            'The Witcher IV',
+            'Fable',
+            'Stranger Than Heaven',
+            'Kingdom Hearts IV',
+            'Resident Evil Veronica'
+          ]
         }
       ]
     },
@@ -94,7 +119,7 @@ window.UNI_VOTE = {
       title: { en: 'Story, art and sound', ar: 'القصة والفن والصوت' },
       categories: [
         {
-          id: '05-story',
+          id: '07-story',
           title: { en: 'Best Story', ar: 'أفضل قصة' },
           other: true,
           options: [
@@ -106,19 +131,19 @@ window.UNI_VOTE = {
           ]
         },
         {
-          id: '06-art',
+          id: '08-art',
           title: { en: 'Best Art Direction', ar: 'أفضل توجه فني' },
           other: true,
           options: [
             'CONTROL Resonant',
             'MOUSE: P.I. For Hire',
             'Grand Theft Auto VI',
-            'Saros',
-            'Tenebris Somnia'
+            'The Legend of Zelda: Ocarina of Time',
+            'Phantom Blade Zero'
           ]
         },
         {
-          id: '07-soundtrack',
+          id: '09-soundtrack',
           title: { en: 'Best Soundtrack', ar: 'أفضل موسيقى تصويرية' },
           other: true,
           options: [
@@ -126,7 +151,20 @@ window.UNI_VOTE = {
             'Grand Theft Auto VI',
             'Ace Combat 8: Wings of Theve',
             '007 First Light',
-            'Silver Pines'
+            'CONTROL Resonant'
+          ]
+        },
+        {
+          id: '10-character',
+          title: { en: 'Best Character', ar: 'أفضل شخصية' },
+          other: true,
+          otherLabel: { en: 'Someone else?', ar: 'شخصية ثانية؟' },
+          options: [
+            { name: 'Manni L. Perez', from: 'Grand Theft Auto VI' },
+            { name: 'Angela Sant\'Albano', from: 'Resident Evil Requiem' },
+            { name: 'Patrick Gibson', from: '007 First Light' },
+            { name: 'Marcus Fenix', from: 'Gears of War: E-Day' },
+            { name: 'Zoe De Vera', from: 'CONTROL Resonant' }
           ]
         }
       ]
@@ -135,19 +173,19 @@ window.UNI_VOTE = {
       title: { en: 'Best games by genre', ar: 'أفضل الألعاب حسب النوع' },
       categories: [
         {
-          id: '08-action',
+          id: '11-action',
           title: { en: 'Best Action Game', ar: 'أفضل لعبة أكشن' },
           other: true,
           options: [
             'Phantom Blade Zero',
             'Onimusha: Way of the Sword',
-            'Saros',
-            'Gears of War: E-Day',
+            '007 First Light',
+            'Grand Theft Auto VI',
             'Ace Combat 8: Wings of Theve'
           ]
         },
         {
-          id: '09-action-adventure',
+          id: '12-action-adventure',
           title: { en: 'Best Action-Adventure Game', ar: 'أفضل لعبة أكشن ومغامرات' },
           other: true,
           options: [
@@ -159,7 +197,7 @@ window.UNI_VOTE = {
           ]
         },
         {
-          id: '10-rpg',
+          id: '13-rpg',
           title: { en: 'Best RPG', ar: 'أفضل لعبة تقمّص أدوار (RPG)' },
           other: true,
           options: [
@@ -171,7 +209,7 @@ window.UNI_VOTE = {
           ]
         },
         {
-          id: '11-horror',
+          id: '14-horror',
           title: { en: 'Best Horror Game', ar: 'أفضل لعبة رعب' },
           other: true,
           options: [
@@ -179,11 +217,11 @@ window.UNI_VOTE = {
             'Resident Evil Requiem',
             'Silent Hill: Townfall',
             'REANIMAL',
-            'Tenebris Somnia'
+            'The Sinking City 2'
           ]
         },
         {
-          id: '12-racing',
+          id: '15-racing',
           title: { en: 'Best Racing Game', ar: 'أفضل لعبة سباقات' },
           other: true,
           options: [
@@ -192,6 +230,18 @@ window.UNI_VOTE = {
             'Forza Horizon 6',
             'MotoGP 26',
             'RIDE 6'
+          ]
+        },
+        {
+          id: '16-family',
+          title: { en: 'Best Family Game', ar: 'أفضل لعبة عائلية' },
+          other: true,
+          options: [
+            'Pokémon Pokopia',
+            'Big Walk',
+            'LEGO Batman: Legacy of the Dark Knight',
+            'Minecraft Dungeons II',
+            'Orbitals'
           ]
         }
       ]

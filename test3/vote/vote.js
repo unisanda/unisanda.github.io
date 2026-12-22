@@ -144,7 +144,8 @@
       return '<label class="vt-opt' + (cover ? ' has-cover' : '') + '">' +
         '<input type="radio" name="' + name + '" value="' + k + '"' + (d.k === k ? ' checked' : '') + (isClosed ? ' disabled' : '') + '>' +
         cover +
-        '<span class="vt-opt-name" dir="auto">' + esc(optLabel(o, k)) + '</span>' +
+        '<span class="vt-opt-name" dir="auto">' + esc(optLabel(o, k)) +
+          (typeof o === 'object' && o.from ? '<small class="vt-opt-from">' + esc(o.from) + '</small>' : '') + '</span>' +
         (typeof o === 'object' && o.placeholder ? '<span class="vt-tag">' + esc(I.t('mg.placeholder')) + '</span>' : '') +
         '<span class="vt-dot" aria-hidden="true"></span>' +
       '</label>';
@@ -153,9 +154,9 @@
     var other = cat.other
       ? '<label class="vt-opt vt-opt--other">' +
           '<input type="radio" name="' + name + '" value="other"' + (d.k === 'other' ? ' checked' : '') + (isClosed ? ' disabled' : '') + '>' +
-          '<span class="vt-opt-name">' + esc(I.t('vt.other')) + '</span>' +
+          '<span class="vt-opt-name">' + esc(txt(cat.otherLabel) || I.t('vt.other')) + '</span>' +
           '<input class="vt-text" type="text" maxlength="' + MAX + '" dir="auto" autocomplete="off" enterkeyhint="done" ' +
-            'placeholder="' + esc(I.t('vt.other.ph')) + '" aria-label="' + esc(I.t('vt.other') + ': ' + I.t('vt.other.ph')) + '" value="' + esc(d.text || '') + '"' + (isClosed ? ' disabled' : '') + '>' +
+            'placeholder="' + esc(I.t('vt.other.ph')) + '" aria-label="' + esc((txt(cat.otherLabel) || I.t('vt.other')) + ': ' + I.t('vt.other.ph')) + '" value="' + esc(d.text || '') + '"' + (isClosed ? ' disabled' : '') + '>' +
           '<span class="vt-dot" aria-hidden="true"></span>' +
         '</label>'
       : '';
