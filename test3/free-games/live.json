@@ -2,26 +2,8 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-21T23:09:51.801Z",
+  "updated": "2026-12-22T19:30:15.641Z",
   "items": [
-    {
-      "id": "gp-3902",
-      "title": "Demonic Mahjong",
-      "type": "keep",
-      "kind": "game",
-      "store": "epic",
-      "storeLabel": "Epic Games",
-      "until": 1797983940000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 1699
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6b294df24ad5d.jpg",
-      "url": "https://www.gamerpower.com/open/demonic-mahjong-epic-games-giveaway",
-      "published": 1797851113000,
-      "source": "gamerpower"
-    },
     {
       "id": "gp-3878",
       "title": "TTPK",
@@ -38,6 +20,24 @@
       "image": "https://www.gamerpower.com/offers/1b/6b1a0b99b867e.jpg",
       "url": "https://www.gamerpower.com/open/ttpk-stove-giveaway",
       "published": 1796851017000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3906",
+      "title": "Dungeon Clawler",
+      "type": "keep",
+      "kind": "game",
+      "store": "epic",
+      "storeLabel": "Epic Games",
+      "until": 1798070340000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 1499
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b2a9f4876bde.jpg",
+      "url": "https://www.gamerpower.com/open/dungeon-clawler-epic-games-giveaway",
+      "published": 1797937502000,
       "source": "gamerpower"
     },
     {
@@ -164,24 +164,6 @@
       "image": "https://www.gamerpower.com/offers/1b/6b1a056d75138.jpg",
       "url": "https://www.gamerpower.com/open/wondering-heart-epic-games-giveaway",
       "published": 1796849437000,
-      "source": "gamerpower"
-    },
-    {
-      "id": "gp-3900",
-      "title": "Bebok Invasion",
-      "type": "keep",
-      "kind": "game",
-      "store": "other",
-      "storeLabel": "Xbox",
-      "until": null,
-      "untilPrecision": null,
-      "price": {
-        "currency": "USD",
-        "old": 449
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6b27162120ac1.jpg",
-      "url": "https://www.gamerpower.com/open/bebok-invasion-xbox-giveaway",
-      "published": 1797706528000,
       "source": "gamerpower"
     },
     {
