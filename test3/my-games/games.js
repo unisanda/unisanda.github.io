@@ -19,11 +19,11 @@
     dlc         true for an expansion (shows a "DLC" tag)
     tag         any other short tag, e.g. 'Remake'
 
-  playing, finished and want come from the Stash profile (screenshots,
+  playing, finished and want started from the Stash profile (screenshots,
   Dec 2026), in the same order; ratings are the Stash scores. Covers are
-  Steam art, except GTA VI, cut from Stash.
-  The entries with placeholder: true are samples to preview the layout and
-  show a "Placeholder" label. Replace them with your own games, e.g.:
+  Steam art, except GTA VI (cut from Stash) and Watch Dogs (box art).
+  An entry with placeholder: true is an empty sample card with a
+  "Placeholder" label. To add a game, e.g.:
 
     { title: 'Game name', platforms: ['ps', 'pc'], cover: 'covers/game-name.jpg' }
     { title: 'Game name', platforms: ['switch'], finished: '2026-11-28', cover: 'covers/game-name.jpg' }
@@ -32,9 +32,8 @@ window.MY_GAMES = {
   // "Full list on Stash" link at the top of the page (leave empty to hide)
   profile: 'https://stash.games/users/iiMOHD',
 
-  // Stash "Playing"
   playing: [
-    { title: 'The Last of Us Part I', tag: 'Remake', cover: 'covers/the-last-of-us-part-1.jpg', url: 'https://store.steampowered.com/app/1888930/' },
+    { title: 'Guns of Eschaton', cover: 'covers/guns-of-eschaton.jpg', url: 'https://store.steampowered.com/app/3734220/' },
     { title: 'Grand Theft Auto VI', cover: 'covers/gta-6.jpg', url: 'https://www.rockstargames.com/VI' }
   ],
 
@@ -58,9 +57,9 @@ window.MY_GAMES = {
   ],
 
   favorites: [
-    { placeholder: true, platforms: ['pc'] },
-    { placeholder: true, platforms: ['ps', 'pc'] },
-    { placeholder: true, platforms: ['switch'] },
-    { placeholder: true, platforms: ['xbox'] }
+    { title: 'Hollow Knight', cover: 'covers/hollow-knight.jpg', url: 'https://store.steampowered.com/app/367520/' },
+    { title: 'Watch Dogs', cover: 'covers/watch-dogs.jpg', url: 'https://store.steampowered.com/app/243470/' },
+    { title: 'Mafia: Definitive Edition', cover: 'covers/mafia-definitive-edition.jpg', url: 'https://store.steampowered.com/app/1030840/' },
+    { title: 'Rainbow Six Siege', cover: 'covers/rainbow-six-siege.jpg', url: 'https://store.steampowered.com/app/359550/' }
   ]
 };

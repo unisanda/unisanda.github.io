@@ -21,7 +21,7 @@ Edit only `games.js`. It has four lists: `playing`, `finished`, `want` (Want to 
 
 The tile on the links page shows the first two `playing` games and the two most recently finished.
 
-Currently playing, Recently finished and Want to play come from my Stash profile (https://stash.games/users/iiMOHD), copied from screenshots in the same order, with the Stash scores; covers are Steam art (GTA VI is cut from the Stash screenshot). Stash can't be read automatically (it sits behind a Cloudflare bot check and has no public API), so new games are added here by hand. Favorites are still placeholders (`placeholder: true`, labelled "Placeholder").
+Currently playing, Recently finished and Want to play started from my Stash profile (https://stash.games/users/iiMOHD), copied from screenshots in the same order, with the Stash scores; covers are Steam art (GTA VI is cut from the Stash screenshot; Watch Dogs is the box art, as its Steam cover is a stretched banner). Stash can't be read automatically (it sits behind a Cloudflare bot check and has no public API), so new games are added here by hand.
 
 ## Files
 
