@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-23T16:00:47.605Z",
+  "updated": "2026-12-23T21:30:51.863Z",
   "games": [
     {
       "appid": 2272360,
@@ -127,24 +127,6 @@
       "rank": 6
     },
     {
-      "appid": 3238940,
-      "title": "A Simple Life with My Unobtrusive Sister",
-      "date": "2026-12-31",
-      "platforms": [
-        "pc"
-      ],
-      "players": [
-        "single"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": true,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3238940/3873eea9c1933dcb136cc041766a69dc29867a8e/library_capsule_2x.jpg?t=1792806635",
-      "url": "https://store.steampowered.com/app/3238940/",
-      "rank": 7
-    },
-    {
       "appid": 2402470,
       "title": "World of Anterra",
       "date": "2026-12-31",
@@ -162,7 +144,7 @@
       "hot": true,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2402470/library_600x900_2x.jpg?t=1793381322",
       "url": "https://store.steampowered.com/app/2402470/",
-      "rank": 8
+      "rank": 7
     },
     {
       "appid": 2764530,
@@ -178,10 +160,10 @@
       "arabic": false,
       "dlc": false,
       "gamePass": false,
-      "hot": false,
+      "hot": true,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2764530/074102329b0a2b776373ee1e865e21c0a255af39/library_capsule_2x.jpg?t=1797918916",
       "url": "https://store.steampowered.com/app/2764530/",
-      "rank": 9
+      "rank": 8
     },
     {
       "appid": 3135380,
@@ -200,7 +182,7 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3135380/10fa21d191612d908a160b541db11857a618c23b/library_capsule_2x.jpg?t=1788364795",
       "url": "https://store.steampowered.com/app/3135380/",
-      "rank": 10
+      "rank": 9
     },
     {
       "appid": 1779610,
@@ -218,7 +200,7 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1779610/168e72d545191003f6acb4ee6b5667f656b68e93/library_capsule_2x.jpg?t=1784544151",
       "url": "https://store.steampowered.com/app/1779610/",
-      "rank": 11
+      "rank": 10
     },
     {
       "appid": 4170840,
@@ -238,6 +220,24 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4170840/ddc162d4840950478be13d724a4a0f5a9f65260d/library_capsule_2x.jpg?t=1773280523",
       "url": "https://store.steampowered.com/app/4170840/",
+      "rank": 11
+    },
+    {
+      "appid": 2355020,
+      "title": "Lost Hellden",
+      "date": "2026-12-31",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "single"
+      ],
+      "arabic": true,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2355020/0df5cf02f55c9ac1037a8d7e767fcc877cbe7e4a/library_capsule_2x.jpg?t=1796744571",
+      "url": "https://store.steampowered.com/app/2355020/",
       "rank": 12
     }
   ],
