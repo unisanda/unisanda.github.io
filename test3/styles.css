@@ -707,6 +707,10 @@ html[lang="ar"] .lang-switch button[data-lang="en"] { letter-spacing: .04em !imp
 /* the Arabic display face is taller than Luckiest Guy */
 html[lang="ar"] :is(.section-title, .tile-label, .soon-label, .footer) { line-height: 1.35; }
 html[lang="ar"] .soon-label { padding-top: 0; }
+/* Arabic names (only these carry data-i18n) hang below the line, e.g. the ي
+   and its dots, so they need more room above the text under them */
+html[lang="ar"] .tile-label[data-i18n] { padding-bottom: .24em; }
+html[lang="ar"] .meet-title { padding-bottom: .16em; }
 html[lang="ar"] .tile-sub,
 html[lang="ar"] .footer { font-weight: 700; }
 
