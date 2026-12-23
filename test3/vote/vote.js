@@ -22,7 +22,9 @@
   sections.forEach(function (s) { (s.categories || []).forEach(function (c) { cats.push(c); }); });
   var root = document.getElementById('voteCats');
   var MAX = 60;                       // longest written answer
-  var KEY = 'uni-vote-' + (cfg.id || 'vote');
+  // Votes made while the page was a preview were never sent, so they are kept
+  // under their own name: once voting is live, everyone starts fresh.
+  var KEY = (cfg.endpoint ? 'uni-votes-live-' : 'uni-vote-') + (cfg.id || 'vote');
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {

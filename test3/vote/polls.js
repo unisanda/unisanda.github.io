@@ -31,7 +31,7 @@
 */
 window.UNI_VOTE = {
   id: 'awards-2026',
-  endpoint: '',
+  endpoint: 'https://script.google.com/macros/s/AKfycbwqlgWFFFr4zpZ4lUFcQ0Tw1moQ310FUnJmnEKxz3ha3oEf6vvbZN9FuuV34NDWBw7f/exec',
   open: true,
   closes: '',
   title: { en: 'UNISANDA Awards 2026', ar: 'جوائز UNISANDA 2026' },
