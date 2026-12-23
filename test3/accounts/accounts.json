@@ -62,6 +62,58 @@
       "website": "linktr.ee/3gaj",
       "avatar": "avatars/ig-yazan3gaj.jpg",
       "verified": true
+    },
+    {
+      "handle": "iyohanna94",
+      "name": "Yahya Alrasheedi",
+      "category": "Personal blog",
+      "bio": "i just play games and do other things i like!",
+      "posts": 313,
+      "followers": 378,
+      "following": 330,
+      "website": "www.twitch.tv/iyohanna",
+      "avatar": "avatars/ig-iyohanna94.jpg"
+    },
+    {
+      "handle": "crewzn_10",
+      "name": "CREWZN",
+      "category": "Gaming video creator",
+      "bio": "أحب مشاركة آرائي حول ألعاب التختيم وتجاربها 🎮\n✨\nبالإضافة إلى تقديم محتوى متنوع يتناول الجوانب المختلفة في عالم الألعاب 🕹️🔥.",
+      "posts": 174,
+      "followers": 1605,
+      "following": 135,
+      "avatar": "avatars/ig-crewzn_10.jpg"
+    },
+    {
+      "handle": "xdiiez",
+      "name": "دايز",
+      "category": "Gaming video creator",
+      "bio": "Tech Content Creator 🇸🇦\nTech Reviews • Unboxing • PC Builds • Gaming\n130K+ across platforms",
+      "posts": 91,
+      "followers": 8732,
+      "following": 235,
+      "website": "solo.to/xdiez",
+      "avatar": "avatars/ig-xdiiez.jpg"
+    },
+    {
+      "handle": "saudistation",
+      "name": "سعودي ستيشن - اخبار الألعاب",
+      "bio": "مهتم في الألعاب الإلكترونية والرياضات الإلكترونية.",
+      "posts": "18.3K",
+      "followers": 1000000,
+      "following": 1213,
+      "avatar": "avatars/ig-saudistation.jpg",
+      "verified": true
+    },
+    {
+      "handle": "faisalframe",
+      "name": "FaisalFrame",
+      "bio": "احب الأفلام والالعاب وأبث على كيك",
+      "posts": 227,
+      "followers": 31700,
+      "following": 199,
+      "website": "linktr.ee/faisalframe",
+      "avatar": "avatars/ig-faisalframe.jpg"
     }
   ],
   "tiktok": [

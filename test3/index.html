@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="../favicon.png.png">
 <link rel="apple-touch-icon" href="../favicon.png.png">
 <link rel="preload" href="assets/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261223b">
+<link rel="stylesheet" href="styles.css?v=20261223c">
 <script>
   // Apply the saved background colour and language before first paint.
   try {
@@ -71,6 +71,19 @@
 <button class="search-toggle" id="searchToggle" type="button" aria-label="Search" title="Search" data-i18n-attr="aria-label:search.open;title:search.open" aria-haspopup="dialog" aria-controls="searchPanel">
   <svg aria-hidden="true"><use href="#i-search"/></svg>
 </button>
+
+<!-- UNISANDA Awards badge, in the gap between the logo and the top buttons.
+     Shown only while voting is open (home.js reads vote/polls.js). -->
+<div class="award-slot">
+  <a class="award-pill" id="awardPill" href="vote/" hidden data-i18n-attr="aria-label:award.aria" aria-label="UNISANDA Awards 2026: vote now">
+    <svg class="award-cup" aria-hidden="true"><use href="#i-trophy"/></svg>
+    <span class="award-text" aria-hidden="true">
+      <span class="award-live"><i></i><span data-i18n="award.live">Live now</span></span>
+      <span class="award-name award-name--short" data-i18n="award.short">Awards</span>
+      <span class="award-name award-name--full" data-i18n="award.full">UNISANDA Awards 2026</span>
+    </span>
+  </a>
+</div>
 
 <div class="search-panel" id="searchPanel" role="dialog" aria-modal="true" aria-labelledby="searchLabel" hidden>
   <div class="search-box">
@@ -259,7 +272,7 @@
           </span>
           <span class="tile-text">
             <span class="tile-label" data-i18n="tile.donate">Donate here</span>
-            <span class="tile-sub" data-i18n="tile.donate.sub">Support the stream</span>
+            <span class="tile-sub" data-i18n="tile.donate.sub">Your support helps me keep improving my content. Thank you!</span>
           </span>
         </a>
 
@@ -383,14 +396,15 @@
   <footer class="footer" data-i18n="footer">Made with love by Unisanda</footer>
 </div>
 
-<script src="i18n.js?v=20261223b"></script>
-<script src="app.js?v=20261223b"></script>
-<script src="tile-waves.js?v=20261223b"></script>
-<script src="my-games/games.js?v=20261223b"></script>
-<script src="my-games/shared.js?v=20261223b"></script>
-<script src="my-games/widget.js?v=20261223b"></script>
-<script src="home.js?v=20261223b"></script>
-<script src="about.js?v=20261223b"></script>
-<script src="zap.js?v=20261223b"></script>
+<script src="i18n.js?v=20261223c"></script>
+<script src="app.js?v=20261223c"></script>
+<script src="tile-waves.js?v=20261223c"></script>
+<script src="my-games/games.js?v=20261223c"></script>
+<script src="my-games/shared.js?v=20261223c"></script>
+<script src="my-games/widget.js?v=20261223c"></script>
+<script src="vote/polls.js?v=20261223c"></script>
+<script src="home.js?v=20261223c"></script>
+<script src="about.js?v=20261223c"></script>
+<script src="zap.js?v=20261223c"></script>
 </body>
 </html>
