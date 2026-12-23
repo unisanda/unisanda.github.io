@@ -2155,3 +2155,166 @@ html[lang="ar"] .uni-loader-text { letter-spacing: 0; font-size: 17px; line-heig
   .uni-loader-bolts polyline:nth-child(1), .uni-loader-bolts polyline:nth-child(4) { opacity: .55; }
   .uni-loader-dots i { opacity: 1; }
 }
+
+/* ==========================================================
+   Awards badge in the top bar (links page): a gold pill with the
+   trophy, "Live now" and the awards' name. It sits in the gap
+   between the logo and the top buttons and opens vote/.
+   ========================================================== */
+
+.award-slot {
+  position: fixed;
+  z-index: 10;
+  top: max(14px, env(safe-area-inset-top));
+  height: 44px;
+  /* from the logo's edge to the search button's edge */
+  inset-inline-start: calc(max(12px, env(safe-area-inset-left)) + 74px + 10px);
+  inset-inline-end: calc(max(14px, env(safe-area-inset-right)) + 54px + 104px + 44px + 10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.award-pill {
+  position: relative;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  height: 42px;
+  padding: 0 18px 0 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffe08a 0%, #f5c044 45%, #e3a11c 100%);
+  color: #3a1208;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -8px rgba(20, 4, 8, .7), 0 0 0 0 rgba(245, 192, 68, .55);
+  animation: award-glow 2.6s ease-out infinite;
+  transition: transform .3s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+html[dir="rtl"] .award-pill { padding: 0 14px 0 18px; }
+.award-pill[hidden] { display: none; }
+.award-pill:hover { transform: scale(1.05); }
+.award-pill:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* a ring of gold light that spreads and fades */
+@keyframes award-glow {
+  0%   { box-shadow: 0 8px 18px -8px rgba(20, 4, 8, .7), 0 0 0 0 rgba(245, 192, 68, .6); }
+  70%  { box-shadow: 0 8px 18px -8px rgba(20, 4, 8, .7), 0 0 0 11px rgba(245, 192, 68, 0); }
+  100% { box-shadow: 0 8px 18px -8px rgba(20, 4, 8, .7), 0 0 0 0 rgba(245, 192, 68, 0); }
+}
+/* a streak of light sweeping across the gold */
+.award-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .85) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: award-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes award-shine {
+  0%, 55% { transform: translateX(-120%); }
+  85%, 100% { transform: translateX(120%); }
+}
+
+.award-cup {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: #5a2530;
+  transform-origin: 50% 90%;
+  animation: award-cup 3.2s ease-in-out infinite;
+}
+/* the trophy hops and tilts just before the light sweeps past */
+@keyframes award-cup {
+  0%, 40%, 100% { transform: none; }
+  46% { transform: translateY(-4px) rotate(-12deg); }
+  52% { transform: translateY(0) rotate(9deg); }
+  58% { transform: translateY(-2px) rotate(-5deg); }
+  64% { transform: none; }
+}
+
+.award-text { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.award-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+html[lang="ar"] .award-live { letter-spacing: 0; font-size: 12.5px; }
+.award-live i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d81e42;
+  animation: award-dot 1.4s ease-out infinite;
+}
+@keyframes award-dot {
+  0%   { box-shadow: 0 0 0 0 rgba(216, 30, 66, .65); }
+  80%, 100% { box-shadow: 0 0 0 6px rgba(216, 30, 66, 0); }
+}
+.award-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  padding-top: 3px;
+}
+html[lang="ar"] .award-name { font-size: 19px; line-height: 1.3; padding-top: 0; }
+.award-name--short { display: none; }
+.award-text { flex-direction: row-reverse; }      /* name first, then "live now" */
+
+/* phones: the gap is narrow, so two short lines */
+@media (max-width: 700px) {
+  .award-slot {
+    inset-inline-start: calc(max(8px, env(safe-area-inset-left)) + 60px + 3px);
+    inset-inline-end: calc(max(14px, env(safe-area-inset-right)) + 54px + 104px + 44px + 5px);
+  }
+  .award-pill { gap: 5px; height: 40px; padding: 0 9px 0 8px; }
+  html[dir="rtl"] .award-pill { padding: 0 8px 0 9px; }
+  .award-cup { width: 19px; height: 19px; }
+  .award-text { flex-direction: column; align-items: flex-start; gap: 0; }
+  .award-name--full { display: none; }
+  .award-name--short { display: block; }
+  .award-name { font-size: 12.5px; padding-top: 1px; }
+  html[lang="ar"] .award-name { font-size: 13.5px; line-height: 1.15; }
+  .award-live { font-size: 8.5px; gap: 4px; line-height: 1.2; }
+  html[lang="ar"] .award-live { font-size: 9.5px; }
+  .award-live i { width: 5px; height: 5px; }
+}
+/* small phones (iPhone SE / mini): the same two lines, a little tighter */
+@media (max-width: 384px) {
+  .award-slot {
+    inset-inline-start: calc(max(8px, env(safe-area-inset-left)) + 60px + 1px);
+    inset-inline-end: calc(max(14px, env(safe-area-inset-right)) + 54px + 104px + 44px + 3px);
+  }
+  .award-pill, html[dir="rtl"] .award-pill { gap: 4px; padding: 0 6px; }
+  .award-cup { width: 17px; height: 17px; }
+  .award-name { font-size: 11px; }
+  html[lang="ar"] .award-name { font-size: 12px; }
+  .award-live { font-size: 7.5px; gap: 3px; letter-spacing: .04em; }
+  html[lang="ar"] .award-live { font-size: 8.5px; }
+}
+/* very narrow phones: the trophy and the live dot only */
+@media (max-width: 366px) {
+  .award-pill { width: 40px; padding: 0; justify-content: center; }
+  html[dir="rtl"] .award-pill { padding: 0; }
+  .award-text { position: absolute; top: 6px; inset-inline-end: 7px; }
+  .award-name, .award-live span { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .award-pill, .award-pill::after, .award-cup, .award-live i { animation: none; }
+  .award-pill::after { display: none; }
+}
+
+/* the Donate tile's line is a full sentence: let it wrap */
+.tile--donate .tile-sub { white-space: normal; overflow: visible; line-height: 1.4; max-width: 30em; }

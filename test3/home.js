@@ -82,6 +82,19 @@
   rail.addEventListener('focusout', show);
   })();
 
+  /* ---------- awards badge: only while voting is open ---------- */
+
+  (function () {
+    var pill = document.getElementById('awardPill');
+    var v = window.UNI_VOTE;
+    if (!pill || !v || !v.endpoint || v.open === false) return;
+    if (v.closes) {
+      var p = String(v.closes).split('-');
+      if (new Date() >= new Date(+p[0], +p[1] - 1, +p[2] + 1)) return;   // closed after that day
+    }
+    pill.hidden = false;
+  })();
+
   /* ---------- pages menu: squares + list that opens downward ---------- */
 
   var more = document.getElementById('pagesMore');

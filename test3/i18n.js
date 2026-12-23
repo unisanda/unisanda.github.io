@@ -31,7 +31,7 @@
     'tile.discord.sub': ['Join the server', 'انضم إلى السيرفر'],
     'tile.email': ['Email', 'البريد'],
     'tile.donate': ['Donate here', 'ادعمني'],
-    'tile.donate.sub': ['Support the stream', 'ادعم البث'],
+    'tile.donate.sub': ['Your support helps me keep improving my content. Thank you!', 'دعمك يساعدني أطوّر المحتوى باستمرار، وكثّر الله خيرك'],
     'explore': ['Explore', 'استكشف'],
     'nav.upcoming': ['Upcoming games of this month', 'الألعاب القادمة هذا الشهر'],
     'nav.free': ['Free games', 'ألعاب مجانية'],
@@ -40,6 +40,10 @@
     'nav.reviews': ['My reviews', 'مراجعاتي'],
     'nav.mygames': ['My games', 'ألعابي'],
     'nav.vote': ['Awards 2026', 'جوائز 2026'],
+    'award.live': ['Live now', 'يحدث الآن'],
+    'award.short': ['Awards', 'جوائز 2026'],
+    'award.full': ['UNISANDA Awards 2026', 'جوائز UNISANDA 2026'],
+    'award.aria': ['UNISANDA Awards 2026: voting is open, vote now', 'جوائز UNISANDA 2026: التصويت مفتوح، صوّت الآن'],
 
     /* community vote */
     'vt.doc': ["UNISANDA Awards 2026 — Players' Choice", 'جوائز UNISANDA 2026 — اختيارات اللاعبين'],
