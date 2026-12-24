@@ -2,42 +2,42 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-24T02:50:02.954Z",
+  "updated": "2026-12-24T17:51:35.003Z",
   "items": [
     {
-      "id": "gp-3907",
-      "title": "Fortune Seller",
+      "id": "gp-3908",
+      "title": "Sea of Stars: Sunset Edition",
       "type": "keep",
       "kind": "game",
       "store": "epic",
       "storeLabel": "Epic Games",
-      "until": 1798156740000,
+      "until": 1798243140000,
       "untilPrecision": "day",
       "price": {
         "currency": "USD",
-        "old": 699
+        "old": 3499
       },
-      "image": "https://www.gamerpower.com/offers/1b/6b2bf0e2338ad.jpg",
-      "url": "https://www.gamerpower.com/open/fortune-seller-epic-games-giveaway",
-      "published": 1798023896000,
+      "image": "https://www.gamerpower.com/offers/1b/6b2d42b0af04d.jpg",
+      "url": "https://www.gamerpower.com/open/sea-of-stars-sunset-edition-epic-games-giveaway",
+      "published": 1798110386000,
       "source": "gamerpower"
     },
     {
-      "id": "gp-3889",
-      "title": "The Dark Meadow",
+      "id": "gp-3909",
+      "title": "Calico",
       "type": "keep",
       "kind": "game",
       "store": "epic",
       "storeLabel": "Mobile",
-      "until": 1798156740000,
+      "until": 1798761540000,
       "untilPrecision": "day",
       "price": {
         "currency": "USD",
-        "old": 599
+        "old": 1199
       },
-      "image": "https://www.gamerpower.com/offers/1b/6b24205b9fe59.jpg",
-      "url": "https://www.gamerpower.com/open/the-dark-meadow-mobile-giveaway",
-      "published": 1797511691000,
+      "image": "https://www.gamerpower.com/offers/1b/6b2d4400c38b7.jpg",
+      "url": "https://www.gamerpower.com/open/calico-mobile-giveaway",
+      "published": 1798110802000,
       "source": "gamerpower"
     },
     {
