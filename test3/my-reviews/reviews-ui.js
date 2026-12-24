@@ -77,12 +77,16 @@
         '<span>' + esc(I.t('rv.playtime')) + ': ' + esc(pick(r.playtime)) + '</span></li>');
     }
 
-    var text = (r.body || []).map(function (b) {
+    var ui = I.isAr() ? 'ar' : 'en';
+    var written = r.lang || 'ar';
+    // the reader's language when there is a translation, else as written
+    var useTr = written !== ui && r.translation && r.translation.length;
+    var shown = useTr ? ui : written;
+    var text = ((useTr ? r.translation : r.body) || []).map(function (b) {
       return typeof b === 'string' ? '<p>' + esc(b) + '</p>' : '<h3>' + esc(b.h) + '</h3>';
     }).join('');
-    var ui = I.isAr() ? 'ar' : 'en';
-    var note = r.lang && r.lang !== ui
-      ? '<p class="rv-note">' + esc(I.t(r.lang === 'ar' ? 'rv.inArabic' : 'rv.inEnglish')) + '</p>'
+    var note = shown !== ui
+      ? '<p class="rv-note">' + esc(I.t(shown === 'ar' ? 'rv.inArabic' : 'rv.inEnglish')) + '</p>'
       : '';
 
     main.innerHTML =
@@ -102,7 +106,7 @@
           '<section class="rv-body">' +
             '<h2 class="rv-label">' + esc(I.t('rv.experience')) + '</h2>' +
             note +
-            '<div class="rv-text" lang="' + esc(r.lang || 'ar') + '" dir="' + (r.lang === 'en' ? 'ltr' : 'rtl') + '">' + text + '</div>' +
+            '<div class="rv-text" lang="' + esc(shown) + '" dir="' + (shown === 'en' ? 'ltr' : 'rtl') + '">' + text + '</div>' +
           '</section>' +
           '<div class="rv-foot">' +
             '<a class="rv-btn" href="' + esc(base) + '"><svg class="flip" aria-hidden="true"><use href="#i-chev"/></svg>' + esc(I.t('rv.all')) + '</a>' +

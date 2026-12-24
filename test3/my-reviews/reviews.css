@@ -345,7 +345,7 @@ html[lang="ar"] .rv-label { font-size: 20px; padding: 2px 14px 6px; line-height:
 .rv-btn:hover { background: rgba(255, 255, 255, .14); }
 :root[data-theme="paper"] .rv-btn:hover { background: rgba(90, 37, 48, .12); }
 .rv-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.rv-btn svg { width: 16px; height: 16px; }
+.rv-btn svg { width: 16px; height: 16px; fill: currentColor; }
 html[dir="rtl"] .rv-btn svg.flip { scale: -1 1; }
 
 /* ---------- phone / narrow ---------- */
