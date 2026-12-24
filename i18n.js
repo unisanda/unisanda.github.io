@@ -1,5 +1,5 @@
 /*
-  English / Arabic switch shared by every page under test3/.
+  English / Arabic switch shared by every page of the site.
 
   - Text in the page is marked with data-i18n="key" (text) or
     data-i18n-attr="aria-label:key;title:key;placeholder:key" (attributes).
@@ -22,6 +22,9 @@
     'theme': ['Switch background colour', 'تبديل لون الخلفية'],
     'back': ['Links', 'الروابط'],
     'loading': ['Loading', 'جاري التحميل'],
+    'nf.h1': ['Page not found', 'الصفحة غير موجودة'],
+    'nf.text': ["This page doesn't exist, or it has moved.", 'هذي الصفحة غير موجودة أو انتقلت لمكان ثاني.'],
+    'nf.home': ['Go to the home page', 'الصفحة الرئيسية'],
     'back.aria': ['Back to links', 'رجوع إلى الروابط'],
 
     /* links page */

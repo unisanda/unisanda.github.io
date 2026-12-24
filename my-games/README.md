@@ -1,6 +1,6 @@
 # My games
 
-The games I'm playing, have finished and love most, at `/test3/my-games/`. A small preview tile ("My games") sits at the end of the link tiles on `/test3/`; clicking anywhere on the tile, or its "View my games" button, opens this page. It's also in the pages menu and in search.
+The games I'm playing, have finished and love most, at `/my-games/`. A small preview tile ("My games") sits at the end of the link tiles on `/`; clicking anywhere on the tile, or its "View my games" button, opens this page. It's also in the pages menu and in search.
 
 ## Updating the list
 
