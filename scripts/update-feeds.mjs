@@ -5,7 +5,7 @@
 
     node scripts/update-feeds.mjs
 
-  1. Steam  -> test3/upcoming-games-2/steam.json (the archived carousel page)
+  1. Steam  -> upcoming-games-2/steam.json (the archived carousel page)
      The most popular Steam games releasing this calendar month (UTC), from
      the public IStoreQueryService/Query endpoint (no key needed):
      - already out this month: ranked by Steam's top-sellers order
@@ -13,7 +13,7 @@
      Adult-only titles are skipped. The page merges these with its own
      hand-picked list and sorts everything by release date.
 
-  2. Free games -> test3/free-games/live.json
+  2. Free games -> free-games/live.json
      PC games that are free to keep for a limited time, from:
      - GamerPower's public giveaways API (no key): PC and Epic Games Store
        giveaways of full games.
@@ -23,12 +23,12 @@
      ordered: ending soonest first, then offers with no end date (newest
      first).
 
-  3. X and TikTok profiles -> test3/accounts/profiles.json, tiktok.json
-     (TikTok pictures are saved in test3/accounts/avatars/)
+  3. X and TikTok profiles -> accounts/profiles.json, tiktok.json
+     (TikTok pictures are saved in accounts/avatars/)
      Name, bio, profile picture, banner and follower count for each handle
-     in test3/accounts/accounts.json, from FxTwitter's public API (no key).
+     in accounts/accounts.json, from FxTwitter's public API (no key).
 
-  4. Upcoming games -> test3/upcoming-games/steam.json
+  4. Upcoming games -> upcoming-games/steam.json
      The 12 most popular Steam games releasing this month (6 best-selling
      already out, 6 most-wishlisted still to come). For each: Arabic
      support and player modes from Steam, and the consoles it is also on,
@@ -41,13 +41,13 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const ROOT = new URL('../', import.meta.url);
-const STEAM_FILE = new URL('test3/upcoming-games-2/steam.json', ROOT);
-const FREE_FILE = new URL('test3/free-games/live.json', ROOT);
-const ACCOUNTS_FILE = new URL('test3/accounts/accounts.json', ROOT);
-const PROFILES_FILE = new URL('test3/accounts/profiles.json', ROOT);
-const UP2_FILE = new URL('test3/upcoming-games/steam.json', ROOT);
-const TIKTOK_FILE = new URL('test3/accounts/tiktok.json', ROOT);
-const AVATAR_DIR = new URL('test3/accounts/avatars/', ROOT);
+const STEAM_FILE = new URL('upcoming-games-2/steam.json', ROOT);
+const FREE_FILE = new URL('free-games/live.json', ROOT);
+const ACCOUNTS_FILE = new URL('accounts/accounts.json', ROOT);
+const PROFILES_FILE = new URL('accounts/profiles.json', ROOT);
+const UP2_FILE = new URL('upcoming-games/steam.json', ROOT);
+const TIKTOK_FILE = new URL('accounts/tiktok.json', ROOT);
+const AVATAR_DIR = new URL('accounts/avatars/', ROOT);
 
 const PICKS_RELEASED = 4;   // games already out this month
 const PICKS_UPCOMING = 3;   // games still to come this month
@@ -431,11 +431,11 @@ async function gamePassCatalog() {
   return ids;
 }
 
-// titles of the hand-picked games in test3/upcoming-games/games.js
+// titles of the hand-picked games in upcoming-games/games.js
 async function handPickedTitles() {
   try {
     const { runInNewContext } = await import('node:vm');
-    const src = await readFile(new URL('test3/upcoming-games/games.js', ROOT), 'utf8');
+    const src = await readFile(new URL('upcoming-games/games.js', ROOT), 'utf8');
     const sandbox = { window: {} };
     runInNewContext(src, sandbox, { timeout: 1000 });
     return (sandbox.window.UPCOMING2?.games || []).map((g) => g.title);

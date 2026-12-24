@@ -1,6 +1,6 @@
 # My reviews
 
-Game reviews, opened from "My reviews" on the links page (`/test3/my-reviews/`), and from the "MOHD's review" button on a game's card in My games.
+Game reviews, opened from "My reviews" on the links page (`/my-reviews/`), and from the "MOHD's review" button on a game's card in My games.
 
 - `my-reviews/`: the list of all reviews
 - `my-reviews/<id>/`: one page per review, e.g. `cronos-lazarus/`

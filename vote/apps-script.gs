@@ -3,7 +3,7 @@
  *
  * Paste this into the Apps Script editor of a Google Sheet
  * (Extensions → Apps Script) and deploy it as a web app. It records every
- * vote sent by test3/vote/ in a tab called "Votes", and keeps two result
+ * vote sent by vote/ in a tab called "Votes", and keeps two result
  * tabs up to date:
  *   Results  votes for each nominee, per award, most voted first
  *   Written  the game names followers wrote themselves, with the number

@@ -1,5 +1,5 @@
 /*
-  UNISANDA Awards 2026 – Players' Choice: the settings behind test3/vote/.
+  UNISANDA Awards 2026 – Players' Choice: the settings behind vote/.
   Edit only this file to change the awards and the nominees.
 
     id         a name for this round of voting. Change it to start a new

@@ -1,6 +1,6 @@
 # Upcoming games of this month
 
-The monthly releases page, styled after Unisanda's monthly posts, opened from "Upcoming games of this month" on the links page. (The earlier 3D poster-ring version is kept as an archive at `/test3/upcoming-games-2/`.)
+The monthly releases page, styled after Unisanda's monthly posts, opened from "Upcoming games of this month" on the links page. (The earlier 3D poster-ring version is kept as an archive at `/upcoming-games-2/`.)
 
 - Top: the round month artwork (`hero-2026-12.webp`, cut out of the December post with a transparent background).
 - Below: one framed poster per game in date order (1st → end of month, same-day games by name). The date sits above each card, platform icons below (PlayStation, Xbox, PC, Switch, Mac/iOS, Android, and YouTube for award shows). Badges on the poster: Arabic support (green ع = supported, red ع = not), players (one person = single player, two people = co-op, a group of three = multiplayer), a fire on the most anticipated games, and a DLC or text tag such as "1.0". Award shows (`event: true`) have no Arabic or player badges. Cards tilt slightly under the mouse; nothing scrolls on its own.

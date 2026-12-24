@@ -1,400 +1,415 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="maroon">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Unisanda Links</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<style>
-  
-:root {
-  --maroon:#5b222b;
-  --maroon-dark:#3f151b;
-  --paper:#fff;
-}
-
-*{box-sizing:border-box;margin:0;padding:0;}
-body {
-  font-family:Poppins, sans-serif;
-  background:var(--paper);
-  overflow-x:hidden;
-  min-height:100vh;
-  opacity:0;
-  animation:pageFade 1s ease forwards;
-}
-@keyframes pageFade { to { opacity:1; } }
-
-/* ==== Animated Background (soft diagonal parallax) ==== */
-.bg {
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  background:url('https://unisanda.com/images/BACKGROUND.png') repeat;
-  background-size:cover;
-  opacity:0.7;
-  animation:bgDrift 120s linear infinite;
-}
-@keyframes bgDrift {
-  0%   {background-position:0 0;}
-  50%  {background-position:-300px 150px;}
-  100% {background-position:0 0;}
-}
-
-/* ==== Hamburger ==== */
-.hamburger {
-  position:fixed;top:14px;left:14px;z-index:50;
-  width:42px;height:42px;display:grid;place-items:center;
-  background:#fff8;backdrop-filter:blur(6px);
-  border-radius:8px;cursor:pointer;
-}
-.hamburger span, .hamburger::before, .hamburger::after {
-  content:"";width:24px;height:3px;border-radius:2px;
-  background:var(--maroon);transition:transform .4s ease,opacity .4s ease;
-  display:block;position:relative;
-}
-.hamburger::before{position:absolute;transform:translateY(-7px)}
-.hamburger::after{position:absolute;transform:translateY(7px)}
-.hamburger.active span{opacity:0}
-.hamburger.active::before{transform:rotate(45deg)}
-.hamburger.active::after{transform:rotate(-45deg)}
-
-
-/* ==== Drawer ==== */
-.drawer {
-  position:fixed;inset:0 auto 0 0;width:75%;max-width:320px;
-  background:#fff;padding: 64px 16px 16px;transform:translateX(-100%);
-  transition:.3s;z-index:45;box-shadow:12px 0 30px #0003;
-}
-.drawer.open {transform:translateX(0)}
-.drawer a {
-  display:block;padding:14px;margin:8px 0;border-radius:10px;
-  background:#f6f4f5;text-decoration:none;font-weight:600;color:var(--maroon);
-}
-.scrim {
-  position:fixed;inset:0;background:#0008;opacity:0;pointer-events:none;z-index:40;transition:.3s;
-}
-.scrim.show {opacity:1;pointer-events:auto;}
-
-/* ==== Dark mode toggle button ==== */
-.dark-toggle {
-  position: fixed;
-  top: 14px;
-  right: 14px;
-  z-index: 50;
-  width: 42px;
-  height: 42px;
-  font-size: 22px;
-  color: var(--maroon);
-  background: #fff8;
-  border: none;
-  border-radius: 8px;
-  backdrop-filter: blur(6px);
-  cursor: pointer;
-  transition: transform .3s ease, background .3s ease;
-}
-.dark-toggle:hover { transform: scale(1.1); }
-
-/* ==== Hero (Circular Header with Dynamic Gradient) ==== */
-.hero {
-  text-align:center;
-  background:linear-gradient(160deg, var(--maroon) 0%, #702f39 100%);
-  background-size:300% 300%;
-  animation:gradientShift 18s ease infinite;
-  color:#fff;
-  padding:1px 16px 1px; /* reduced height */
-  position:relative;
-  overflow:hidden;
-  border-bottom-left-radius:35% 12%;
-  border-bottom-right-radius:35% 12%;
-}
-
-/* Add this 👇 */
-.hero::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:url('https://unisanda.com/images/Background%20PNG.png') center/cover no-repeat;
-  opacity:0.25; /* adjust 0.1–0.4 to control visibility */
-  animation:linesMove 120s linear infinite;
-  z-index:0;
-}
-
-.hero * {
-  position:relative;
-  z-index:1; /* keep logo, text, etc. above the lines */
-}
-
-@keyframes linesMove {
-  0% { background-position: center; }
-  50% { background-position: 50% 52%; }
-  100% { background-position: center; }
-}
-.hero::after {
-  content:"";
-  position:absolute;inset:0;
-  background:radial-gradient(circle at 50% -10%,#ffffff25,transparent 70%);
-}
-
-/* ==== Floating Logo with Glow Pulse ==== */
-.logo {
-  width:240px;
-  height:240px;
-  margin:0 auto 8px;
-  position:relative;
-  animation:float 5s ease-in-out infinite;
-}
-}
-@keyframes logoGlow {
-  0%,100%{box-shadow:0 0 40px 8px rgba(255,140,190,0.25);}
-  50%{box-shadow:0 0 70px 16px rgba(255,190,220,0.55);}
-}
-.logo img {
-  width:100%;
-  border-radius:50%;
-  filter:drop-shadow(0 0 14px rgba(255,160,200,.6));
-  animation:hornFlash 8s infinite;
-}
-.logo::after {
-  content:"";
-  position:absolute;
-  inset:-20px;
-  background:radial-gradient(circle at 50% 0%, rgba(255,62,208,0.45), transparent 70%);
-  animation:pulse 5s ease-in-out infinite;
-  border-radius:50%;
-  filter:blur(20px);
-}
-@keyframes float {
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-10px)}
-  }
-@keyframes pulse {
-  0%,100%{opacity:.2;transform:scale(1)}
-  50%{opacity:.45;transform:scale(1.1)}
-}
-@keyframes hornFlash {
-  0%,95%,100%{filter:drop-shadow(0 0 14px rgba(255,160,200,.6))}
-  96%{filter:drop-shadow(0 0 30px rgba(255,180,250,.9))}
-  98%{filter:drop-shadow(0 0 10px rgba(255,180,250,.4))}
-}
-
-/* ==== Subtitle ==== */
-.sub {color:#f2dfe3;font-weight:600;margin-top:6px}
-
-/* ==== Links ==== */
-main {
-  max-width:520px;margin:30px auto 80px;padding:0 18px;text-align:center;
-}
-h2 {color:var(--maroon);font-size:22px;margin:12px 0}
-.divider {
-  width:160px;height:4px;background:#7a3440;margin:8px auto 20px;
-  border-radius:3px;opacity:.35;
-}
-a.link-btn {
-  display:block;padding:14px;margin:25px 0;
-  background: linear-gradient(160deg, var(--maroon) 0%, #712f3a 100%);
-  color:#fff;border-radius:28px;
-  text-decoration:none;font-weight:800;letter-spacing:.06em;
-  box-shadow:0 10px 0 var(--maroon-dark),0 18px 24px #0002;
-  opacity:0;transform:translateY(30px);
-  animation:fadeUp .6s ease forwards;
-  transition: transform .15s ease, box-shadow .2s ease, filter .3s ease;
-}
-.link-btn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 50px; /* space between icon and text */
-}
-
-.link-btn i {
-  font-size: 18px;
-  color: #fff;
-  transition: transform 0.2s ease;
-}
-
-.link-btn:hover i {
-  transform: scale(1.3);
-}
-a.link-btn {
-  display:block;
-  padding:14px;
-  margin:25px 0;
-  background: linear-gradient(160deg, var(--maroon) 0%, #712f3a 100%);
-  color:#fff;
-  border-radius:28px;
-  text-decoration:none;
-  font-weight:800;
-  letter-spacing:.06em;
-  box-shadow:0 10px 0 var(--maroon-dark),0 18px 24px #0002;
-  opacity:0;
-  transform:translateY(30px);
-  animation:fadeUp .6s ease forwards;
-  transition: transform .15s ease, box-shadow .2s ease, filter .3s ease;
-}
-
-/* Animate each button with increasing delay */
-a.link-btn:nth-of-type(1){animation-delay:.2s}
-a.link-btn:nth-of-type(2){animation-delay:.35s}
-a.link-btn:nth-of-type(3){animation-delay:.5s}
-a.link-btn:nth-of-type(4){animation-delay:.65s}
-a.link-btn:nth-of-type(5){animation-delay:.8s}
-a.link-btn:nth-of-type(6){animation-delay:.95s}
-a.link-btn:nth-of-type(7){animation-delay:1.1s}
-@keyframes fadeUp { to{opacity:1;transform:translateY(0)} }
-a.link-btn:hover {
-  transform:translateY(-4px) scale(1.02);
-  box-shadow:0 12px 18px rgba(0,0,0,.15);
-  filter:brightness(1.1);
-}
-a.link-btn:active {
-  transform:translateY(4px);
-  box-shadow:0 4px 0 var(--maroon-dark),0 12px 18px #0002;
-}
-
-
-/* ==== Footer Tooltip ==== */
-.footer {
-  font-size:12px;color:#777;margin-top:26px;position:relative;display:inline-block;cursor:default;
-}
-.footer::after {
-  content:"Made with Love by Unisanda";
-  position:absolute;bottom:150%;left:50%;transform:translateX(-50%);
-  background:#333;color:#fff;padding:6px 10px;
-  border-radius:6px;font-size:12px;white-space:nowrap;
-  opacity:0;pointer-events:none;transition:opacity .3s, transform .3s;
-}
-.footer:hover::after {opacity:1;transform:translateX(-50%) translateY(-4px);}
-
-/* ==== Twitter Feed ==== */
-.twitter-wrap {
-  max-width:400px;margin:20px auto;
-  border-radius:10px;overflow:hidden;
-  box-shadow:0 0 12px #0001;
-}
-
-@media (min-width:760px){
-  .hero{padding-top:140px;padding-bottom:140px;}
-}
-
-/* ==== DARK MODE ==== */
-body.dark {
-  --paper: #121214;
-  --maroon: #f1d9dd;
-  --maroon-dark: #c6a1a9;
-  background: var(--paper);
-  color: #fff;
-}
-
-body.dark .hero {
-  background: linear-gradient(160deg, #2b0e12 0%, #431b22 100%);
-}
-
-body.dark a.link-btn {
-  background: linear-gradient(160deg, #431b22 0%, #2b0e12 100%);
-  box-shadow: 0 10px 0 #1b0609, 0 18px 24px #0003;
-}
-
-body.dark .footer::after {
-  background: #faf8f6;
-  color: #2b0e12;
-}
-
-body.dark .dark-toggle { background: #3338; color: #faf8f6; }
-
-<!-- Favicon -->
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
-<meta name="theme-color" content="#5b222b">
-
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="home.doc">Unisanda — Links</title>
+<meta name="description" content="All of Unisanda's links in one place: Twitch, Discord, Instagram, X, TikTok, YouTube and more.">
+<meta name="theme-color" content="#5a2530">
+<link rel="canonical" href="https://unisanda.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://unisanda.com/">
+<meta property="og:title" content="Unisanda">
+<meta property="og:description" content="Links, games of the month, free games, reviews and the UNISANDA Awards vote.">
+<link rel="icon" type="image/png" href="favicon.png.png">
+<link rel="apple-touch-icon" href="favicon.png.png">
+<link rel="preload" href="assets/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261224c">
+<script>
+  // Apply the saved background colour and language before first paint.
+  try {
+    var t = localStorage.getItem('uni-theme');
+    if (t === 'paper' || t === 'maroon') document.documentElement.dataset.theme = t;
+    if (localStorage.getItem('uni-lang') === 'ar') {
+      document.documentElement.lang = 'ar';
+      document.documentElement.dir = 'rtl';
+    }
+  } catch (e) {}
+</script>
 </head>
 <body>
 
-<div class="bg"></div>
+<!-- Icon sprite (brand marks from Simple Icons, CC0) -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ig-grad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#feda75"/>
+      <stop offset=".3" stop-color="#fa7e1e"/>
+      <stop offset=".55" stop-color="#d62976"/>
+      <stop offset=".8" stop-color="#962fbf"/>
+      <stop offset="1" stop-color="#4f5bd5"/>
+    </linearGradient>
+    <linearGradient id="gold-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd76a"/>
+      <stop offset="1" stop-color="#ff8f5a"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-twitch" viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="#fff" d="M9 8h7.5v8H9z"/><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.6 4h16.8A2.6 2.6 0 0 1 23 6.6v.5l-11 6.6L1 7.1v-.5A2.6 2.6 0 0 1 3.6 4zM1 9.4v8A2.6 2.6 0 0 0 3.6 20h16.8a2.6 2.6 0 0 0 2.6-2.6v-8l-10.5 6.3a1 1 0 0 1-1 0z"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 6.5h10a5 5 0 0 1 4.9 6l-.9 4.4a2.6 2.6 0 0 1-4.6 1.1l-1.7-2.3H9.3L7.6 18a2.6 2.6 0 0 1-4.6-1.1l-.9-4.4A5 5 0 0 1 7 6.5zM7.4 9.2v1.7H5.7v1.6h1.7v1.7H9v-1.7h1.7v-1.6H9V9.2zm8.8.1a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm2 2.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 2.5h10V5h3.5v3a4.5 4.5 0 0 1-4.3 4.5 5.5 5.5 0 0 1-3 2.6V18H16v3.5H8V18h2.8v-2.9a5.5 5.5 0 0 1-3-2.6A4.5 4.5 0 0 1 3.5 8V5H7zm0 4.5H5.5V8A2.5 2.5 0 0 0 7 10.3zm10 0v3.3A2.5 2.5 0 0 0 18.5 8V7z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.6c-.3 0-.6-.1-.8-.3C6.2 17 1 12.9 1 8.2 1 5.1 3.4 2.6 6.5 2.6c2 0 3.9 1 5.5 3 1.600-2 3.500-3 5.500-3C20.600 2.600 23 5.100 23 8.200c0 4.700-5.200 8.800-10.200 13.100-.200.200-.500.300-.800.300z"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M7 1.5a1 1 0 0 1 1 1V4h8V2.500a1 1 0 1 1 2 0V4h1.400A2.600 2.600 0 0 1 22 6.600v12.800A2.600 2.600 0 0 1 19.400 22H4.600A2.600 2.600 0 0 1 2 19.400V6.600A2.600 2.600 0 0 1 4.600 4H6V2.500a1 1 0 0 1 1-1zM4 10v9.400c0 .300.300.600.600.600h14.800c.300 0 .600-.300.600-.600V10zm3.500 2.500h3v3h-3z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M8 1.800c1.700 0 3.100 1 4 2.400.900-1.400 2.300-2.400 4-2.400a3.200 3.200 0 0 1 2.800 4.700H21a1.500 1.500 0 0 1 1.500 1.500v2A1.500 1.500 0 0 1 21 11.500h-8V6.500h-2v5H3A1.500 1.500 0 0 1 1.500 10V8A1.500 1.500 0 0 1 3 6.500h2.200A3.200 3.200 0 0 1 8 1.800zm0 2a1.200 1.200 0 0 0 0 2.400h2.700C10.300 4.900 9.300 3.800 8 3.800zm8 0c-1.300 0-2.300 1.100-2.700 2.400H16a1.200 1.200 0 0 0 0-2.400zM3 13.500h8v8.700H5.600A2.600 2.600 0 0 1 3 19.600zm10 0h8v6.100a2.600 2.600 0 0 1-2.600 2.600H13z"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24"><path d="M4.600 2h4.800A2.600 2.600 0 0 1 12 4.600v4.800A2.600 2.600 0 0 1 9.400 12H4.600A2.600 2.600 0 0 1 2 9.400V4.600A2.600 2.600 0 0 1 4.600 2zm0 12h4.800a2.600 2.600 0 0 1 2.600 2.600v2.800A2.600 2.600 0 0 1 9.400 22H4.600A2.600 2.600 0 0 1 2 19.400v-2.800A2.600 2.600 0 0 1 4.600 14zm12-12h2.800A2.600 2.600 0 0 1 22 4.600v2.800A2.600 2.600 0 0 1 19.400 10h-2.800A2.600 2.600 0 0 1 14 7.400V4.600A2.600 2.600 0 0 1 16.600 2zm0 10h2.800a2.600 2.600 0 0 1 2.600 2.600v4.800a2.600 2.600 0 0 1-2.600 2.600h-2.800a2.600 2.600 0 0 1-2.600-2.600v-4.800a2.600 2.600 0 0 1 2.600-2.600z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M10.5 3.5a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM16 16l4.5 4.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-link2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21zm0 2a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm4.6 3.9-2.4 6.8-6.8 2.4 2.4-6.8zM12 10.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M12 1.5A5.5 5.5 0 0 0 6.5 7v3H6a2.5 2.5 0 0 0-2.5 2.5v8A2.5 2.5 0 0 0 6 23h12a2.5 2.5 0 0 0 2.5-2.5v-8A2.5 2.5 0 0 0 18 10h-.5V7A5.5 5.5 0 0 0 12 1.5zm0 2A3.5 3.5 0 0 1 15.5 7v3h-7V7A3.5 3.5 0 0 1 12 3.5zm0 10a2 2 0 0 1 1 3.73V19a1 1 0 1 1-2 0v-1.77A2 2 0 0 1 12 13.5z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 3.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm8 1.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM9 13c4.1 0 7 2.2 7 5.2V20a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-1.8C2 15.2 4.9 13 9 13zm8.4.2c2.700.300 4.600 2 4.600 4.300V19a1 1 0 0 1-1 1h-3v-1.800c0-1.900-.900-3.600-2.400-4.800.600-.100 1.200-.200 1.800-.200z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0-6a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V2a1 1 0 0 1 1-1zm0 18a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zM1 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H2a1 1 0 0 1-1-1zm18 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1zM4.200 4.200a1 1 0 0 1 1.400 0L7 5.600A1 1 0 1 1 5.600 7L4.200 5.600a1 1 0 0 1 0-1.400zM17 17a1 1 0 0 1 1.400 0l1.400 1.400a1 1 0 1 1-1.400 1.400L17 18.400A1 1 0 0 1 17 17zm2.800-12.800a1 1 0 0 1 0 1.400L18.400 7A1 1 0 1 1 17 5.600l1.400-1.400a1 1 0 0 1 1.400 0zM7 17a1 1 0 0 1 0 1.400l-1.400 1.400a1 1 0 1 1-1.400-1.400L5.600 17A1 1 0 0 1 7 17z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.700 14.600A9 9 0 0 1 9.400 3.300a1 1 0 0 0-1.300-1.200 10.500 10.500 0 1 0 13.800 13.800 1 1 0 0 0-1.200-1.300z"/></symbol>
+</svg>
 
-<!-- Hamburger + Drawer -->
-<div class="hamburger" id="hamburger"><span></span></div>
+<canvas class="waves" id="waves" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
 
-<button id="darkToggle" class="dark-toggle" aria-label="Toggle dark mode">🌙</button>
+<button class="search-toggle" id="searchToggle" type="button" aria-label="Search" title="Search" data-i18n-attr="aria-label:search.open;title:search.open" aria-haspopup="dialog" aria-controls="searchPanel">
+  <svg aria-hidden="true"><use href="#i-search"/></svg>
+</button>
 
-<nav class="drawer" id="drawer">
-  <a href="https://unisanda.com" target="_blank">🏠 Home</a>
-  <a href="https://unisanda.com/reviews/reviews.html" target="_blank">⭐ Reviews</a>
-</nav>
-<div class="scrim" id="scrim"></div>
-
-<!-- Hero -->
-<header class="hero">
-  <div class="logo">
-    <img src="https://unisanda.com/images/Logo.png" alt="Unisanda Logo">
-  </div>
-</header>
-
-<!-- Links -->
-<main>
-  <h2>All My Links</h2>
-  <div class="divider"></div>
-  <a class="link-btn" href="https://discord.com/invite/73e4kubpmB" target="_blank">
-  <i class="fa-brands fa-discord"></i> DISCORD
-</a>
-
-<a class="link-btn" href="https://www.tiktok.com/@iunisanda" target="_blank">
-  <i class="fa-brands fa-tiktok"></i> TIKTOK
-</a>
-
-<a class="link-btn" href="https://x.com/unimohdx" target="_blank">
-  <i class="fa-brands fa-x-twitter"></i> X
-</a>
-
-<a class="link-btn" href="https://www.instagram.com/unisanda/" target="_blank">
-  <i class="fa-brands fa-instagram"></i> INSTAGRAM
-</a>
-
-<a class="link-btn" href="https://www.twitch.tv/unimohd" target="_blank">
-  <i class="fa-brands fa-twitch"></i> TWITCH
-</a>
-
-<a class="link-btn" href="https://steamcommunity.com/id/iimohd/" target="_blank">
-  <i class="fa-brands fa-steam"></i> STEAM
-</a>
-
-<a class="link-btn" href="https://tip.dokan.sa/iimohd" target="_blank">
-  <i class="fa-solid fa-hand-holding-dollar"></i> DONATE
-</a>
-
-<a class="link-btn" href="mailto:mohd@unisanda.com">
-    <i class="fa-solid fa-envelope"></i>
-    <span>MAIL ME</span>
+<!-- UNISANDA Awards badge, in the gap between the logo and the top buttons.
+     Shown only while voting is open (home.js reads vote/polls.js). -->
+<div class="award-slot">
+  <a class="award-pill" id="awardPill" href="vote/" hidden data-i18n-attr="aria-label:award.aria" aria-label="UNISANDA Awards 2026: vote now">
+    <svg class="award-cup" aria-hidden="true"><use href="#i-trophy"/></svg>
+    <span class="award-text" aria-hidden="true">
+      <span class="award-live"><i></i><span data-i18n="award.live">Live now</span></span>
+      <span class="award-name award-name--short" data-i18n="award.short">Awards</span>
+      <span class="award-name award-name--full" data-i18n="award.full">UNISANDA Awards 2026</span>
+    </span>
   </a>
+</div>
 
-  <div class="divider"></div>
+<div class="search-panel" id="searchPanel" role="dialog" aria-modal="true" aria-labelledby="searchLabel" hidden>
+  <div class="search-box">
+    <label class="search-field">
+      <span class="visually-hidden" id="searchLabel" data-i18n="search.label">Search</span>
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="searchInput" type="search" enterkeyhint="go" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:search.placeholder" placeholder="Type a code or a name">
+      <button class="search-close" id="searchClose" type="button" data-i18n-attr="aria-label:search.close" aria-label="Close search">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </label>
+    <ul class="search-results" id="searchResults" role="listbox" aria-labelledby="searchLabel"></ul>
+    <p class="search-hint" id="searchHint" aria-live="polite"></p>
+  </div>
+</div>
 
-  
+<div class="about" id="aboutPanel" role="dialog" aria-modal="true" aria-labelledby="aboutName" hidden>
+  <div class="about-sheet">
+    <svg class="about-wires" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M40 120 V470 H90"/>
+      <path d="M960 520 V760 H930"/>
+    </svg>
 
-<script>
-const hamburger=document.getElementById('hamburger');
-const drawer=document.getElementById('drawer');
-const scrim=document.getElementById('scrim');
-function toggleDrawer(show){
-  drawer.classList.toggle('open',show);
-  scrim.classList.toggle('show',show);
-  hamburger.classList.toggle('active',show);
-}
-hamburger.onclick=()=>toggleDrawer(!drawer.classList.contains('open'));
-scrim.onclick=()=>toggleDrawer(false);
-document.onkeydown=e=>{if(e.key==='Escape')toggleDrawer(false)};
-</script>
+    <section class="ab-card ab-hero">
+      <button class="ab-close" id="aboutClose" type="button" data-i18n-attr="aria-label:about.close" aria-label="Close">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <div class="ab-hero-text">
+        <p class="ab-kicker" data-i18n="about.kicker">About me</p>
+        <h2 class="ab-name" id="aboutName"></h2>
+        <p class="ab-role" id="aboutRole"></p>
+        <p class="ab-intro" id="aboutIntro"></p>
+      </div>
+      <figure class="ab-portrait">
+        <img id="aboutPhoto" src="assets/mohd-photo.webp" alt="" width="640" height="640" decoding="async">
+        <figcaption id="aboutBrand"></figcaption>
+      </figure>
+    </section>
 
-<script>
-const darkToggle = document.getElementById('darkToggle');
-darkToggle.addEventListener('click', () => {
-  document.body.classList.toggle('dark');
-  darkToggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
-});
-</script>
+    <div class="ab-strip">
+      <span class="ab-strip-label" data-i18n="about.speaks">I speak</span>
+      <span class="ab-strip-field" id="aboutLangs"></span>
+      <span class="ab-strip-flags" id="aboutFlags"></span>
+    </div>
 
-<link rel="stylesheet" href="reviews/styles.css">
+    <div class="ab-row">
+      <section class="ab-card ab-goal">
+        <h3 class="ab-title" data-i18n="about.goal">My goal</h3>
+        <p id="aboutGoal"></p>
+      </section>
+      <section class="ab-card ab-loves">
+        <h3 class="ab-title" data-i18n="about.loves">What I love</h3>
+        <ul class="ab-chips" id="aboutLoves"></ul>
+      </section>
+    </div>
 
+    <section class="ab-card ab-stats">
+      <div class="ab-stats-head">
+        <h3 class="ab-title" data-i18n="about.community">The community</h3>
+        <p class="ab-total"><b id="aboutTotal">—</b> <span data-i18n="about.followers">followers across platforms</span></p>
+      </div>
+      <ul class="ab-platforms" id="aboutPlatforms"></ul>
+      <a class="ab-mail" id="aboutMail" href="#"><svg aria-hidden="true"><use href="#i-mail"/></svg><span></span></a>
+    </section>
+  </div>
+</div>
+
+<nav class="section-rail" id="sectionRail" hidden data-i18n-attr="aria-label:rail.label" aria-label="Page sections">
+  <a class="rail-btn" href="#sec-links" data-target="sec-links">
+    <svg aria-hidden="true"><use href="#i-link2"/></svg>
+    <span class="rail-tip" data-i18n="rail.links">My links</span>
+  </a>
+  <a class="rail-btn" href="#sec-explore" data-target="sec-explore">
+    <svg aria-hidden="true"><use href="#i-compass"/></svg>
+    <span class="rail-tip" data-i18n="explore">Explore</span>
+  </a>
+</nav>
+<span class="rail-handle" aria-hidden="true" hidden></span>
+
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch background colour" title="Switch background colour" data-i18n-attr="aria-label:theme;title:theme">
+  <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+  <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+</button>
+
+<a class="brand" id="brand" href="#" data-i18n-attr="aria-label:brand.top" aria-label="Back to top">
+  <span class="logo">
+    <span class="logo-glow" aria-hidden="true"></span>
+    <svg class="logo-bolts" viewBox="0 0 200 200" aria-hidden="true">
+      <polyline class="bolt bolt-a" points="136,66 148,58 144,50 160,40 157,33 168,26 166,18 178,10"/>
+      <polyline class="bolt bolt-b" points="52,120 38,124 42,132 24,140 28,147 15,153 18,160 4,166"/>
+      <polyline class="bolt bolt-c" points="150,128 162,134 158,141 175,149 171,156 183,162 180,170 194,178"/>
+      <polyline class="bolt bolt-d" points="70,58 60,46 66,42 54,28 60,24 48,8"/>
+      <polyline class="bolt bolt-e" points="104,160 98,172 106,176 96,188 104,192 98,200"/>
+      <polyline class="bolt bolt-f" points="150,96 166,92 164,84 182,82 180,74 198,72"/>
+    </svg>
+    <img src="assets/logo.png" width="161" height="161" alt="Unisanda">
+  </span>
+</a>
+
+
+<div class="page">
+
+
+  <main>
+    <section class="links" id="sec-links" aria-labelledby="links-title">
+      <h1 class="visually-hidden" id="links-title" data-i18n="home.h1">Unisanda links</h1>
+
+
+      <!-- the site's other pages, as small squares above the tiles; the arrow opens the full list -->
+      <nav class="pages" id="pagesNav" data-i18n-attr="aria-label:explore" aria-label="Explore">
+        <ul class="pages-row">
+          <li><a class="page-sq" href="upcoming-games/" data-i18n-attr="aria-label:nav.upcoming;title:nav.upcoming" aria-label="Upcoming games of this month" title="Upcoming games of this month" style="--k:0">
+            <svg aria-hidden="true"><use href="#i-calendar"/></svg>
+          </a></li>
+          <li><a class="page-sq" href="free-games/" data-i18n-attr="aria-label:nav.free;title:nav.free" aria-label="Free games" title="Free games" style="--k:1">
+            <svg aria-hidden="true"><use href="#i-gift"/></svg>
+          </a></li>
+          <li><a class="page-sq" href="useful-apps/" data-i18n-attr="aria-label:nav.apps;title:nav.apps" aria-label="Useful apps" title="Useful apps" style="--k:2">
+            <svg aria-hidden="true"><use href="#i-apps"/></svg>
+          </a></li>
+          <li><a class="page-sq" href="accounts/" data-i18n-attr="aria-label:nav.accounts;title:nav.accounts" aria-label="Accounts worth following" title="Accounts worth following" style="--k:3">
+            <svg aria-hidden="true"><use href="#i-users"/></svg>
+          </a></li>
+          <li><a class="page-sq" href="my-games/" data-i18n-attr="aria-label:nav.mygames;title:nav.mygames" aria-label="My games" title="My games" style="--k:4">
+            <svg aria-hidden="true"><use href="#i-gamepad"/></svg>
+          </a></li>
+          <li><a class="page-sq" href="my-reviews/" data-i18n-attr="aria-label:nav.reviews;title:nav.reviews" aria-label="My reviews" title="My reviews" style="--k:5">
+            <svg aria-hidden="true"><use href="#i-star"/></svg>
+          </a></li>
+          <li><a class="page-sq" href="vote/" data-i18n-attr="aria-label:nav.vote;title:nav.vote" aria-label="Vote" title="Vote" style="--k:6">
+            <svg aria-hidden="true"><use href="#i-trophy"/></svg>
+          </a></li>
+          <li><button class="page-sq pages-more" id="pagesMore" type="button" aria-expanded="false" aria-controls="pagesList" data-i18n-attr="aria-label:pages.more;title:pages.more" aria-label="Show all pages" title="Show all pages">
+            <svg aria-hidden="true"><use href="#i-chev-down"/></svg>
+          </button></li>
+        </ul>
+        <div class="pages-list" id="pagesList" hidden>
+          <p class="pl-title" data-i18n="explore">Explore</p>
+          <ul>
+        <li><a class="pl-item" href="upcoming-games/">
+          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span>
+          <span class="pl-name" data-i18n="nav.upcoming">Upcoming games of this month</span>
+          <span class="pl-pill" data-i18n="pill.new">New</span>
+        </a></li>
+        <li><a class="pl-item" href="free-games/">
+          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></span>
+          <span class="pl-name" data-i18n="nav.free">Free games</span>
+          <span class="pl-pill" data-i18n="pill.new">New</span>
+        </a></li>
+        <li><a class="pl-item" href="useful-apps/">
+          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-apps"/></svg></span>
+          <span class="pl-name" data-i18n="nav.apps">Useful apps</span>
+          <span class="pl-pill" data-i18n="pill.new">New</span>
+        </a></li>
+        <li><a class="pl-item" href="accounts/">
+          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+          <span class="pl-name" data-i18n="nav.accounts">Accounts worth following</span>
+          <span class="pl-pill" data-i18n="pill.new">New</span>
+        </a></li>
+        <li><a class="pl-item" href="my-games/">
+          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-gamepad"/></svg></span>
+          <span class="pl-name" data-i18n="nav.mygames">My games</span>
+          <span class="pl-pill" data-i18n="pill.new">New</span>
+        </a></li>
+        <li><a class="pl-item" href="my-reviews/">
+          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+          <span class="pl-name" data-i18n="nav.reviews">My reviews</span>
+          <span class="pl-pill" data-i18n="pill.new">New</span>
+        </a></li>
+        <li><a class="pl-item" href="vote/">
+          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span>
+          <span class="pl-name" data-i18n="nav.vote">Vote</span>
+          <span class="pl-pill" data-i18n="pill.new">New</span>
+        </a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="grid">
+
+        <a class="tile tile--wide tile--donate" href="https://tip.dokan.sa/iimohd" target="_blank" rel="noopener">
+          <svg class="tile-mark" aria-hidden="true"><use href="#i-heart"/></svg>
+          <span class="tile-top">
+            <svg class="tile-icon" style="fill:url(#gold-grad)" aria-hidden="true"><use href="#i-heart"/></svg>
+            <svg class="tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </span>
+          <span class="tile-text">
+            <span class="tile-label" data-i18n="tile.donate">Donate here</span>
+            <span class="tile-sub" data-i18n="tile.donate.sub">Your support helps me keep improving my content. Thank you!</span>
+          </span>
+        </a>
+
+        <a class="tile tile--discord" href="https://discord.com/invite/73e4kubpmB" target="_blank" rel="noopener">
+          <span class="tile-top">
+            <svg class="tile-icon" aria-hidden="true"><use href="#i-discord"/></svg>
+            <svg class="tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </span>
+          <span class="tile-text">
+            <span class="tile-label">Discord</span>
+            <span class="tile-sub" data-i18n="tile.discord.sub">Join the server</span>
+          </span>
+        </a>
+
+        <a class="tile tile--instagram" href="https://www.instagram.com/unisanda/" target="_blank" rel="noopener">
+          <span class="tile-top">
+            <svg class="tile-icon" style="fill:url(#ig-grad)" aria-hidden="true"><use href="#i-instagram"/></svg>
+            <svg class="tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </span>
+          <span class="tile-text">
+            <span class="tile-label">Instagram</span>
+            <span class="tile-sub">@unisanda</span>
+          </span>
+        </a>
+
+        <a class="tile tile--x" href="https://x.com/unimohdx" target="_blank" rel="noopener">
+          <span class="tile-top">
+            <svg class="tile-icon" aria-hidden="true"><use href="#i-x"/></svg>
+            <svg class="tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </span>
+          <span class="tile-text">
+            <span class="tile-label">Twitter (X)</span>
+            <span class="tile-sub">@unimohdx</span>
+          </span>
+        </a>
+
+        <a class="tile tile--tiktok" href="https://www.tiktok.com/@iunisanda" target="_blank" rel="noopener">
+          <span class="tile-top">
+            <svg class="tile-icon" aria-hidden="true"><use href="#i-tiktok"/></svg>
+            <svg class="tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </span>
+          <span class="tile-text">
+            <span class="tile-label">TikTok</span>
+            <span class="tile-sub">@iunisanda</span>
+          </span>
+        </a>
+
+        <a class="tile tile--youtube" href="https://www.youtube.com/@unimohd" target="_blank" rel="noopener">
+          <span class="tile-top">
+            <svg class="tile-icon" aria-hidden="true"><use href="#i-youtube"/></svg>
+            <svg class="tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </span>
+          <span class="tile-text">
+            <span class="tile-label">YouTube</span>
+            <span class="tile-sub">@unimohd</span>
+          </span>
+        </a>
+
+        <a class="tile tile--twitch" href="https://www.twitch.tv/unimohd" target="_blank" rel="noopener">
+          <span class="tile-top">
+            <svg class="tile-icon" aria-hidden="true"><use href="#i-twitch"/></svg>
+            <svg class="tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </span>
+          <span class="tile-text">
+            <span class="tile-label">Twitch</span>
+            <span class="tile-sub" data-i18n="tile.twitch.sub">Live streams · /unimohd</span>
+          </span>
+        </a>
+
+        <a class="tile tile--wide tile--email" href="mailto:mohd@unisanda.com">
+          <svg class="tile-mark" aria-hidden="true"><use href="#i-mail"/></svg>
+          <span class="tile-top">
+            <svg class="tile-icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            <svg class="tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </span>
+          <span class="tile-text">
+            <span class="tile-label" data-i18n="tile.email">Email</span>
+            <span class="tile-sub">mohd@unisanda.com</span>
+          </span>
+        </a>
+
+        <!-- My games: a preview of the lists in my-games/games.js.
+             The button is a normal link that also covers the whole tile,
+             so clicking anywhere on the tile opens the page. -->
+        <div class="tile tile--wide tile--games" id="myGames">
+          <span class="mgw-head">
+            <svg class="tile-icon" aria-hidden="true"><use href="#i-gamepad"/></svg>
+            <span class="tile-text">
+              <span class="tile-label" data-i18n="nav.mygames">My games</span>
+              <span class="tile-sub" data-i18n="mg.widget.sub">Playing now and recently finished</span>
+            </span>
+          </span>
+          <span class="mgw-shelf" id="myGamesShelf" aria-hidden="true"></span>
+          <a class="mgw-btn" href="my-games/">
+            <span data-i18n="mg.view">View my games</span>
+            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- About me card at the end of the page. Its size never changes: the
+       character rises from inside it once, the first time it scrolls into
+       view, so nothing on the page moves. Opens the About me panel. -->
+  <div class="meet" id="meet">
+    <button class="meet-card" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="aboutPanel">
+      <span class="meet-figure" aria-hidden="true">
+        <img class="meet-img" src="assets/bitmoji/mohd.webp" alt="" width="395" height="555" draggable="false">
+      </span>
+      <span class="meet-hi" aria-hidden="true" data-i18n="about.hi">Hi!</span>
+      <span class="meet-text">
+        <span class="meet-title" data-i18n="about.more">More about me</span>
+        <span class="meet-sub" data-i18n="about.sub">Who is behind Unisanda?</span>
+      </span>
+      <svg class="meet-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </button>
+  </div>
+
+  <footer class="footer" data-i18n="footer">Made with love by Unisanda</footer>
+</div>
+
+<script src="i18n.js?v=20261224c"></script>
+<script src="app.js?v=20261224c"></script>
+<script src="tile-waves.js?v=20261224c"></script>
+<script src="my-games/games.js?v=20261224c"></script>
+<script src="my-games/shared.js?v=20261224c"></script>
+<script src="my-games/widget.js?v=20261224c"></script>
+<script src="vote/polls.js?v=20261224c"></script>
+<script src="home.js?v=20261224c"></script>
+<script src="about.js?v=20261224c"></script>
+<script src="zap.js?v=20261224c"></script>
 </body>
 </html>
