@@ -1,6 +1,6 @@
 {
   "source": "TikTok public profile pages",
-  "updated": "2026-12-24T17:56:30.598Z",
+  "updated": "2026-12-24T21:02:00.721Z",
   "profiles": [
     {
       "handle": "iunisanda",
@@ -11,7 +11,7 @@
       "verified": false,
       "following": 342,
       "followers": 52228,
-      "likes": 639499,
+      "likes": 639516,
       "videos": 703,
       "url": "https://www.tiktok.com/@iunisanda",
       "avatarKey": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-avt-0068/18fa6773439560fcc9e715d949365fca",
@@ -26,11 +26,41 @@
       "verified": false,
       "following": 43,
       "followers": 10884,
-      "likes": 163990,
+      "likes": 164017,
       "videos": 190,
       "url": "https://www.tiktok.com/@rage.thereal",
       "avatarKey": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-avt-0068/a24bc50685bf331c2d460dd13be3b513",
       "avatar": "avatars/tt-rage.thereal.jpg"
+    },
+    {
+      "handle": "azizkhalidplays",
+      "uniqueId": "azizkhalidplays",
+      "name": "عزيز خالد يلعب",
+      "bio": "اصلع يلعب العاب غريبة\nموثوق ✅ \nتابعوني في المنصات الثانية:\nAzizKhalidGames\nFor business: 966 55 400 5464",
+      "link": "https://linktr.ee/AzizKhalid97",
+      "verified": false,
+      "following": 545,
+      "followers": 120122,
+      "likes": 2272236,
+      "videos": 1166,
+      "url": "https://www.tiktok.com/@azizkhalidplays",
+      "avatarKey": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-avt-0068/aa0536c0f19bcc9f7d83042821de709c",
+      "avatar": "avatars/tt-azizkhalidplays.jpg"
+    },
+    {
+      "handle": "white_man55",
+      "uniqueId": "white_man55",
+      "name": "Pixel🧔🏼‍♂️",
+      "bio": "🎮🎬🎶\nصدقني هالدنيا ما تسوى لو تدري✨ \n🇰🇼🤍",
+      "link": "https://tellonym.me/mhmd.almhydy/bored",
+      "verified": false,
+      "following": 85,
+      "followers": 1468,
+      "likes": 19763,
+      "videos": 74,
+      "url": "https://www.tiktok.com/@white_man55",
+      "avatarKey": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-avt-0068/3bfa69e583d98e822d2afb52fc79c6f0",
+      "avatar": "avatars/tt-white_man55.jpg"
     }
   ]
 }
