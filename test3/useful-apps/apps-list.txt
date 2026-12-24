@@ -8,13 +8,18 @@ Copy Handler
 Copyfish
 CPUSetSetter
 EarTrumpet
+Enhancer
 Everything
 File Pilot
 Flameshot
 Format Factory
 Free Download Manager
+Free Game Claimer
 FreeFileSync
+Glassify
 Heroic Games Launcher
+JellyKit
+Komi Store
 Lightshot
 Listary
 LocalSend
@@ -23,6 +28,7 @@ Malwarebytes
 Medal
 Mem Reduct
 Microsoft PC Manager
+Mister Download Manager
 Monitorian
 Neat Download Manager
 NextDNS
@@ -36,6 +42,8 @@ qBittorrent
 QuickLook
 Revo Uninstaller
 Rufus
+Rustyard
+RustyFiles
 SeaTools
 ShareX
 Snagit

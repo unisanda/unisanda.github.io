@@ -10,7 +10,7 @@ Everything is in `apps.js`: sections (only "PC Apps" for now), groups with a col
 
 ## Links
 
-Links go to each project's own site, GitHub page or store listing, checked on 21 November 2026. Left out until their official source is clear:
+Links go to each project's own site, GitHub page or store listing, checked on 21 November 2026 (the newest eight on 24 December 2026). Left out until their official source is clear:
 
 - WinGrep: only an old, unmaintained site.
 - Your Uninstaller: no official site found.
