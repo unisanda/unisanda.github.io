@@ -731,13 +731,6 @@ html[dir="rtl"] .tile-sub { text-align: right; }
 /* arrows that point "out" mirror in right-to-left */
 html[dir="rtl"] .tile-arrow { scale: -1 1; }
 
-/* back link sits on the right and points right */
-html[dir="rtl"] .back-link {
-  left: auto;
-  right: max(14px, env(safe-area-inset-right));
-}
-html[dir="rtl"] .back-link svg { scale: -1 1; }
-
 @media (prefers-reduced-motion: reduce) {
   .lang-thumb { transition: none; }
   .lang-swap body > * { animation: none !important; }
@@ -1554,7 +1547,13 @@ html[lang="ar"] .ab-intro, html[lang="ar"] .ab-goal p { font-size: 16px; }
    Logo in the top corner + lightning that reaches the buttons
    ========================================================== */
 
-.page { padding-top: 142px; }   /* room for the top bar and the pages menu */
+/* Where a page's content starts, below the top bar. Every page uses it.
+   Computers: one row (logo, squares, awards, search, language, theme).
+   Phones and tablets: the squares are a second row. */
+:root { --top: 92px; }
+@media (max-width: 1179px) { :root { --top: 140px; } }
+@media (max-width: 640px)  { :root { --top: 120px; } }
+.page { padding-top: var(--top); }
 
 .brand {
   --logo-w: 74px;
@@ -1589,7 +1588,6 @@ html[lang="ar"] .ab-intro, html[lang="ar"] .ab-goal p { font-size: 16px; }
 }
 
 @media (max-width: 640px) {
-  .page { padding-top: 118px; }
   .brand { --logo-w: 60px; inset-inline-start: max(8px, env(safe-area-inset-left)); }
 }
 
@@ -1598,24 +1596,21 @@ html[lang="ar"] .ab-intro, html[lang="ar"] .ab-goal p { font-size: 16px; }
 }
 
 /* ==========================================================
-   Pages menu above the tiles: small squares + a list that
-   drops down from the arrow
+   Pages menu in the top bar of every page (nav.js): small squares
+   + a list that drops down from the arrow
    ========================================================== */
 
 .pages {
-  position: absolute;
-  z-index: 6;
-  bottom: calc(100% - 0px);
-  inset-inline-start: 0;
-  margin-bottom: 0;
+  --sq: 44px;
+  --sq-gap: 8px;
+  position: fixed;
+  z-index: 11;
+  top: max(14px, env(safe-area-inset-top));
+  inset-inline-start: calc(max(12px, env(safe-area-inset-left)) + 74px + 18px);   /* after the logo */
 }
-/* the nav sits in the band above the first tile */
-.links { position: relative; }
-.links > .pages { bottom: auto; top: -60px; }
-
 .pages-row {
   display: flex;
-  gap: 8px;
+  gap: var(--sq-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1624,40 +1619,48 @@ html[lang="ar"] .ab-intro, html[lang="ar"] .ab-goal p { font-size: 16px; }
   position: relative;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: var(--sq);
+  height: var(--sq);
   padding: 0;
   border: 1px solid var(--glass-line);
-  border-radius: 15px;
+  border-radius: 14px;
   background: var(--glass);
   color: var(--ink);
   cursor: pointer;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   box-shadow: 0 8px 20px -12px rgba(0, 0, 0, .6);
+  -webkit-tap-highlight-color: transparent;
   animation: sq-in .5s var(--ease) backwards;
-  animation-delay: calc(.15s + var(--k, 0) * 60ms);
+  animation-delay: calc(.1s + var(--k, 0) * 45ms);
   transition: transform .35s var(--ease), background-color .3s, color .3s, border-color .3s;
 }
-.page-sq svg { width: 22px; height: 22px; fill: currentColor; }
-a.page-sq:hover, .pages-more:hover { transform: translateY(-3px) rotate(-4deg); background: var(--ink); color: var(--bg); border-color: transparent; }
+.page-sq svg { width: 20px; height: 20px; fill: currentColor; }
 .page-sq:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.page-sq.is-locked { cursor: not-allowed; opacity: .55; border-style: dashed; }
-.page-sq .sq-lock {
-  position: absolute;
-  bottom: -4px;
-  inset-inline-end: -4px;
-  width: 18px;
-  height: 18px;
-  padding: 3px;
-  border-radius: 50%;
-  background: var(--ink);
-  fill: var(--bg);
+@media (hover: hover) {
+  a.page-sq:hover, .pages-more:hover { transform: translateY(-3px) rotate(-4deg); background: var(--ink); color: var(--bg); border-color: transparent; }
 }
+/* the page on screen: a bright frame and a small bar under its icon */
+.page-sq[aria-current] { border: 2px solid var(--ink); background: color-mix(in srgb, var(--ink) 20%, transparent); }
+.page-sq::before {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 14px;
+  height: 3px;
+  margin-left: -7px;
+  border-radius: 3px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform .35s var(--ease);
+}
+.page-sq[aria-current]::before { transform: none; }
+.page-sq[aria-current] svg { translate: 0 -2px; }
 @keyframes sq-in { from { opacity: 0; transform: translateY(10px) scale(.85); } }
 
 /* the arrow square stands out a little */
-.pages-more { --k: 7; background: var(--ink); color: var(--bg); border-color: transparent; }
+.pages-more { --k: 8; background: var(--ink); color: var(--bg); border-color: transparent; }
 .pages-more svg { transition: transform .4s var(--ease); fill: none; }
 .pages.is-open .pages-more svg { transform: rotate(180deg); }
 .pages-more::after {          /* soft pulse so it gets noticed */
@@ -1693,6 +1696,10 @@ a.page-sq:hover, .pages-more:hover { transform: translateY(-3px) rotate(-4deg); 
   opacity: 0;
   transform: translateY(-8px) scaleY(.92);
   transition: opacity .25s ease, transform .35s var(--ease);
+  max-height: calc(100vh - 100% - 90px);
+  max-height: calc(100dvh - 100% - 90px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 html[dir="rtl"] .pages-list { transform-origin: top right; }
 .pages-list.is-open { opacity: 1; transform: none; }
@@ -1727,6 +1734,7 @@ html[lang="ar"] .pl-title { line-height: 1.3; }
 a.pl-item:hover, a.pl-item:focus-visible { background: rgba(255, 255, 255, .1); transform: translateX(3px); }
 html[dir="rtl"] a.pl-item:hover { transform: translateX(-3px); }
 :root[data-theme="paper"] a.pl-item:hover { background: rgba(90, 37, 48, .08); }
+a.pl-item[aria-current] { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 55%, transparent); }
 a.pl-item:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 .pl-icon {
   flex: none;
@@ -1769,17 +1777,79 @@ html[lang="ar"] .pl-pill { letter-spacing: 0; font-size: 12px; }
 .pl-item.is-locked .pl-pill { background: transparent; color: var(--ink); border: 1px solid var(--glass-line); }
 .pl-pill svg { width: 10px; height: 10px; fill: currentColor; }
 
+/* phones and tablets: the squares are a second row, under the logo */
+@media (max-width: 1179px) {
+  .pages {
+    top: calc(max(14px, env(safe-area-inset-top)) + 64px);
+    inset-inline-start: max(16px, 3.1vw);
+    transition: transform .35s var(--ease), opacity .25s ease, visibility 0s;
+  }
+  /* tucked away while scrolling down (site.js) */
+  .nav-tucked .pages {
+    transform: translateY(-46px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform .35s var(--ease), opacity .2s ease, visibility 0s .25s;
+  }
+}
 @media (max-width: 640px) {
-  .links > .pages { top: -50px; }
-  .pages-row { gap: 5px; }
-  .page-sq { width: 38px; height: 38px; border-radius: 12px; }
+  .pages {
+    /* nine squares across the screen, whatever its width */
+    --sq-gap: 5px;
+    --sq: min(40px, calc((100vw - 32px - 8 * var(--sq-gap)) / 9));
+    top: calc(max(14px, env(safe-area-inset-top)) + 54px);
+    inset-inline-start: 16px;
+  }
+  .page-sq { border-radius: 12px; }
   .page-sq svg { width: 18px; height: 18px; }
-  .page-sq .sq-lock { width: 15px; height: 15px; padding: 2.5px; }
+  .page-sq::before { bottom: 3px; width: 11px; margin-left: -5.5px; height: 2.5px; }
 }
 
+/* a soft shade behind the bar once the page scrolls under it */
+.nav-shade {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 9;
+  height: 96px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--bg) 35%, transparent);
+  opacity: 0;
+  transition: opacity .3s ease, transform .35s var(--ease);
+}
+.is-scrolled .nav-shade { opacity: .94; }
+@media (max-width: 1179px) {
+  .nav-shade { height: 150px; background: linear-gradient(to bottom, var(--bg) 58%, transparent); }
+  .nav-tucked .nav-shade { transform: translateY(-56px); }
+}
+
+/* ---------- moving between pages (site.js) ---------- */
+
+#view { outline: none; }
+#view.is-leaving { opacity: 0; transform: translateY(-6px); transition: opacity .14s ease, transform .14s ease; }
+#view.is-entering { animation: view-in .4s var(--ease); }
+@keyframes view-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* a thin line at the top, only when a page takes a moment to arrive */
+.nav-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  height: 3px;
+  background: linear-gradient(90deg, #ffe08a, #f5c044);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+html[dir="rtl"] .nav-progress { transform-origin: right; }
+.is-loading .nav-progress { opacity: 1; animation: nav-progress 6s cubic-bezier(.1, .7, .2, 1) forwards; }
+@keyframes nav-progress { from { transform: scaleX(.05); } to { transform: scaleX(.92); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .page-sq, .pages-list li, .pages-more::after { animation: none; }
-  .pages-list { transition: none; }
+  .page-sq, .pages-list li, .pages-more::after, #view.is-entering { animation: none; }
+  .pages, .pages-list, .page-sq::before, .nav-shade, #view.is-leaving { transition: none; }
 }
 
 /* ==========================================================
@@ -2161,9 +2231,9 @@ html[lang="ar"] .uni-loader-text { letter-spacing: 0; font-size: 17px; line-heig
 }
 
 /* ==========================================================
-   Awards badge in the top bar (links page): a gold pill with the
-   trophy, "Live now" and the awards' name. It sits in the gap
-   between the logo and the top buttons and opens vote/.
+   Awards badge in the top bar: a gold pill with the trophy, "Live
+   now" and the awards' name. It sits in the gap before the top
+   buttons and opens vote/.
    ========================================================== */
 
 .award-slot {
@@ -2178,6 +2248,10 @@ html[lang="ar"] .uni-loader-text { letter-spacing: 0; font-size: 17px; line-heig
   align-items: center;
   justify-content: center;
   pointer-events: none;
+}
+/* computers: the page squares come first (nine of them) */
+@media (min-width: 1180px) {
+  .award-slot { inset-inline-start: calc(max(12px, env(safe-area-inset-left)) + 74px + 18px + 9 * 52px + 6px); }
 }
 .award-pill {
   position: relative;

@@ -11,6 +11,7 @@
 (function () {
   'use strict';
 
+  var page = window.UniPage;
   var I = window.UniI18n || {
     t: function (k) { return k; }, isAr: function () { return false; }, onChange: function () {}
   };
@@ -262,6 +263,7 @@
   function votedIn(list) { return list.filter(function (c) { return store.votes[c.id]; }).length; }
 
   function progress() {
+    if (page.left) return;           // a vote that arrived after moving to another page
     var total = cats.length;
     var n = votedIn(cats);
     // how many are done in each section, on its heading and its jump button

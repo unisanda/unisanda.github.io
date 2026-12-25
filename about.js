@@ -6,6 +6,7 @@
 (function () {
   'use strict';
 
+  var page = window.UniPage;
   var I = window.UniI18n || { t: function (k) { return k; }, isAr: function () { return false; }, onChange: function () {} };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var panel = document.getElementById('aboutPanel');
@@ -94,7 +95,7 @@
     getJson('accounts/tiktok.json')
   ]).then(function (r) {
     data = r[0];
-    if (!data) return;
+    if (!data || page.left) return;
     // live counts for platforms marked "from": "x:Handle" / "tiktok:handle"
     (data.platforms || []).forEach(function (p) {
       if (!p.from) return;
@@ -119,13 +120,13 @@
     document.documentElement.classList.add('about-on');
     requestAnimationFrame(function () { panel.classList.add('is-open'); });
     setTimeout(function () { closeBtn.focus(); }, 60);
-    try { history.replaceState(null, '', '#about'); } catch (e) {}
+    try { history.replaceState(history.state, '', '#about'); } catch (e) {}
   }
   function close() {
     panel.classList.remove('is-open');
     document.documentElement.classList.remove('about-on');
     setTimeout(function () { panel.hidden = true; }, reduceMotion.matches ? 0 : 380);
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -164,7 +165,7 @@
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
-  });
+  }, { signal: page.signal });
 
   I.onChange(render);
 })();

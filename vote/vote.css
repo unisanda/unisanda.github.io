@@ -5,36 +5,6 @@
 
 .vt-page { overflow-x: hidden; }
 
-/* ---------- back link (same as the other pages) ---------- */
-
-.back-link {
-  position: fixed;
-  top: max(14px, env(safe-area-inset-top));
-  left: max(14px, env(safe-area-inset-left));
-  z-index: 10;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 44px;
-  padding: 0 16px 0 10px;
-  border: 1px solid var(--glass-line);
-  border-radius: 999px;
-  background: var(--glass);
-  color: var(--ink);
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-size: 16px;
-  letter-spacing: .03em;
-  text-transform: uppercase;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-.back-link span { padding-top: 3px; }
-.back-link svg { width: 20px; height: 20px; transition: transform .3s var(--ease); }
-.back-link:hover svg { transform: translateX(-3px); }
-.back-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-html[lang="ar"] .back-link span { padding-top: 0; }
-
 /* ---------- page ---------- */
 
 .vt {
@@ -44,7 +14,7 @@ html[lang="ar"] .back-link span { padding-top: 0; }
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: clamp(74px, 11vh, 100px) clamp(16px, 3.1vw, 42px) 40px;
+  padding: var(--top) clamp(16px, 3.1vw, 42px) 40px;
 }
 
 .vt-head { text-align: center; margin-bottom: 18px; }
@@ -159,7 +129,7 @@ html[dir="rtl"] .vt-jump-btn { padding: 7px 14px 8px 8px; }
 }
 .vt-jump-btn b.is-done, .vt-sec-count.is-done { background: #1f9c5a; color: #fff; }
 
-.vt-sec { margin-top: clamp(30px, 5vh, 48px); scroll-margin-top: 76px; }
+.vt-sec { margin-top: clamp(30px, 5vh, 48px); scroll-margin-top: var(--top); }
 .vt-sec-title {
   display: flex;
   align-items: center;
@@ -471,7 +441,6 @@ html[lang="ar"] .vt-change, html[lang="ar"] .vt-cancel { font-size: 15px; paddin
 /* ---------- phone ---------- */
 
 @media (max-width: 640px) {
-  .vt { padding-top: 76px; }
   .vt-trophy { width: 46px; height: 46px; }
   .vt-cat { padding: 16px 12px 14px; border-radius: 22px; }
   .vt-opt { padding: 8px 12px; font-size: 15px; }

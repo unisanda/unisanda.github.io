@@ -4,6 +4,7 @@
   var data = window.FREE_GAMES || { month: '', rows: [] };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var host = document.getElementById('shelves');
+  var page = window.UniPage;
   var I = window.UniI18n || {
     t: function (k) { return k; }, isAr: function () { return false; },
     pick: function (o, f) { return o[f]; }, onChange: function () {},
@@ -221,6 +222,7 @@
     raf = requestAnimationFrame(frame);
   }
 
+  page.onLeave(function () { cancelAnimationFrame(raf); });
   function start() {
     cancelAnimationFrame(raf);
     if (document.hidden) return;
@@ -385,8 +387,8 @@
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () { rows.forEach(function (row) { layout(row); render(row); }); }, 80);
-  });
-  document.addEventListener('visibilitychange', start);
+  }, { signal: page.signal });
+  document.addEventListener('visibilitychange', start, { signal: page.signal });
 
   rows.forEach(headText);
   I.onChange(function () {

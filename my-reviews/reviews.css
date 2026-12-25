@@ -6,36 +6,6 @@
 
 .rv-page { overflow-x: hidden; }
 
-/* ---------- back link (same as the other pages) ---------- */
-
-.back-link {
-  position: fixed;
-  top: max(14px, env(safe-area-inset-top));
-  left: max(14px, env(safe-area-inset-left));
-  z-index: 10;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 44px;
-  padding: 0 16px 0 10px;
-  border: 1px solid var(--glass-line);
-  border-radius: 999px;
-  background: var(--glass);
-  color: var(--ink);
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-size: 16px;
-  letter-spacing: .03em;
-  text-transform: uppercase;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-.back-link span { padding-top: 3px; }
-.back-link svg { width: 20px; height: 20px; transition: transform .3s var(--ease); }
-.back-link:hover svg { transform: translateX(-3px); }
-.back-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-html[lang="ar"] .back-link span { padding-top: 0; }
-
 /* ---------- shared bits ---------- */
 
 .rv-main {
@@ -45,8 +15,30 @@ html[lang="ar"] .back-link span { padding-top: 0; }
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: clamp(74px, 11vh, 104px) clamp(16px, 3.1vw, 42px) 34px;
+  padding: var(--top) clamp(16px, 3.1vw, 42px) 34px;
 }
+
+/* a review: back to the list of reviews */
+.rv-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 18px;
+  padding: 7px 16px 6px 10px;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  text-decoration: none;
+}
+html[dir="rtl"] .rv-back { padding: 5px 10px 7px 16px; }
+.rv-back svg { width: 20px; height: 20px; transition: translate .3s var(--ease); }
+html[dir="rtl"] .rv-back svg { scale: -1 1; }
+.rv-back:hover svg { translate: -3px 0; }
+html[dir="rtl"] .rv-back:hover svg { translate: 3px 0; }
+.rv-back:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .rv-kicker {
   margin: 0;
@@ -193,7 +185,7 @@ html[lang="ar"] .rv-item-name { line-height: 1.35; }
   align-items: start;
 }
 
-.rv-side { position: sticky; top: 92px; display: grid; gap: 22px; justify-items: center; }
+.rv-side { position: sticky; top: var(--top); display: grid; gap: 22px; justify-items: center; }
 
 .rv-art {
   display: block;
@@ -358,7 +350,6 @@ html[dir="rtl"] .rv-btn svg.flip { scale: -1 1; }
   .rv-content { text-align: start; }
 }
 @media (max-width: 640px) {
-  .rv-main { padding-top: 76px; }
   .rv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; gap: 12px; }
   .rv-item a { padding: 6px 6px 12px; border-radius: 20px; }
   .rv-item-cover { border-radius: 14px; }

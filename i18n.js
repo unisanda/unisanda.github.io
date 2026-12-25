@@ -20,12 +20,10 @@
     'lang.en': ['English', 'English'],
     'lang.ar': ['العربية', 'العربية'],
     'theme': ['Switch background colour', 'تبديل لون الخلفية'],
-    'back': ['Links', 'الروابط'],
     'loading': ['Loading', 'جاري التحميل'],
     'nf.h1': ['Page not found', 'الصفحة غير موجودة'],
     'nf.text': ["This page doesn't exist, or it has moved.", 'هذي الصفحة غير موجودة أو انتقلت لمكان ثاني.'],
     'nf.home': ['Go to the home page', 'الصفحة الرئيسية'],
-    'back.aria': ['Back to links', 'رجوع إلى الروابط'],
 
     /* links page */
     'home.doc': ['Unisanda — Links', 'Unisanda — الروابط'],
@@ -36,6 +34,7 @@
     'tile.donate': ['Donate here', 'ادعمني'],
     'tile.donate.sub': ['Your support helps me keep improving my content. Thank you!', 'دعمك يساعدني أطوّر المحتوى باستمرار، وكثّر الله خيرك'],
     'explore': ['Explore', 'استكشف'],
+    'nav.home': ['Home', 'الرئيسية'],
     'nav.upcoming': ['Upcoming games of this month', 'الألعاب القادمة هذا الشهر'],
     'nav.free': ['Free games', 'ألعاب مجانية'],
     'nav.apps': ['Useful apps', 'برامج مفيدة'],
@@ -107,7 +106,6 @@
     'rv.notfound': ['This review could not be found.', 'لم يتم العثور على هذه المراجعة.'],
     'rail.label': ['Page sections', 'أقسام الصفحة'],
     'about.open': ['About me', 'من أنا'],
-    'brand.top': ['Back to top', 'العودة للأعلى'],
     'pages.more': ['Show all pages', 'عرض كل الصفحات'],
     'pages.less': ['Hide the list', 'إخفاء القائمة'],
     'about.more': ['More about me', 'معلومات عني'],
@@ -311,7 +309,14 @@
     setTimeout(function () { root.classList.remove('lang-swap'); }, 500);
   }
 
-  function onChange(fn) { listeners.push(fn); }
+  // A page's own listeners end when the visitor moves to another page;
+  // the top bar passes keep = true.
+  function onChange(fn, keep) {
+    listeners.push(fn);
+    if (!keep && window.UniPage) {
+      window.UniPage.onLeave(function () { listeners = listeners.filter(function (f) { return f !== fn; }); });
+    }
+  }
 
   var theme = document.getElementById('themeToggle');
   if (theme && theme.parentNode) theme.parentNode.insertBefore(sw, theme);

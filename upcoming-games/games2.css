@@ -18,41 +18,12 @@
 
 .up2-page { overflow-x: hidden; }
 
-/* ---------- back link (same as the other pages) ---------- */
-
-.back-link {
-  position: fixed;
-  top: max(14px, env(safe-area-inset-top));
-  left: max(14px, env(safe-area-inset-left));
-  z-index: 10;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 44px;
-  padding: 0 16px 0 10px;
-  border: 1px solid var(--glass-line);
-  border-radius: 999px;
-  background: var(--glass);
-  color: var(--ink);
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-size: 16px;
-  letter-spacing: .03em;
-  text-transform: uppercase;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-.back-link span { padding-top: 3px; }
-.back-link svg { width: 20px; height: 20px; transition: transform .3s var(--ease); }
-.back-link:hover svg { transform: translateX(-3px); }
-.back-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-
 /* ---------- page ---------- */
 
 .up2 {
   width: min(1080px, 100%);
   margin: 0 auto;
-  padding: clamp(56px, 8vh, 80px) clamp(16px, 3vw, 40px) 30px;
+  padding: var(--top) clamp(16px, 3vw, 40px) 30px;
 }
 
 /* ---------- the round month artwork ---------- */
@@ -286,7 +257,6 @@
 html[lang="ar"] .g2-date { letter-spacing: 0; font-weight: 800; }
 html[lang="ar"] :is(.g2-day, .g2-month) { margin-inline-end: 0; }
 html[lang="ar"] .g2-month { font-family: "Uni Body Ar", var(--font-body); }
-html[lang="ar"] .back-link span { padding-top: 0; }
 html[lang="ar"] .up2-note { font-size: 13px; }
 html[dir="rtl"] .g2-hot { right: auto; left: -10px; }
 
@@ -301,7 +271,6 @@ html[dir="rtl"] .g2-hot { right: auto; left: -10px; }
   .g2-badges { left: 12px; bottom: 11px; gap: 3px; }
   .g2-plat { width: 26px; height: 26px; }
   .g2-platforms { min-height: 56px; gap: 6px 6px; padding: 10px 6px 12px; }
-  .up2 { padding-top: 72px; }   /* clear of the top buttons */
   .g2-date { gap: 10px; margin-bottom: 8px; }
   .g2-hot { right: -6px; top: 4px; }
   .g2-dlc { font-size: 9.5px; padding: 1px 5px 0; }
