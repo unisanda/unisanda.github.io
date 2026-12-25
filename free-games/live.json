@@ -2,7 +2,7 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-25T17:52:59.618Z",
+  "updated": "2026-12-25T23:05:49.646Z",
   "items": [
     {
       "id": "gp-3432",
@@ -74,6 +74,24 @@
       "image": "https://www.gamerpower.com/offers/1b/6b2e7f484d570.jpg",
       "url": "https://www.gamerpower.com/open/memoria-gog-giveaway",
       "published": 1798191498000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3915",
+      "title": "The Seven Enchantments",
+      "type": "keep",
+      "kind": "game",
+      "store": "epic",
+      "storeLabel": "Epic Games",
+      "until": 1798588740000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 999
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b2ee6f83ade8.jpg",
+      "url": "https://www.gamerpower.com/open/the-seven-enchantments-epic-games-giveaway",
+      "published": 1798218150000,
       "source": "gamerpower"
     },
     {
