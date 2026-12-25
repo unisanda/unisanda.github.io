@@ -85,6 +85,8 @@
   var prevBtn = document.getElementById('prevBtn');
   var nextBtn = document.getElementById('nextBtn');
 
+  var page = window.UniPage;
+  page.onLeave(function () { document.documentElement.style.removeProperty('--now-accent'); });
   var I = window.UniI18n || {
     t: function (k) { return k; }, isAr: function () { return false; },
     pick: function (o, f) { return o[f]; }, onChange: function () {},
@@ -323,7 +325,7 @@
     if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
     else if (e.key === 'Enter' && e.target === ring) { openActive(); }
-  });
+  }, { signal: page.signal });
 
   function openActive() {
     var g = games[active];
@@ -478,7 +480,7 @@
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () { measure(); render(); }, 60);
-  });
+  }, { signal: page.signal });
 
   requestAnimationFrame(function () { document.body.classList.add('is-ready'); });
   }

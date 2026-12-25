@@ -12,6 +12,7 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var root = document.documentElement;
+  var page = window.UniPage;
   var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
   if (!tiles.length) return;
 
@@ -22,8 +23,9 @@
     hiColor = cs.getPropertyValue('--tile-line-hi').trim() || 'rgba(255,255,255,.3)';
   }
   readColors();
-  new MutationObserver(function () { readColors(); kick(); })
-    .observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  var themeWatch = new MutationObserver(function () { readColors(); kick(); });
+  themeWatch.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  page.onLeave(function () { themeWatch.disconnect(); });
 
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -118,7 +120,7 @@
       st.dirty = false;
       busy = true;
     });
-    if (busy && !reduceMotion.matches && !document.hidden) raf = requestAnimationFrame(frame);
+    if (busy && !page.left && !reduceMotion.matches && !document.hidden) raf = requestAnimationFrame(frame);
   }
   function kick() {
     if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
@@ -136,8 +138,55 @@
   window.addEventListener('resize', function () {
     clearTimeout(timer);
     timer = setTimeout(function () { states.forEach(size); kick(); }, 80);
-  });
-  document.addEventListener('visibilitychange', kick);
+  }, { signal: page.signal });
+  document.addEventListener('visibilitychange', kick, { signal: page.signal });
 
   kick();
+
+  /* ----------------------------------------------------------
+     Tiles react to the mouse: tilt, light and icon parallax
+     ---------------------------------------------------------- */
+  var MAX_TILT = 7; // degrees
+
+  tiles.forEach(function (tile) {
+    var pending = null;
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      if (!pending) return;
+      var r = tile.getBoundingClientRect();
+      var x = Math.min(Math.max((pending.x - r.left) / r.width, 0), 1);
+      var y = Math.min(Math.max((pending.y - r.top) / r.height, 0), 1);
+      // wide tiles tilt less so the edge travel feels the same
+      var widthFactor = Math.min(1, 260 / r.width);
+      tile.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      tile.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      tile.style.setProperty('--px', (x * 2 - 1).toFixed(3));
+      tile.style.setProperty('--py', (y * 2 - 1).toFixed(3));
+      tile.style.setProperty('--ry', ((x - 0.5) * 2 * MAX_TILT * widthFactor).toFixed(2) + 'deg');
+      tile.style.setProperty('--rx', ((0.5 - y) * 2 * MAX_TILT).toFixed(2) + 'deg');
+    }
+
+    tile.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || reduceMotion.matches) return;
+      pending = { x: e.clientX, y: e.clientY };
+      tile.classList.add('is-tilting');
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    });
+
+    function reset() {
+      pending = null;
+      tile.classList.remove('is-tilting');
+      tile.style.setProperty('--px', '0');
+      tile.style.setProperty('--py', '0');
+      tile.style.setProperty('--rx', '0deg');
+      tile.style.setProperty('--ry', '0deg');
+    }
+    tile.addEventListener('pointerleave', reset);
+    tile.addEventListener('pointercancel', reset);
+  });
 })();

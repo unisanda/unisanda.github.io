@@ -52,7 +52,7 @@
     });
     tabBar.dataset.active = name;
     var hash = NAMES[name] ? '#' + NAMES[name] : ' ';
-    try { history.replaceState(null, '', hash === ' ' ? location.pathname + location.search : hash); } catch (e) {}
+    try { history.replaceState(history.state, '', hash === ' ' ? location.pathname + location.search : hash); } catch (e) {}
   }
   tabs.forEach(function (t, k) {
     t.addEventListener('click', function () { select(t.dataset.tab); });

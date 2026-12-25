@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#5a2530">
 <link rel="icon" type="image/png" href="../favicon.png.png">
 <link rel="preload" href="../assets/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=20261224c">
-<link rel="stylesheet" href="useful.css?v=20261224c">
+<link rel="stylesheet" href="../styles.css?v=20261225a">
+<link rel="stylesheet" data-page href="useful.css?v=20261225a">
 <script>
   // Apply the saved background colour and language before first paint.
   try {
@@ -23,28 +23,15 @@
 </script>
 </head>
 <body class="apps-page">
+<script data-shared src="../nav.js?v=20261225a"></script>
 
+<!-- everything in #view is swapped when moving to another page (site.js) -->
+<div id="view">
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
-  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0-6a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V2a1 1 0 0 1 1-1zm0 18a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zM1 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H2a1 1 0 0 1-1-1zm18 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1zM4.2 4.2a1 1 0 0 1 1.4 0L7 5.6A1 1 0 1 1 5.6 7L4.2 5.6a1 1 0 0 1 0-1.4zM17 17a1 1 0 0 1 1.4 0l1.4 1.4a1 1 0 1 1-1.4 1.4L17 18.4A1 1 0 0 1 17 17zm2.8-12.8a1 1 0 0 1 0 1.4L18.4 7A1 1 0 1 1 17 5.6l1.4-1.4a1 1 0 0 1 1.4 0zM7 17a1 1 0 0 1 0 1.4l-1.4 1.4a1 1 0 1 1-1.4-1.4L5.6 17A1 1 0 0 1 7 17z"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 14.6A9 9 0 0 1 9.4 3.3a1 1 0 0 0-1.3-1.2 10.5 10.5 0 1 0 13.8 13.8 1 1 0 0 0-1.2-1.3z"/></symbol>
-  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M10.5 3.5a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM16 16l4.5 4.5"/></symbol>
   <symbol id="p-pc" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6v2h3a1 1 0 1 1 0 2H7a1 1 0 1 1 0-2h3v-2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v10h16V5z"/></symbol>
 </svg>
-
-<canvas class="waves" id="waves" aria-hidden="true"></canvas>
-<div class="vignette" aria-hidden="true"></div>
-
-<a class="back-link" href="../" data-i18n-attr="aria-label:back.aria">
-  <svg aria-hidden="true"><use href="#i-chev"/></svg>
-  <span data-i18n="back">Links</span>
-</a>
-
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch background colour" title="Switch background colour" data-i18n-attr="aria-label:theme;title:theme">
-  <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-  <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-</button>
 
 <main class="apps">
   <header class="apps-head">
@@ -57,9 +44,15 @@
   <p class="apps-note" data-i18n="apps.note">Every link goes to the app's official site or project page. Always download from there.</p>
 </main>
 
-<script src="../i18n.js?v=20261224c"></script>
-<script src="../app.js?v=20261224c"></script>
-<script src="apps.js?v=20261224c"></script>
-<script src="useful.js?v=20261224c"></script>
+</div>
+
+<!-- data-shared: the same on every page, stays while moving between pages -->
+<script data-shared src="../i18n.js?v=20261225a"></script>
+<script data-shared src="../app.js?v=20261225a"></script>
+<script data-shared src="../loader.js?v=20261225a"></script>
+<script data-shared src="../vote/polls.js?v=20261225a"></script>
+<script data-shared src="../site.js?v=20261225a"></script>
+<script src="apps.js?v=20261225a"></script>
+<script src="useful.js?v=20261225a"></script>
 </body>
 </html>

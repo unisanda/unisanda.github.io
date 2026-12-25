@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="favicon.png.png">
 <link rel="apple-touch-icon" href="favicon.png.png">
 <link rel="preload" href="assets/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261224c">
+<link rel="stylesheet" href="styles.css?v=20261225a">
 <script>
   // Apply the saved background colour and language before first paint.
   try {
@@ -28,7 +28,10 @@
 </script>
 </head>
 <body>
+<script data-shared src="nav.js?v=20261225a"></script>
 
+<!-- everything in #view is swapped when moving to another page (site.js) -->
+<div id="view">
 <!-- Icon sprite (brand marks from Simple Icons, CC0) -->
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
@@ -52,58 +55,12 @@
   <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="#fff" d="M9 8h7.5v8H9z"/><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.6 4h16.8A2.6 2.6 0 0 1 23 6.6v.5l-11 6.6L1 7.1v-.5A2.6 2.6 0 0 1 3.6 4zM1 9.4v8A2.6 2.6 0 0 0 3.6 20h16.8a2.6 2.6 0 0 0 2.6-2.6v-8l-10.5 6.3a1 1 0 0 1-1 0z"/></symbol>
   <symbol id="i-gamepad" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 6.5h10a5 5 0 0 1 4.9 6l-.9 4.4a2.6 2.6 0 0 1-4.6 1.1l-1.7-2.3H9.3L7.6 18a2.6 2.6 0 0 1-4.6-1.1l-.9-4.4A5 5 0 0 1 7 6.5zM7.4 9.2v1.7H5.7v1.6h1.7v1.7H9v-1.7h1.7v-1.6H9V9.2zm8.8.1a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm2 2.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></symbol>
-  <symbol id="i-trophy" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 2.5h10V5h3.5v3a4.5 4.5 0 0 1-4.3 4.5 5.5 5.5 0 0 1-3 2.6V18H16v3.5H8V18h2.8v-2.9a5.5 5.5 0 0 1-3-2.6A4.5 4.5 0 0 1 3.5 8V5H7zm0 4.5H5.5V8A2.5 2.5 0 0 0 7 10.3zm10 0v3.3A2.5 2.5 0 0 0 18.5 8V7z"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.6c-.3 0-.6-.1-.8-.3C6.2 17 1 12.9 1 8.2 1 5.1 3.4 2.6 6.5 2.6c2 0 3.9 1 5.5 3 1.600-2 3.500-3 5.500-3C20.600 2.600 23 5.100 23 8.200c0 4.700-5.200 8.800-10.200 13.100-.200.200-.500.300-.800.300z"/></symbol>
-  <symbol id="i-chev-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M6 9.5l6 6 6-6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
-  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M7 1.5a1 1 0 0 1 1 1V4h8V2.500a1 1 0 1 1 2 0V4h1.400A2.600 2.600 0 0 1 22 6.600v12.800A2.600 2.600 0 0 1 19.400 22H4.600A2.600 2.600 0 0 1 2 19.400V6.600A2.600 2.600 0 0 1 4.600 4H6V2.500a1 1 0 0 1 1-1zM4 10v9.400c0 .300.300.600.600.600h14.800c.300 0 .600-.300.600-.600V10zm3.500 2.500h3v3h-3z"/></symbol>
-  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M8 1.800c1.700 0 3.100 1 4 2.400.900-1.400 2.300-2.400 4-2.400a3.200 3.200 0 0 1 2.800 4.700H21a1.500 1.500 0 0 1 1.500 1.500v2A1.500 1.500 0 0 1 21 11.500h-8V6.500h-2v5H3A1.500 1.500 0 0 1 1.500 10V8A1.500 1.500 0 0 1 3 6.500h2.200A3.200 3.200 0 0 1 8 1.800zm0 2a1.200 1.200 0 0 0 0 2.400h2.700C10.300 4.900 9.300 3.800 8 3.800zm8 0c-1.300 0-2.300 1.100-2.700 2.400H16a1.200 1.200 0 0 0 0-2.400zM3 13.500h8v8.700H5.600A2.600 2.600 0 0 1 3 19.600zm10 0h8v6.100a2.600 2.600 0 0 1-2.600 2.600H13z"/></symbol>
-  <symbol id="i-apps" viewBox="0 0 24 24"><path d="M4.600 2h4.800A2.600 2.600 0 0 1 12 4.600v4.800A2.600 2.600 0 0 1 9.400 12H4.600A2.600 2.600 0 0 1 2 9.400V4.600A2.600 2.600 0 0 1 4.600 2zm0 12h4.800a2.600 2.600 0 0 1 2.600 2.600v2.800A2.600 2.600 0 0 1 9.400 22H4.600A2.600 2.600 0 0 1 2 19.400v-2.800A2.600 2.600 0 0 1 4.600 14zm12-12h2.800A2.600 2.600 0 0 1 22 4.600v2.800A2.600 2.600 0 0 1 19.400 10h-2.800A2.600 2.600 0 0 1 14 7.400V4.600A2.600 2.600 0 0 1 16.600 2zm0 10h2.800a2.600 2.600 0 0 1 2.600 2.600v4.800a2.600 2.600 0 0 1-2.600 2.600h-2.800a2.600 2.600 0 0 1-2.600-2.600v-4.800a2.600 2.600 0 0 1 2.600-2.600z"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M10.5 3.5a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM16 16l4.5 4.5"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-link2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
   <symbol id="i-compass" viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21zm0 2a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm4.6 3.9-2.4 6.8-6.8 2.4 2.4-6.8zM12 10.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M12 1.5A5.5 5.5 0 0 0 6.5 7v3H6a2.5 2.5 0 0 0-2.5 2.5v8A2.5 2.5 0 0 0 6 23h12a2.5 2.5 0 0 0 2.5-2.5v-8A2.5 2.5 0 0 0 18 10h-.5V7A5.5 5.5 0 0 0 12 1.5zm0 2A3.5 3.5 0 0 1 15.5 7v3h-7V7A3.5 3.5 0 0 1 12 3.5zm0 10a2 2 0 0 1 1 3.73V19a1 1 0 1 1-2 0v-1.77A2 2 0 0 1 12 13.5z"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 3.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm8 1.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM9 13c4.1 0 7 2.2 7 5.2V20a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-1.8C2 15.2 4.9 13 9 13zm8.4.2c2.700.300 4.600 2 4.600 4.300V19a1 1 0 0 1-1 1h-3v-1.800c0-1.900-.900-3.600-2.400-4.800.600-.100 1.200-.200 1.800-.200z"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0-6a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V2a1 1 0 0 1 1-1zm0 18a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zM1 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H2a1 1 0 0 1-1-1zm18 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1zM4.200 4.200a1 1 0 0 1 1.400 0L7 5.600A1 1 0 1 1 5.600 7L4.200 5.600a1 1 0 0 1 0-1.400zM17 17a1 1 0 0 1 1.400 0l1.400 1.400a1 1 0 1 1-1.400 1.400L17 18.400A1 1 0 0 1 17 17zm2.800-12.800a1 1 0 0 1 0 1.400L18.400 7A1 1 0 1 1 17 5.600l1.400-1.400a1 1 0 0 1 1.400 0zM7 17a1 1 0 0 1 0 1.400l-1.400 1.400a1 1 0 1 1-1.400-1.400L5.600 17A1 1 0 0 1 7 17z"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.700 14.600A9 9 0 0 1 9.400 3.300a1 1 0 0 0-1.300-1.200 10.500 10.500 0 1 0 13.800 13.800 1 1 0 0 0-1.200-1.300z"/></symbol>
 </svg>
-
-<canvas class="waves" id="waves" aria-hidden="true"></canvas>
-<div class="vignette" aria-hidden="true"></div>
-
-<button class="search-toggle" id="searchToggle" type="button" aria-label="Search" title="Search" data-i18n-attr="aria-label:search.open;title:search.open" aria-haspopup="dialog" aria-controls="searchPanel">
-  <svg aria-hidden="true"><use href="#i-search"/></svg>
-</button>
-
-<!-- UNISANDA Awards badge, in the gap between the logo and the top buttons.
-     Shown only while voting is open (home.js reads vote/polls.js). -->
-<div class="award-slot">
-  <a class="award-pill" id="awardPill" href="vote/" hidden data-i18n-attr="aria-label:award.aria" aria-label="UNISANDA Awards 2026: vote now">
-    <svg class="award-cup" aria-hidden="true"><use href="#i-trophy"/></svg>
-    <span class="award-text" aria-hidden="true">
-      <span class="award-live"><i></i><span data-i18n="award.live">Live now</span></span>
-      <span class="award-name award-name--short" data-i18n="award.short">Awards</span>
-      <span class="award-name award-name--full" data-i18n="award.full">UNISANDA Awards 2026</span>
-    </span>
-  </a>
-</div>
-
-<div class="search-panel" id="searchPanel" role="dialog" aria-modal="true" aria-labelledby="searchLabel" hidden>
-  <div class="search-box">
-    <label class="search-field">
-      <span class="visually-hidden" id="searchLabel" data-i18n="search.label">Search</span>
-      <svg aria-hidden="true"><use href="#i-search"/></svg>
-      <input id="searchInput" type="search" enterkeyhint="go" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:search.placeholder" placeholder="Type a code or a name">
-      <button class="search-close" id="searchClose" type="button" data-i18n-attr="aria-label:search.close" aria-label="Close search">
-        <svg aria-hidden="true"><use href="#i-close"/></svg>
-      </button>
-    </label>
-    <ul class="search-results" id="searchResults" role="listbox" aria-labelledby="searchLabel"></ul>
-    <p class="search-hint" id="searchHint" aria-live="polite"></p>
-  </div>
-</div>
 
 <div class="about" id="aboutPanel" role="dialog" aria-modal="true" aria-labelledby="aboutName" hidden>
   <div class="about-sheet">
@@ -168,27 +125,6 @@
 </nav>
 <span class="rail-handle" aria-hidden="true" hidden></span>
 
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch background colour" title="Switch background colour" data-i18n-attr="aria-label:theme;title:theme">
-  <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-  <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-</button>
-
-<a class="brand" id="brand" href="#" data-i18n-attr="aria-label:brand.top" aria-label="Back to top">
-  <span class="logo">
-    <span class="logo-glow" aria-hidden="true"></span>
-    <svg class="logo-bolts" viewBox="0 0 200 200" aria-hidden="true">
-      <polyline class="bolt bolt-a" points="136,66 148,58 144,50 160,40 157,33 168,26 166,18 178,10"/>
-      <polyline class="bolt bolt-b" points="52,120 38,124 42,132 24,140 28,147 15,153 18,160 4,166"/>
-      <polyline class="bolt bolt-c" points="150,128 162,134 158,141 175,149 171,156 183,162 180,170 194,178"/>
-      <polyline class="bolt bolt-d" points="70,58 60,46 66,42 54,28 60,24 48,8"/>
-      <polyline class="bolt bolt-e" points="104,160 98,172 106,176 96,188 104,192 98,200"/>
-      <polyline class="bolt bolt-f" points="150,96 166,92 164,84 182,82 180,74 198,72"/>
-    </svg>
-    <img src="assets/logo.png" width="161" height="161" alt="Unisanda">
-  </span>
-</a>
-
-
 <div class="page">
 
 
@@ -196,76 +132,6 @@
     <section class="links" id="sec-links" aria-labelledby="links-title">
       <h1 class="visually-hidden" id="links-title" data-i18n="home.h1">Unisanda links</h1>
 
-
-      <!-- the site's other pages, as small squares above the tiles; the arrow opens the full list -->
-      <nav class="pages" id="pagesNav" data-i18n-attr="aria-label:explore" aria-label="Explore">
-        <ul class="pages-row">
-          <li><a class="page-sq" href="upcoming-games/" data-i18n-attr="aria-label:nav.upcoming;title:nav.upcoming" aria-label="Upcoming games of this month" title="Upcoming games of this month" style="--k:0">
-            <svg aria-hidden="true"><use href="#i-calendar"/></svg>
-          </a></li>
-          <li><a class="page-sq" href="free-games/" data-i18n-attr="aria-label:nav.free;title:nav.free" aria-label="Free games" title="Free games" style="--k:1">
-            <svg aria-hidden="true"><use href="#i-gift"/></svg>
-          </a></li>
-          <li><a class="page-sq" href="useful-apps/" data-i18n-attr="aria-label:nav.apps;title:nav.apps" aria-label="Useful apps" title="Useful apps" style="--k:2">
-            <svg aria-hidden="true"><use href="#i-apps"/></svg>
-          </a></li>
-          <li><a class="page-sq" href="accounts/" data-i18n-attr="aria-label:nav.accounts;title:nav.accounts" aria-label="Accounts worth following" title="Accounts worth following" style="--k:3">
-            <svg aria-hidden="true"><use href="#i-users"/></svg>
-          </a></li>
-          <li><a class="page-sq" href="my-games/" data-i18n-attr="aria-label:nav.mygames;title:nav.mygames" aria-label="My games" title="My games" style="--k:4">
-            <svg aria-hidden="true"><use href="#i-gamepad"/></svg>
-          </a></li>
-          <li><a class="page-sq" href="my-reviews/" data-i18n-attr="aria-label:nav.reviews;title:nav.reviews" aria-label="My reviews" title="My reviews" style="--k:5">
-            <svg aria-hidden="true"><use href="#i-star"/></svg>
-          </a></li>
-          <li><a class="page-sq" href="vote/" data-i18n-attr="aria-label:nav.vote;title:nav.vote" aria-label="Vote" title="Vote" style="--k:6">
-            <svg aria-hidden="true"><use href="#i-trophy"/></svg>
-          </a></li>
-          <li><button class="page-sq pages-more" id="pagesMore" type="button" aria-expanded="false" aria-controls="pagesList" data-i18n-attr="aria-label:pages.more;title:pages.more" aria-label="Show all pages" title="Show all pages">
-            <svg aria-hidden="true"><use href="#i-chev-down"/></svg>
-          </button></li>
-        </ul>
-        <div class="pages-list" id="pagesList" hidden>
-          <p class="pl-title" data-i18n="explore">Explore</p>
-          <ul>
-        <li><a class="pl-item" href="upcoming-games/">
-          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span>
-          <span class="pl-name" data-i18n="nav.upcoming">Upcoming games of this month</span>
-          <span class="pl-pill" data-i18n="pill.new">New</span>
-        </a></li>
-        <li><a class="pl-item" href="free-games/">
-          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></span>
-          <span class="pl-name" data-i18n="nav.free">Free games</span>
-          <span class="pl-pill" data-i18n="pill.new">New</span>
-        </a></li>
-        <li><a class="pl-item" href="useful-apps/">
-          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-apps"/></svg></span>
-          <span class="pl-name" data-i18n="nav.apps">Useful apps</span>
-          <span class="pl-pill" data-i18n="pill.new">New</span>
-        </a></li>
-        <li><a class="pl-item" href="accounts/">
-          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
-          <span class="pl-name" data-i18n="nav.accounts">Accounts worth following</span>
-          <span class="pl-pill" data-i18n="pill.new">New</span>
-        </a></li>
-        <li><a class="pl-item" href="my-games/">
-          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-gamepad"/></svg></span>
-          <span class="pl-name" data-i18n="nav.mygames">My games</span>
-          <span class="pl-pill" data-i18n="pill.new">New</span>
-        </a></li>
-        <li><a class="pl-item" href="my-reviews/">
-          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-star"/></svg></span>
-          <span class="pl-name" data-i18n="nav.reviews">My reviews</span>
-          <span class="pl-pill" data-i18n="pill.new">New</span>
-        </a></li>
-        <li><a class="pl-item" href="vote/">
-          <span class="pl-icon"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span>
-          <span class="pl-name" data-i18n="nav.vote">Vote</span>
-          <span class="pl-pill" data-i18n="pill.new">New</span>
-        </a></li>
-          </ul>
-        </div>
-      </nav>
 
       <div class="grid">
 
@@ -401,15 +267,19 @@
   <footer class="footer" data-i18n="footer">Made with love by Unisanda</footer>
 </div>
 
-<script src="i18n.js?v=20261224c"></script>
-<script src="app.js?v=20261224c"></script>
-<script src="tile-waves.js?v=20261224c"></script>
-<script src="my-games/games.js?v=20261224c"></script>
-<script src="my-games/shared.js?v=20261224c"></script>
-<script src="my-games/widget.js?v=20261224c"></script>
-<script src="vote/polls.js?v=20261224c"></script>
-<script src="home.js?v=20261224c"></script>
-<script src="about.js?v=20261224c"></script>
-<script src="zap.js?v=20261224c"></script>
+</div>
+
+<!-- data-shared: the same on every page, stays while moving between pages -->
+<script data-shared src="i18n.js?v=20261225a"></script>
+<script data-shared src="app.js?v=20261225a"></script>
+<script data-shared src="loader.js?v=20261225a"></script>
+<script data-shared src="vote/polls.js?v=20261225a"></script>
+<script data-shared src="site.js?v=20261225a"></script>
+<script src="tile-waves.js?v=20261225a"></script>
+<script src="my-games/games.js?v=20261225a"></script>
+<script src="my-games/shared.js?v=20261225a"></script>
+<script src="my-games/widget.js?v=20261225a"></script>
+<script src="home.js?v=20261225a"></script>
+<script src="about.js?v=20261225a"></script>
 </body>
 </html>

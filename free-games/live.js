@@ -13,6 +13,7 @@
   var host = document.getElementById('live');
   if (!host) return;
 
+  var page = window.UniPage;
   var I = window.UniI18n || {
     t: function (k) { return k; }, isAr: function () { return false; },
     onChange: function () {}, count: function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); },
@@ -217,12 +218,13 @@
   }
 
   // once a minute: refresh timers and drop offers that have ended
-  setInterval(function () {
+  var minute = setInterval(function () {
     if (!feed) return;
     var still = current(feed.items || []);
     if (still.length !== cards.length) { render(); return; }
     cards.forEach(cardText);
   }, 60000);
+  page.onLeave(function () { clearInterval(minute); });
 
   /* ---------- hover tilt (same feel as the other pages) ---------- */
 
