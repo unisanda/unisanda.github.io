@@ -2,24 +2,78 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-24T17:51:35.003Z",
+  "updated": "2026-12-25T17:52:59.618Z",
   "items": [
     {
-      "id": "gp-3908",
-      "title": "Sea of Stars: Sunset Edition",
+      "id": "gp-3432",
+      "title": "Saga of the Moon Priestess",
       "type": "keep",
       "kind": "game",
-      "store": "epic",
-      "storeLabel": "Epic Games",
+      "store": "itch",
+      "storeLabel": "Itch.io",
       "until": 1798243140000,
       "untilPrecision": "day",
       "price": {
         "currency": "USD",
-        "old": 3499
+        "old": 599
       },
-      "image": "https://www.gamerpower.com/offers/1b/6b2d42b0af04d.jpg",
-      "url": "https://www.gamerpower.com/open/sea-of-stars-sunset-edition-epic-games-giveaway",
-      "published": 1798110386000,
+      "image": "https://www.gamerpower.com/offers/1b/694d5a27e244c.jpg",
+      "url": "https://www.gamerpower.com/open/saga-of-the-moon-priestess-itch-io-giveaway",
+      "published": 1798189626000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3765",
+      "title": "Poubelle City",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "Itch.io",
+      "until": 1798243140000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 399
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6a9990ba771d1.jpg",
+      "url": "https://www.gamerpower.com/open/poubelle-city-itch-io-giveaway",
+      "published": 1798024954000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3183",
+      "title": "DEATHLOOP",
+      "type": "keep",
+      "kind": "game",
+      "store": "epic",
+      "storeLabel": "Epic Games",
+      "until": 1798329540000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 5999
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6841b32328955.jpg",
+      "url": "https://www.gamerpower.com/open/deathloop-epic-games-giveaway",
+      "published": 1798196460000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3910",
+      "title": "Memoria",
+      "type": "keep",
+      "kind": "game",
+      "store": "gog",
+      "storeLabel": "GOG",
+      "until": 1798502340000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 1999
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b2e7f484d570.jpg",
+      "url": "https://www.gamerpower.com/open/memoria-gog-giveaway",
+      "published": 1798191498000,
       "source": "gamerpower"
     },
     {
@@ -38,6 +92,42 @@
       "image": "https://www.gamerpower.com/offers/1b/6b2d4400c38b7.jpg",
       "url": "https://www.gamerpower.com/open/calico-mobile-giveaway",
       "published": 1798110802000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3697",
+      "title": "NIGHTBELL",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "Itch.io",
+      "until": 1798761540000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 399
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6a456f543d3c9.jpg",
+      "url": "https://www.gamerpower.com/open/nightbell-itch-io-giveaway",
+      "published": 1798040980000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3676",
+      "title": "Dire Echo",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "itchio",
+      "until": 1798761540000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 599
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6a27eafa35794.jpg",
+      "url": "https://www.gamerpower.com/open/dire-echo-itchio-giveaway",
+      "published": 1798037599000,
       "source": "gamerpower"
     },
     {
@@ -77,6 +167,114 @@
       "source": "gamerpower"
     },
     {
+      "id": "gp-3096",
+      "title": "Madness Inside",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "itch.io",
+      "until": 1798761599000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 699
+      },
+      "image": "https://www.gamerpower.com/offers/1b/67c76007697b3.jpg",
+      "url": "https://www.gamerpower.com/open/madness-inside-itch-io-giveaway",
+      "published": 1798016623000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3913",
+      "title": "Hotdog Killer",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "Itch.io",
+      "until": 1798847940000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 350
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b2e83d619786.jpg",
+      "url": "https://www.gamerpower.com/open/hotdog-killer-itch-io-giveaway",
+      "published": 1798191438000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3628",
+      "title": "Liminal Lane",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "itch.io",
+      "until": 1798847940000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 199
+      },
+      "image": "https://www.gamerpower.com/offers/1b/69fe517a04b6a.jpg",
+      "url": "https://www.gamerpower.com/open/liminal-lane-itch-io-giveaway",
+      "published": 1798035640000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3771",
+      "title": "Liminal Space Holiday",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "Itch.io",
+      "until": 1798847940000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 300
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6aa2ad0a69420.jpg",
+      "url": "https://www.gamerpower.com/open/liminal-space-holiday-itch-io-giveaway",
+      "published": 1798017226000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3595",
+      "title": "The Lost Painter",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "itchio",
+      "until": 1798847940000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 299
+      },
+      "image": "https://www.gamerpower.com/offers/1b/69e7686e9561b.jpg",
+      "url": "https://www.gamerpower.com/open/the-lost-painter-itchio-giveaway",
+      "published": 1798013230000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3553",
+      "title": "Sleep Demon",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "Itchio",
+      "until": 1798847940000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 199
+      },
+      "image": "https://www.gamerpower.com/offers/1b/69ca788f5d0d4.jpg",
+      "url": "https://www.gamerpower.com/open/sleep-demon-itchio-giveaway",
+      "published": 1782937459000,
+      "source": "gamerpower"
+    },
+    {
       "id": "gp-3887",
       "title": "Courier of the Dead",
       "type": "keep",
@@ -92,6 +290,96 @@
       "image": "https://www.gamerpower.com/offers/1b/6b21cfbee416f.jpg",
       "url": "https://www.gamerpower.com/open/courier-of-the-dead-epic-games-giveaway",
       "published": 1797360125000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3914",
+      "title": "Labyrinthine Dreams",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "Itch.io",
+      "until": 1799193540000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 500
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b2e85f969f1b.jpg",
+      "url": "https://www.gamerpower.com/open/labyrinthine-dreams-itch-io-giveaway",
+      "published": 1798191438000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3912",
+      "title": "What Happened to Squad 7",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "Itch.io",
+      "until": 1799193540000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 199
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b2e829d24553.jpg",
+      "url": "https://www.gamerpower.com/open/what-happened-to-squad-7-itch-io-giveaway",
+      "published": 1798187820000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3911",
+      "title": "Easy as Pi",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "Itch.io",
+      "until": 1799193540000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 314
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b2e80da49f74.jpg",
+      "url": "https://www.gamerpower.com/open/easy-as-pi-itch-io-giveaway",
+      "published": 1798018954000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3386",
+      "title": "Maze Burrow",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "itch.io",
+      "until": 1799193540000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 299
+      },
+      "image": "https://www.gamerpower.com/offers/1b/69299d3b3bc10.jpg",
+      "url": "https://www.gamerpower.com/open/maze-burrow-itch-io-giveaway",
+      "published": 1798012907000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-1669",
+      "title": "Assassin at Crimson Keep",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "itch.io",
+      "until": 1799193599000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 499
+      },
+      "image": "https://www.gamerpower.com/offers/1b/62e41a3c35b09.jpg",
+      "url": "https://www.gamerpower.com/open/assassin-at-crimson-keep",
+      "published": 1798017643000,
       "source": "gamerpower"
     },
     {
@@ -146,6 +434,24 @@
       "image": "https://www.gamerpower.com/offers/1b/6b1a056d75138.jpg",
       "url": "https://www.gamerpower.com/open/wondering-heart-epic-games-giveaway",
       "published": 1796849437000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-819",
+      "title": "Exit Limbo: Opening",
+      "type": "keep",
+      "kind": "game",
+      "store": "indiegala",
+      "storeLabel": "IndieGala",
+      "until": null,
+      "untilPrecision": null,
+      "price": {
+        "currency": "USD",
+        "old": 699
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6079878af2b57.jpg",
+      "url": "https://www.gamerpower.com/open/exit-limbo-opening-pc",
+      "published": 1798187803000,
       "source": "gamerpower"
     },
     {
@@ -254,24 +560,6 @@
       "image": "https://www.gamerpower.com/offers/1b/68efabd65f913.jpg",
       "url": "https://www.gamerpower.com/open/battle-ram-pc-giveaway",
       "published": 1788342691000,
-      "source": "gamerpower"
-    },
-    {
-      "id": "gp-3316",
-      "title": "Leaper",
-      "type": "keep",
-      "kind": "game",
-      "store": "indiegala",
-      "storeLabel": "IndieGala",
-      "until": null,
-      "untilPrecision": null,
-      "price": {
-        "currency": "USD",
-        "old": 499
-      },
-      "image": "https://www.gamerpower.com/offers/1b/68e6513c31514.jpg",
-      "url": "https://www.gamerpower.com/open/leaper-pc-giveaway",
-      "published": 1787730948000,
       "source": "gamerpower"
     },
     {
