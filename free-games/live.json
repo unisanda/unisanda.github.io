@@ -2,24 +2,24 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-26T03:11:48.772Z",
+  "updated": "2026-12-26T16:55:00.156Z",
   "items": [
     {
-      "id": "gp-3183",
-      "title": "DEATHLOOP",
+      "id": "gp-3917",
+      "title": "UNBEATABLE",
       "type": "keep",
       "kind": "game",
       "store": "epic",
       "storeLabel": "Epic Games",
-      "until": 1798329540000,
+      "until": 1798415940000,
       "untilPrecision": "day",
       "price": {
         "currency": "USD",
-        "old": 5999
+        "old": 2799
       },
-      "image": "https://www.gamerpower.com/offers/1b/6841b32328955.jpg",
-      "url": "https://www.gamerpower.com/open/deathloop-epic-games-giveaway",
-      "published": 1798196460000,
+      "image": "https://www.gamerpower.com/offers/1b/6b2fe5aef27a2.jpg",
+      "url": "https://www.gamerpower.com/open/unbeatable-epic-games-giveaway",
+      "published": 1798283193000,
       "source": "gamerpower"
     },
     {
