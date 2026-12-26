@@ -1,28 +1,8 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-24T02:53:39.209Z",
+  "updated": "2026-12-26T10:27:07.541Z",
   "games": [
-    {
-      "appid": 2272360,
-      "title": "Warhammer 40,000: Dawn of War IV",
-      "date": "2026-12-03",
-      "platforms": [
-        "pc"
-      ],
-      "players": [
-        "single",
-        "multi",
-        "coop"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": true,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/c7dfb77d135e6da1b8a392af39b4272c59b1162a/library_capsule_2x.jpg?t=1797861289",
-      "url": "https://store.steampowered.com/app/2272360/",
-      "rank": 1
-    },
     {
       "appid": 2694490,
       "title": "Path of Exile 2",
@@ -44,6 +24,26 @@
       "hot": true,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/c7c5fdc822e3dcb4cc39faf79d90d2d7d9a8834e/library_capsule_2x.jpg?t=1797984923",
       "url": "https://store.steampowered.com/app/2694490/",
+      "rank": 1
+    },
+    {
+      "appid": 2272360,
+      "title": "Warhammer 40,000: Dawn of War IV",
+      "date": "2026-12-03",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "single",
+        "multi",
+        "coop"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": true,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/c7dfb77d135e6da1b8a392af39b4272c59b1162a/library_capsule_2x.jpg?t=1797861289",
+      "url": "https://store.steampowered.com/app/2272360/",
       "rank": 2
     },
     {
