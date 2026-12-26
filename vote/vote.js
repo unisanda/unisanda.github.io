@@ -50,12 +50,33 @@
 
   function closed() {
     if (cfg.open === false) return true;
-    if (cfg.closes) {
-      var p = String(cfg.closes).split('-');
-      var end = new Date(+p[0], +p[1] - 1, +p[2] + 1);   // end of that day
-      if (new Date() >= end) return true;
-    }
-    return false;
+    return !!end && Date.now() >= end;
+  }
+  var end = window.UniNav.voteEnd(cfg);   // 0 = no last day set
+
+  // "Voting ends Sat 2 January · 7 days left"
+  function dueText() {
+    var p = String(cfg.closes).split('-');
+    var day = I.fmtDate(new Date(+p[0], +p[1] - 1, +p[2]), { weekday: 'long', day: 'numeric', month: 'long' });
+    var mins = Math.max(1, Math.ceil((end - Date.now()) / 60000));
+    var left = mins >= 2880 ? I.count(Math.floor(mins / 1440), 'day')
+      : mins >= 120 ? I.count(Math.floor(mins / 60), 'hour') : I.count(mins, 'minute');
+    return { day: I.t('vt.due').replace('{d}', day), left: I.t('vt.left').replace('{n}', left), soon: mins < 2880 };
+  }
+  function due() {
+    var el = document.getElementById('voteDue');
+    el.hidden = !end || closed();
+    if (el.hidden) return;
+    var d = dueText();
+    el.innerHTML = '<span>' + esc(d.day) + '</span><b>' + esc(d.left) + '</b>';
+    el.classList.toggle('is-soon', d.soon);
+  }
+  // keep the time left right, and close the page at the moment voting ends
+  if (end && !closed()) {
+    var clock = setInterval(function () {
+      if (closed()) { clearInterval(clock); draw(); } else due();
+    }, 30000);
+    page.onLeave(function () { clearInterval(clock); });
   }
   var preview = !cfg.endpoint;
 
@@ -218,6 +239,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var vote = picked();
+      if (closed()) { draw(); return; }      // voting ended while the page was open
       if (!vote || !submit || submit.disabled) return;
       submit.disabled = true;
       submit.textContent = I.t('vt.sending');
@@ -293,6 +315,8 @@
     banner.textContent = isClosed ? I.t('vt.closed') : I.t('vt.preview');
     banner.classList.toggle('is-closed', isClosed);
     document.getElementById('voteNote').hidden = isClosed;
+    document.getElementById('voteEnd').hidden = isClosed;
+    due();
     root.innerHTML = '';
     var jump = document.getElementById('voteJump');
     jump.innerHTML = '';

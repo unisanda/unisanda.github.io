@@ -65,6 +65,8 @@
     'vt.count': ['{n} of {m} voted', 'صوّتت في {n} من {m}'],
     'vt.error': ['Your vote could not be sent. Check your connection and try again.', 'ما قدرنا نرسل صوتك. تأكد من الاتصال وحاول مرة ثانية.'],
     'vt.preview': ['Preview: votes are not being recorded yet.', 'معاينة: الأصوات ما تتسجل للحين.'],
+    'vt.due': ['Last day: {d}', 'آخر يوم: {d}'],
+    'vt.left': ['{n} left', 'باقي {n}'],
     'vt.closed': ['Voting has ended. Thank you!', 'انتهى التصويت. شكرًا لكم!'],
     'vt.nominee': ['Nominee', 'مرشح'],
 

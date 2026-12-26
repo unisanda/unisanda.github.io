@@ -9,7 +9,9 @@
                (see README.md). While it is empty the page is a preview:
                it works, but votes stay on the visitor's own device.
     open       false closes the voting
-    closes     optional last day, 'YYYY-MM-DD' (voting closes after it)
+    closes     optional last day, 'YYYY-MM-DD'. Voting closes by itself at
+               the end of that day, Saudi time, for everyone; the page shows
+               the date and the time left, and the awards badge goes away.
     title      page heading, { en, ar };  subtitle  the line above it
     sections   the parts of the page, in order. Each has a title and its
                categories (the awards), numbered 1, 2, 3… down the page:
@@ -33,7 +35,7 @@ window.UNI_VOTE = {
   id: 'awards-2026',
   endpoint: 'https://script.google.com/macros/s/AKfycbwqlgWFFFr4zpZ4lUFcQ0Tw1moQ310FUnJmnEKxz3ha3oEf6vvbZN9FuuV34NDWBw7f/exec',
   open: true,
-  closes: '',
+  closes: '2027-01-02',
   title: { en: 'UNISANDA Awards 2026', ar: 'جوائز UNISANDA 2026' },
   subtitle: { en: "Players' Choice", ar: 'اختيارات اللاعبين' },
 
