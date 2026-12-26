@@ -438,6 +438,36 @@ html[lang="ar"] .vt-change, html[lang="ar"] .vt-cancel { font-size: 15px; paddin
   .vt-cats[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* ---------- the last day and the time left ---------- */
+
+.vt-due {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px auto 12px;
+  padding: 6px 7px 6px 16px;
+  border: 1px solid rgba(245, 192, 68, .55);
+  border-radius: 22px;
+  background: var(--glass);
+  font-size: 15px;
+  font-weight: 700;
+}
+html[dir="rtl"] .vt-due { padding: 6px 16px 6px 7px; }
+.vt-due[hidden] { display: none; }
+.vt-due b {
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffe08a, #f5c044 55%, #e3a11c);
+  color: #3a1208;
+  font-weight: 800;
+}
+/* the last two days */
+.vt-due.is-soon b { background: #c62f4c; color: #fff; }
+
 /* ---------- phone ---------- */
 
 @media (max-width: 640px) {

@@ -35,13 +35,17 @@
 
   /* ---------- awards badge: only while voting is open ---------- */
 
+  // the moment voting closes: midnight in Saudi Arabia (UTC+3) after the last day
+  NAV.voteEnd = function (v) {
+    var p = String((v && v.closes) || '').split('-');
+    return p.length === 3 ? Date.UTC(+p[0], +p[1] - 1, +p[2] + 1, -3) : 0;
+  };
+
   (function () {
     var v = window.UNI_VOTE;
     if (!v || !v.endpoint || v.open === false) return;
-    if (v.closes) {
-      var p = String(v.closes).split('-');
-      if (new Date() >= new Date(+p[0], +p[1] - 1, +p[2] + 1)) return;   // closed after that day
-    }
+    var end = NAV.voteEnd(v);
+    if (end && Date.now() >= end) return;
     document.getElementById('awardPill').hidden = false;
   })();
 
