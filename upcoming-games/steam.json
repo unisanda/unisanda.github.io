@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-27T07:30:43.765Z",
+  "updated": "2026-12-27T15:30:44.861Z",
   "games": [
     {
       "appid": 2694490,
@@ -10,6 +10,7 @@
       "platforms": [
         "pc",
         "mac",
+        "ps",
         "xbox"
       ],
       "players": [
@@ -46,28 +47,6 @@
       "rank": 2
     },
     {
-      "appid": 5275590,
-      "title": "Dirt Town",
-      "date": "2026-12-04",
-      "platforms": [
-        "pc",
-        "mac",
-        "xbox"
-      ],
-      "players": [
-        "single",
-        "multi",
-        "coop"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": true,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/6ce1124c96cfa948c053162ce696a2e89cb3a71d/library_capsule_2x.jpg?t=1797984112",
-      "url": "https://store.steampowered.com/app/5275590/",
-      "rank": 3
-    },
-    {
       "appid": 5246700,
       "title": "Defilade",
       "date": "2026-12-15",
@@ -84,9 +63,31 @@
       "arabic": false,
       "dlc": false,
       "gamePass": false,
-      "hot": false,
+      "hot": true,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5246700/97e21636c08765a32f7e97479aaab92393251d79/library_capsule_2x.jpg?t=1797346593",
       "url": "https://store.steampowered.com/app/5246700/",
+      "rank": 3
+    },
+    {
+      "appid": 5275590,
+      "title": "Dirt Town",
+      "date": "2026-12-04",
+      "platforms": [
+        "pc",
+        "mac",
+        "xbox"
+      ],
+      "players": [
+        "single",
+        "multi",
+        "coop"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/6ce1124c96cfa948c053162ce696a2e89cb3a71d/library_capsule_2x.jpg?t=1797984112",
+      "url": "https://store.steampowered.com/app/5275590/",
       "rank": 4
     },
     {
