@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-26T10:27:07.541Z",
+  "updated": "2026-12-27T07:30:43.765Z",
   "games": [
     {
       "appid": 2694490,
@@ -10,7 +10,6 @@
       "platforms": [
         "pc",
         "mac",
-        "ps",
         "xbox"
       ],
       "players": [
