@@ -360,6 +360,7 @@ body {
 .grid .tile:nth-child(6) { animation-delay: .30s; }
 .grid .tile:nth-child(7) { animation-delay: .35s; }
 .grid .tile:nth-child(8) { animation-delay: .40s; }
+.grid .tile:nth-child(9) { animation-delay: .45s; }
 
 @keyframes tile-in {
   from { opacity: 0; transform: translateY(22px) scale(.97); }
@@ -2396,3 +2397,91 @@ html[lang="ar"] .award-name { font-size: 19px; line-height: 1.3; padding-top: 0;
 
 /* the Donate tile's line is a full sentence: let it wrap */
 .tile--donate .tile-sub { white-space: normal; overflow: visible; line-height: 1.4; max-width: 30em; }
+
+/* ==========================================================
+   Wishlist tile, above Donate: the game's art fades into the
+   side where the text is (same look in both themes)
+   ========================================================== */
+
+:root[data-theme] .tile.tile--wishlist {
+  --c1: #f5c044;
+  --wl: #2a0d14;
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(18px, 3vw, 44px);
+  min-height: 148px;
+  padding-block: 18px;
+  background: var(--wl);
+  color: #fff;
+}
+.tile--wishlist::before, .tile--wishlist .tile-waves { display: none; }
+.wl-art {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 54%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+  transition: scale .8s var(--ease);
+}
+html[dir="rtl"] .wl-art {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 45%);
+  mask-image: linear-gradient(to left, transparent, #000 45%);
+}
+.tile--wishlist:hover .wl-art { scale: 1.04; }
+.tile--wishlist .tile-text { flex: 0 1 460px; }
+.tile--wishlist .tile-label { text-shadow: 0 2px 10px rgba(20, 4, 8, .7); }
+:root[data-theme] .tile.tile--wishlist .tile-sub {
+  margin-top: 4px;
+  color: rgba(255, 240, 243, .86);
+  font-size: 13.5px;
+  line-height: 1.45;
+  white-space: normal;
+  text-wrap: balance;
+  overflow: visible;
+  text-shadow: 0 1px 6px rgba(20, 4, 8, .8);
+}
+html[lang="ar"] .tile--wishlist .tile-label { line-height: 1.35; }
+.wl-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px 11px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffe08a 0%, #f5c044 45%, #e3a11c 100%);
+  color: #3a1208;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.1;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 10px 20px -10px rgba(20, 4, 8, .9);
+  transition: transform .3s var(--ease);
+}
+html[lang="ar"] .wl-btn { font-size: 17px; line-height: 1.35; padding: 8px 16px 10px 20px; }
+.wl-btn svg { width: 18px; height: 18px; fill: #c62f4c; }
+.tile--wishlist:hover .wl-btn { transform: scale(1.05); }
+
+/* tablets and phones: the button sits under the text */
+@media (max-width: 1020px) {
+  :root[data-theme] .tile.tile--wishlist { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 12px; min-height: 170px; }
+  .tile--wishlist .tile-text { flex: none; width: 50%; }
+}
+@media (max-width: 640px) {
+  :root[data-theme] .tile.tile--wishlist { padding: 16px 18px; }
+  .wl-art { width: 62%; object-position: 49% 50%; }
+  html[dir="rtl"] .wl-art { object-position: 58% 50%; }
+  .tile--wishlist .tile-text { width: 58%; }
+  .tile--wishlist .tile-label { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl-art, .wl-btn { transition: none; }
+}
