@@ -2,24 +2,24 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-26T16:55:00.156Z",
+  "updated": "2026-12-27T20:50:07.309Z",
   "items": [
     {
-      "id": "gp-3917",
-      "title": "UNBEATABLE",
+      "id": "gp-3918",
+      "title": "Monument Valley 3",
       "type": "keep",
       "kind": "game",
       "store": "epic",
       "storeLabel": "Epic Games",
-      "until": 1798415940000,
+      "until": 1798502340000,
       "untilPrecision": "day",
       "price": {
         "currency": "USD",
-        "old": 2799
+        "old": 1499
       },
-      "image": "https://www.gamerpower.com/offers/1b/6b2fe5aef27a2.jpg",
-      "url": "https://www.gamerpower.com/open/unbeatable-epic-games-giveaway",
-      "published": 1798283193000,
+      "image": "https://www.gamerpower.com/offers/1b/6b313689dea99.jpg",
+      "url": "https://www.gamerpower.com/open/monument-valley-3-epic-games-giveaway",
+      "published": 1798369415000,
       "source": "gamerpower"
     },
     {
