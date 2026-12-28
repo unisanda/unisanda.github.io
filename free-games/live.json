@@ -2,7 +2,7 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-27T20:50:07.309Z",
+  "updated": "2026-12-28T01:25:38.112Z",
   "items": [
     {
       "id": "gp-3918",
@@ -434,6 +434,24 @@
       "image": "https://www.gamerpower.com/offers/1b/6b1a056d75138.jpg",
       "url": "https://www.gamerpower.com/open/wondering-heart-epic-games-giveaway",
       "published": 1796849437000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3919",
+      "title": "Two Skateboards Driving Simulator",
+      "type": "keep",
+      "kind": "game",
+      "store": "epic",
+      "storeLabel": "Epic Games",
+      "until": 1799625540000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 179
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b319c067c7f1.jpg",
+      "url": "https://www.gamerpower.com/open/two-skateboards-driving-simulator-epic-games-giveaway",
+      "published": 1798395892000,
       "source": "gamerpower"
     },
     {
