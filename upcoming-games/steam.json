@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-28T01:30:38.558Z",
+  "updated": "2026-12-28T10:01:41.528Z",
   "games": [
     {
       "appid": 2694490,
@@ -204,26 +204,6 @@
       "rank": 10
     },
     {
-      "appid": 4170840,
-      "title": "Akina",
-      "date": "2026-12-31",
-      "platforms": [
-        "pc"
-      ],
-      "players": [
-        "single",
-        "multi",
-        "coop"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": false,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4170840/ddc162d4840950478be13d724a4a0f5a9f65260d/library_capsule_2x.jpg?t=1773280523",
-      "url": "https://store.steampowered.com/app/4170840/",
-      "rank": 11
-    },
-    {
       "appid": 3939120,
       "title": "Sumalia",
       "date": "2026-12-31",
@@ -242,6 +222,26 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3939120/fded05fb00f4caa60f7748775f16a8620df1f399/library_capsule_2x.jpg?t=1798394417",
       "url": "https://store.steampowered.com/app/3939120/",
+      "rank": 11
+    },
+    {
+      "appid": 4170840,
+      "title": "Akina",
+      "date": "2026-12-31",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "single",
+        "multi",
+        "coop"
+      ],
+      "arabic": false,
+      "dlc": false,
+      "gamePass": false,
+      "hot": false,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4170840/ddc162d4840950478be13d724a4a0f5a9f65260d/library_capsule_2x.jpg?t=1773280523",
+      "url": "https://store.steampowered.com/app/4170840/",
       "rank": 12
     }
   ],
