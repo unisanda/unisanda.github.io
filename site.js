@@ -222,7 +222,7 @@
     requestAnimationFrame(function () { panel.classList.add('is-open'); });
     toggle.setAttribute('aria-expanded', 'true');
     document.documentElement.classList.add('search-on');
-    setTimeout(function () { input.focus(); }, 30);
+    setTimeout(function () { input.focus(); input.select(); }, 30);   // typing replaces the last search
   }
   function closeSearch() {
     panel.classList.remove('is-open');
