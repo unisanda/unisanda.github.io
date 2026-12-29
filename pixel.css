@@ -1,0 +1,219 @@
+/* ==========================================================
+   Pixel look, after the logo: stepped corners, a black outline,
+   hard light and shade instead of soft shadows. Loaded after
+   styles.css on every page. The icons are in pixel-icons.js.
+   ========================================================== */
+
+:root {
+  --p: 4px;                          /* one pixel of the tiles' edges */
+  --px-line: #160a0d;                /* the black outline */
+  --px-ink: #0f1419;                 /* black parts of the brand icons */
+  --px-face: #471c27;                /* menu squares and round buttons */
+  --px-lit: rgba(255, 225, 232, .16);
+  --px-dim: rgba(15, 3, 6, .38);
+  /* corners: a big one for tiles, a small one for buttons */
+  --cut-l: polygon(
+    0 calc(4 * var(--p)), var(--p) calc(4 * var(--p)), var(--p) calc(2 * var(--p)), calc(2 * var(--p)) calc(2 * var(--p)), calc(2 * var(--p)) var(--p), calc(4 * var(--p)) var(--p), calc(4 * var(--p)) 0,
+    calc(100% - 4 * var(--p)) 0, calc(100% - 4 * var(--p)) var(--p), calc(100% - 2 * var(--p)) var(--p), calc(100% - 2 * var(--p)) calc(2 * var(--p)), calc(100% - var(--p)) calc(2 * var(--p)), calc(100% - var(--p)) calc(4 * var(--p)), 100% calc(4 * var(--p)),
+    100% calc(100% - 4 * var(--p)), calc(100% - var(--p)) calc(100% - 4 * var(--p)), calc(100% - var(--p)) calc(100% - 2 * var(--p)), calc(100% - 2 * var(--p)) calc(100% - 2 * var(--p)), calc(100% - 2 * var(--p)) calc(100% - var(--p)), calc(100% - 4 * var(--p)) calc(100% - var(--p)), calc(100% - 4 * var(--p)) 100%,
+    calc(4 * var(--p)) 100%, calc(4 * var(--p)) calc(100% - var(--p)), calc(2 * var(--p)) calc(100% - var(--p)), calc(2 * var(--p)) calc(100% - 2 * var(--p)), var(--p) calc(100% - 2 * var(--p)), var(--p) calc(100% - 4 * var(--p)), 0 calc(100% - 4 * var(--p)));
+  --cut-s: polygon(
+    0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0,
+    calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%,
+    6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
+}
+:root[data-theme="paper"] {
+  --px-ink: #ffffff;
+  --px-face: #ead9d7;
+  --px-lit: rgba(255, 255, 255, .8);
+  --px-dim: rgba(90, 37, 48, .2);
+}
+@media (min-width: 1021px) { :root { --p: 5px; } }
+
+/* ---------- link tiles ---------- */
+
+/* the tile is the outline; ::before is its face, one pixel inside */
+:root[data-theme] .tile {
+  border-radius: 0;
+  clip-path: var(--cut-l);
+  background: var(--px-line);
+  box-shadow: none;
+}
+:root[data-theme] .tile::before {
+  inset: var(--p);
+  opacity: 1;
+  clip-path: var(--cut-l);
+  background:
+    radial-gradient(110% 120% at 0% 0%, color-mix(in srgb, var(--c1) var(--tint, 17%), transparent), transparent 60%),
+    radial-gradient(90% 100% at 100% 100%, color-mix(in srgb, var(--c2) var(--tint, 17%), transparent), transparent 62%),
+    var(--tile-bg);
+  box-shadow:
+    inset 0 var(--p) 0 rgba(255, 255, 255, .6),
+    inset var(--p) 0 0 rgba(255, 255, 255, .28),
+    inset calc(-1 * var(--p)) 0 0 rgba(58, 18, 27, .1),
+    inset 0 calc(-1.5 * var(--p)) 0 rgba(58, 18, 27, .24);
+}
+:root[data-theme="paper"] .tile { --tint: 26%; }
+:root[data-theme="paper"] .tile::before {
+  box-shadow:
+    inset 0 var(--p) 0 rgba(255, 215, 225, .22),
+    inset var(--p) 0 0 rgba(255, 215, 225, .1),
+    inset 0 calc(-1.5 * var(--p)) 0 rgba(0, 0, 0, .34);
+}
+:root[data-theme] .tile:hover { --tint: 34%; }
+/* the outline turns gold for the keyboard */
+:root[data-theme] .tile:focus-visible, .tile--games:has(.mgw-btn:focus-visible) { outline: none; background: #f5c044; }
+.tile .tile-waves { inset: calc(2 * var(--p)); width: calc(100% - 4 * var(--p)); height: calc(100% - 4 * var(--p)); }
+
+.tile .tile-icon { width: 54px; height: 54px; }          /* 18 pixels, 3 px each */
+:root[data-theme] .tile .tile-icon { filter: none; }
+.tile .tile-arrow { width: 18px; height: 18px; }
+html[dir="ltr"] .tile .tile-top { margin-inline-start: -3px; }
+@media (min-width: 1400px) and (min-height: 820px) { .tile .tile-icon { width: 72px; height: 72px; } }
+
+:root[data-theme] .tile.tile--wishlist::before { display: block; background: var(--wl); box-shadow: inset 0 calc(-1.5 * var(--p)) 0 rgba(0, 0, 0, .4); }
+.tile--wishlist .wl-art {
+  inset-block: var(--p);
+  inset-inline-end: var(--p);
+  height: calc(100% - 2 * var(--p));
+  clip-path: var(--cut-l);
+}
+
+/* ---------- buttons on the home page: one-step corners ---------- */
+
+/* side shadows leave the four corners open; no clipping, so the button can
+   still stretch over its tile */
+.mgw-btn, .wl-btn, .meet-card, .meet-hi, .search-field { --f: var(--px-line); }
+.mgw-btn, .wl-btn {
+  margin: 4px;
+  border-radius: 0;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, .3), inset 0 -4px 0 rgba(40, 8, 14, .28),
+    4px 0 0 var(--f), -4px 0 0 var(--f), 0 4px 0 var(--f), 0 -4px 0 var(--f);
+}
+.tile--games:hover .mgw-btn {
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, .3), inset 0 -4px 0 rgba(40, 8, 14, .28),
+    4px 0 0 var(--f), -4px 0 0 var(--f), 0 4px 0 var(--f), 0 -4px 0 var(--f);
+}
+.wl-btn { background: #f5c044; }
+.mgw-btn::after { inset: 0; border-radius: 0; }
+.tile--games .mgc { border-radius: 0; box-shadow: 0 0 0 3px var(--px-line); }
+
+:root[data-theme] .meet-card {
+  border-radius: 0;
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, .55), inset 0 -6px 0 rgba(58, 18, 27, .24),
+    5px 0 0 var(--f), -5px 0 0 var(--f), 0 5px 0 var(--f), 0 -5px 0 var(--f);
+}
+:root[data-theme="paper"] .meet-card {
+  box-shadow:
+    inset 0 4px 0 rgba(255, 215, 225, .2), inset 0 -6px 0 rgba(0, 0, 0, .34),
+    5px 0 0 var(--f), -5px 0 0 var(--f), 0 5px 0 var(--f), 0 -5px 0 var(--f);
+}
+.meet-hi { border-radius: 0; box-shadow: 3px 0 0 var(--f), -3px 0 0 var(--f), 0 3px 0 var(--f), 0 -3px 0 var(--f); }
+.meet-hi::after { display: none; }
+.meet-arrow { width: 18px; height: 18px; }
+
+/* ---------- the bar on every page ---------- */
+
+.page-sq, .theme-toggle, .search-toggle, .lang-switch, .award-pill {
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: var(--px-line);
+  box-shadow: none;
+  clip-path: var(--cut-s);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.page-sq::before, .theme-toggle::before, .search-toggle::before, .lang-switch::before, .award-pill::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+  background: var(--px-face);
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 3px 0 var(--px-lit), inset 0 -3px 0 var(--px-dim);
+  transform: none;
+  transition: background-color .2s;
+}
+.page-sq svg, .search-toggle svg, .theme-toggle svg { width: 24px; height: 24px; }
+.page-sq svg { transition: transform .2s; }
+
+/* the page on screen: a white outline and a lit face */
+.page-sq[aria-current] { border: 0; background: var(--ink); }
+.page-sq[aria-current]::before { background: #8a3a4c; }
+:root[data-theme="paper"] .page-sq[aria-current]::before { background: #d3b3b2; }
+.page-sq[aria-current] svg { translate: none; }
+
+.pages-more { background: var(--px-line); color: var(--bg); }
+.pages-more::before { background: var(--ink); box-shadow: inset 0 -3px 0 rgba(90, 37, 48, .3); }
+.pages-more::after { display: none; }
+.pages-more svg { animation: px-hop 1.6s steps(1) 3s infinite; }
+.pages.is-open .pages-more svg { animation: none; }
+@keyframes px-hop { 0%, 40%, 80%, 100% { translate: 0 0; } 20%, 60% { translate: 0 3px; } }
+
+@media (hover: hover) {
+  a.page-sq:hover, .pages-more:hover { transform: translateY(-3px); background: var(--px-line); color: var(--bg); }
+  a.page-sq:hover::before, .pages-more:hover::before { background: var(--ink); }
+  .theme-toggle:hover, .search-toggle:hover { transform: translateY(-2px); }
+}
+.page-sq:focus-visible, .theme-toggle:focus-visible, .search-toggle:focus-visible, .award-pill:focus-visible { outline: none; background: #f5c044; }
+
+.lang-switch { padding: 5px; }
+.lang-switch button { width: 41px; height: 34px; border-radius: 0; }
+.lang-switch button:focus-visible { outline: 3px solid #f5c044; outline-offset: -3px; }
+.lang-thumb {
+  top: 5px;
+  left: 5px;
+  width: 41px;
+  height: 34px;
+  border-radius: 0;
+  box-shadow: inset 0 -3px 0 rgba(90, 37, 48, .28);
+  clip-path: polygon(0 3px, 3px 3px, 3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px));
+}
+.lang-switch[data-active="ar"] .lang-thumb { transform: translateX(41px); }
+
+.award-pill { height: 44px; animation: none; }
+.award-pill::before { background: #f5c044; box-shadow: inset 0 3px 0 #ffe9a6, inset 0 -4px 0 #c98a12; }
+.award-pill::after { background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .8) 40% 50%, transparent 50% 54%, rgba(255, 255, 255, .8) 54% 58%, transparent 58%); }
+.award-pill .award-cup { width: 24px; height: 24px; color: #5a2530; }
+.award-live i { border-radius: 0; animation: px-blink 1.2s steps(1) infinite; }
+@keyframes px-blink { 50% { opacity: .25; } }
+
+/* the list under the arrow */
+.pages-list {
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  margin: 4px;
+  box-shadow: 4px 0 0 var(--px-line), -4px 0 0 var(--px-line), 0 4px 0 var(--px-line), 0 -4px 0 var(--px-line);
+}
+.pl-item, .pl-pill { border-radius: 0; }
+.pl-icon { border-radius: 0; box-shadow: inset 0 -3px 0 rgba(90, 37, 48, .3); }
+.pl-icon svg { width: 24px; height: 24px; }
+
+/* phones: nine narrow squares, so their icons are smaller */
+@media (max-width: 640px) {
+  .page-sq svg { width: 18px; height: 18px; }
+  .tile { min-height: 140px; }
+  .tile .tile-text { margin-top: 8px; }
+  :root[data-theme] .tile.tile--wishlist { padding-bottom: 20px; }
+  .tile--wishlist .tile-text { margin-top: 0; }
+}
+@media (max-width: 700px) {
+  .award-pill .award-cup { width: 18px; height: 18px; }
+  .award-pill, html[dir="rtl"] .award-pill { padding-inline: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pages-more svg, .award-live i { animation: none; }
+}
