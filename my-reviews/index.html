@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="maroon">
+<html lang="en" data-theme="maroon" data-look="pixel">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,13 +8,15 @@
 <meta name="theme-color" content="#5a2530">
 <link rel="icon" type="image/png" href="../favicon.png.png">
 <link rel="preload" href="../assets/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=20261227a">
-<link rel="stylesheet" data-page href="reviews.css?v=20261227a">
+<link rel="stylesheet" href="../styles.css?v=20261229b">
+<link rel="stylesheet" href="../pixel.css?v=20261229b">
+<link rel="stylesheet" data-page href="reviews.css?v=20261229b">
 <script>
   // Apply the saved background colour and language before first paint.
   try {
     var t = localStorage.getItem('uni-theme');
     if (t === 'paper' || t === 'maroon') document.documentElement.dataset.theme = t;
+    if (localStorage.getItem('uni-look') === 'soft') document.documentElement.dataset.look = 'soft';
     if (localStorage.getItem('uni-lang') === 'ar') {
       document.documentElement.lang = 'ar';
       document.documentElement.dir = 'rtl';
@@ -23,7 +25,8 @@
 </script>
 </head>
 <body class="rv-page" data-base="">
-<script data-shared src="../nav.js?v=20261227a"></script>
+<script data-shared src="../pixel-icons.js?v=20261229b"></script>
+<script data-shared src="../nav.js?v=20261229b"></script>
 
 <!-- everything in #view is swapped when moving to another page (site.js) -->
 <div id="view">
@@ -45,13 +48,13 @@
 </div>
 
 <!-- data-shared: the same on every page, stays while moving between pages -->
-<script data-shared src="../i18n.js?v=20261227a"></script>
-<script data-shared src="../app.js?v=20261227a"></script>
-<script data-shared src="../loader.js?v=20261227a"></script>
-<script data-shared src="../vote/polls.js?v=20261227a"></script>
-<script data-shared src="../site.js?v=20261227a"></script>
-<script src="reviews.js?v=20261227a"></script>
-<script src="reviews-ui.js?v=20261227a"></script>
+<script data-shared src="../i18n.js?v=20261229b"></script>
+<script data-shared src="../app.js?v=20261229b"></script>
+<script data-shared src="../loader.js?v=20261229b"></script>
+<script data-shared src="../vote/polls.js?v=20261229b"></script>
+<script data-shared src="../site.js?v=20261229b"></script>
+<script src="reviews.js?v=20261229b"></script>
+<script src="reviews-ui.js?v=20261229b"></script>
 <!-- Cloudflare Web Analytics (data-shared: loads once, also counts moves between pages) -->
 <script data-shared type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f732eb92e00b4c6bb7de75e04c071771"}'></script>
 </body>
