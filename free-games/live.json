@@ -2,26 +2,8 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-28T20:57:08.382Z",
+  "updated": "2026-12-29T20:53:22.402Z",
   "items": [
-    {
-      "id": "gp-609",
-      "title": "Alien: Isolation",
-      "type": "keep",
-      "kind": "game",
-      "store": "epic",
-      "storeLabel": "Epic Games",
-      "until": 1798588740000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 3999
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6b32885ca554c.jpg",
-      "url": "https://www.gamerpower.com/open/free-alien-isolation-epic-store",
-      "published": 1798455789000,
-      "source": "gamerpower"
-    },
     {
       "id": "gp-3915",
       "title": "The Seven Enchantments",
@@ -38,6 +20,24 @@
       "image": "https://www.gamerpower.com/offers/1b/6b2ee6f83ade8.jpg",
       "url": "https://www.gamerpower.com/open/the-seven-enchantments-epic-games-giveaway",
       "published": 1798218150000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3920",
+      "title": "The Survivalists",
+      "type": "keep",
+      "kind": "game",
+      "store": "epic",
+      "storeLabel": "Epic Games",
+      "until": 1798675140000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 2499
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b33da71e62f7.jpg",
+      "url": "https://www.gamerpower.com/open/the-survivalists-epic-games-giveaway",
+      "published": 1798542417000,
       "source": "gamerpower"
     },
     {

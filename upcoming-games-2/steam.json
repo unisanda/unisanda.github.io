@@ -1,7 +1,7 @@
 {
   "source": "Steam store (IStoreQueryService/Query)",
   "month": "2026-12",
-  "updated": "2026-12-29T12:53:25.123Z",
+  "updated": "2026-12-29T20:53:22.003Z",
   "games": [
     {
       "appid": 2694490,
@@ -48,28 +48,6 @@
       "rank": 4
     },
     {
-      "appid": 2402470,
-      "title": "World of Anterra",
-      "date": "2026-12-31",
-      "platforms": [
-        "pc"
-      ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2402470/library_600x900_2x.jpg?t=1793381322",
-      "url": "https://store.steampowered.com/app/2402470/",
-      "rank": 5
-    },
-    {
-      "appid": 2764530,
-      "title": "Purble Place 3D",
-      "date": "2026-12-31",
-      "platforms": [
-        "pc"
-      ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2764530/074102329b0a2b776373ee1e865e21c0a255af39/library_capsule_2x.jpg?t=1797918916",
-      "url": "https://store.steampowered.com/app/2764530/",
-      "rank": 6
-    },
-    {
       "appid": 3135380,
       "title": "Verse Project",
       "date": "2026-12-31",
@@ -78,6 +56,28 @@
       ],
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3135380/10fa21d191612d908a160b541db11857a618c23b/library_capsule_2x.jpg?t=1788364795",
       "url": "https://store.steampowered.com/app/3135380/",
+      "rank": 5
+    },
+    {
+      "appid": 1779610,
+      "title": "Farm Renovator",
+      "date": "2026-12-31",
+      "platforms": [
+        "pc"
+      ],
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1779610/168e72d545191003f6acb4ee6b5667f656b68e93/library_capsule_2x.jpg?t=1798538805",
+      "url": "https://store.steampowered.com/app/1779610/",
+      "rank": 6
+    },
+    {
+      "appid": 3939120,
+      "title": "Sumalia",
+      "date": "2026-12-31",
+      "platforms": [
+        "pc"
+      ],
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3939120/fded05fb00f4caa60f7748775f16a8620df1f399/library_capsule_2x.jpg?t=1798394417",
+      "url": "https://store.steampowered.com/app/3939120/",
       "rank": 7
     }
   ]
