@@ -31,8 +31,8 @@
 
   // texts come from i18n.js (data-i18n), which runs at the end of the page
   me.insertAdjacentHTML('beforebegin',
-    '<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">' +
-      window.UniPixels.sprite +          // every pixel icon, drawn in pixel-icons.js
+    '<svg class="sprite" id="uniSprite" width="0" height="0" aria-hidden="true" focusable="false">' +
+      window.UniIcons.sprite(document.documentElement.dataset.look) +   // pixel-icons.js
     '</svg>' +
     '<canvas class="waves" id="waves" aria-hidden="true"></canvas>' +
     '<div class="vignette" aria-hidden="true"></div>' +
@@ -72,6 +72,12 @@
             '</a></li>';
           }).join('') +
         '</ul>' +
+        // pixel (the site's own look) or smooth, remembered on the visitor's device
+        '<div class="look" role="group" data-i18n-attr="aria-label:look.label">' +
+          '<span class="look-label" data-i18n="look.label"></span>' +
+          '<button type="button" data-look-set="pixel" data-i18n="look.pixel"></button>' +
+          '<button type="button" data-look-set="soft" data-i18n="look.soft"></button>' +
+        '</div>' +
       '</div>' +
     '</nav>' +
 

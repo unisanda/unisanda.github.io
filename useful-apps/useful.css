@@ -144,6 +144,7 @@
 .chip:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
 .chip.is-active { background: var(--c, var(--ink)); border-color: transparent; color: #140a0e; }
+:root[data-theme="paper"] .chip.is-active:first-child { color: #fff; }      /* "All" is dark on the light theme */
 .chip.is-active .chip-dot { background: #140a0e; }
 
 /* ---------- groups ---------- */
