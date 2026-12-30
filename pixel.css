@@ -348,7 +348,6 @@
 .tt-avatar img { width: 100%; height: 100%; }
 .acc-tab-thumb { --cut-px: 4px; }
 .acc-tabs { padding: 8px; }
-@media (max-width: 640px) { .acc-tab { padding: 0 2px; gap: 5px; font-size: 14px; } }
 .acc-tab-thumb { width: calc((100% - 16px) / 3); }
 
 /* the search box and About me */
