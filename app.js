@@ -81,7 +81,8 @@
   function start() {
     cancelAnimationFrame(rafId);
     if (root.dataset.look === 'manga') return;      // no waves to draw
-    if (reduceMotion.matches || document.hidden) {
+    // the night look keeps its lines still, to save the battery
+    if (reduceMotion.matches || document.hidden || root.dataset.look === 'night') {
       draw(0);
     } else {
       rafId = requestAnimationFrame(frame);
@@ -106,15 +107,15 @@
   var toggle = document.getElementById('themeToggle');
   var themeMeta = document.querySelector('meta[name="theme-color"]');
 
-  // the manga look has no waves and remembers its own light or dark page
-  function manga() { return root.dataset.look === 'manga'; }
-  function themeKey() { return manga() ? 'uni-theme-manga' : 'uni-theme'; }
+  // these looks remember their own side of the sun/moon button; the browser
+  // bar takes the colour of the page: [first side, other side]
+  var OWN = { manga: ['#f6f3ec', '#0f0f10'], night: ['#000000', '#000000'] };
+  function own() { return OWN[root.dataset.look]; }
+  function themeKey() { return own() ? 'uni-theme-' + root.dataset.look : 'uni-theme'; }
 
   function applyTheme(name) {
     root.dataset.theme = name;
-    if (themeMeta) {
-      themeMeta.content = manga() ? (name === 'paper' ? '#0f0f10' : '#f6f3ec') : (name === 'paper' ? '#f6efed' : '#5a2530');
-    }
+    if (themeMeta) themeMeta.content = (own() || ['#5a2530', '#f6efed'])[name === 'paper' ? 1 : 0];
     readColors();
     start();
   }

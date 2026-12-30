@@ -8,16 +8,17 @@
 <meta name="theme-color" content="#5a2530">
 <link rel="icon" type="image/png" href="../favicon.png.png">
 <link rel="preload" href="../assets/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=20261230b">
-<link rel="stylesheet" href="../pixel.css?v=20261230b">
-<link rel="stylesheet" href="../manga.css?v=20261230b">
-<link rel="stylesheet" data-page href="vote.css?v=20261230b">
+<link rel="stylesheet" href="../styles.css?v=20261230d">
+<link rel="stylesheet" href="../pixel.css?v=20261230d">
+<link rel="stylesheet" href="../manga.css?v=20261230d">
+<link rel="stylesheet" href="../night.css?v=20261230d">
+<link rel="stylesheet" data-page href="vote.css?v=20261230d">
 <script>
   // Apply the saved background colour and language before first paint.
   try {
     var look = localStorage.getItem('uni-look');
-    if (look === 'pixel' || look === 'manga') document.documentElement.dataset.look = look;
-    var t = localStorage.getItem(look === 'manga' ? 'uni-theme-manga' : 'uni-theme');
+    if (look === 'pixel' || look === 'manga' || look === 'night') document.documentElement.dataset.look = look;
+    var t = localStorage.getItem(look === 'manga' || look === 'night' ? 'uni-theme-' + look : 'uni-theme');
     if (t === 'paper' || t === 'maroon') document.documentElement.dataset.theme = t;
     if (localStorage.getItem('uni-lang') === 'ar') {
       document.documentElement.lang = 'ar';
@@ -27,8 +28,8 @@
 </script>
 </head>
 <body class="vt-page">
-<script data-shared src="../pixel-icons.js?v=20261230b"></script>
-<script data-shared src="../nav.js?v=20261230b"></script>
+<script data-shared src="../pixel-icons.js?v=20261230d"></script>
+<script data-shared src="../nav.js?v=20261230d"></script>
 
 <!-- everything in #view is swapped when moving to another page (site.js) -->
 <div id="view">
@@ -63,12 +64,12 @@
 </div>
 
 <!-- data-shared: the same on every page, stays while moving between pages -->
-<script data-shared src="../i18n.js?v=20261230b"></script>
-<script data-shared src="../app.js?v=20261230b"></script>
-<script data-shared src="../loader.js?v=20261230b"></script>
-<script data-shared src="../vote/polls.js?v=20261230b"></script>
-<script data-shared src="../site.js?v=20261230b"></script>
-<script src="vote.js?v=20261230b"></script>
+<script data-shared src="../i18n.js?v=20261230d"></script>
+<script data-shared src="../app.js?v=20261230d"></script>
+<script data-shared src="../loader.js?v=20261230d"></script>
+<script data-shared src="../vote/polls.js?v=20261230d"></script>
+<script data-shared src="../site.js?v=20261230d"></script>
+<script src="vote.js?v=20261230d"></script>
 <!-- Cloudflare Web Analytics (data-shared: loads once, also counts moves between pages) -->
 <script data-shared type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f732eb92e00b4c6bb7de75e04c071771"}'></script>
 </body>

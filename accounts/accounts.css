@@ -574,3 +574,11 @@ html[dir="rtl"] .ig-body, html[dir="rtl"] .tt-body { align-items: flex-end; }
   .ig, .tt { animation: none; }
   .acc-tab-thumb { transition: none; }
 }
+
+/* phones: "Instagram" must fit inside its tab in every look */
+@media (max-width: 640px) {
+  .acc-tab, html[lang="ar"] .acc-tab { gap: 5px; padding: 0 2px; font-size: 14px; }
+}
+@media (max-width: 380px) {
+  .acc-tab, html[lang="ar"] .acc-tab { gap: 4px; font-size: 13px; }
+}

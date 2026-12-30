@@ -120,7 +120,7 @@
       st.dirty = false;
       busy = true;
     });
-    if (busy && !page.left && root.dataset.look !== 'manga' && !reduceMotion.matches && !document.hidden) raf = requestAnimationFrame(frame);
+    if (busy && !page.left && root.dataset.look !== 'manga' && root.dataset.look !== 'night' && !reduceMotion.matches && !document.hidden) raf = requestAnimationFrame(frame);
   }
   function kick() {
     if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }

@@ -242,7 +242,6 @@
   .ig-avatar img, .ig-initial { border-color: var(--panel); }
   .tt-avatar { box-shadow: 0 0 0 3px var(--ink); }
   .tt-glow { display: none; }
-  @media (max-width: 640px) { .acc-tab { padding: 0 2px; gap: 5px; font-size: 14px; } }
   .acc-tab-thumb { border-radius: 3px; background: var(--red); box-shadow: none; }
   .acc-tab[aria-selected="true"] { color: #fff; }
 
