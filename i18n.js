@@ -115,6 +115,7 @@
     'look.pixel': ['Pixel', 'بكسل'],
     'look.soft': ['Smooth', 'ناعم'],
     'look.manga': ['Manga', 'مانجا'],
+    'look.night': ['Night', 'ليلي'],
     'pages.more': ['Show all pages', 'عرض كل الصفحات'],
     'pages.less': ['Hide the list', 'إخفاء القائمة'],
     'about.more': ['More about me', 'معلومات عني'],

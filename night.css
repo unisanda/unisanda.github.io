@@ -1,0 +1,203 @@
+/* ==========================================================
+   The night look: true black (the pixels of an OLED screen stay off),
+   quiet dark cards, soft text, maroon as the only accent. No glows and no
+   endless animation, so it is easy on the eyes and on the battery.
+
+   On only while <html> says data-look="night" (picked in the menu,
+   site.js). The sun/moon button switches to a warm version for late at
+   night: amber instead of white. ":not(#_)" makes these rules win over the
+   pages' own styles.
+   ========================================================== */
+
+:root[data-look="night"]:not(#_) {
+  --bg: #000000;
+  --bg-deep: #000000;
+  --ink: #ece6e8;
+  --ink-soft: rgba(236, 230, 232, .62);
+  --wave: rgba(194, 64, 92, .13);
+  --wave-hi: rgba(194, 64, 92, .26);
+  --vignette: transparent;
+  --glass: #0d0a0b;
+  --glass-line: rgba(255, 255, 255, .15);
+  --glow: 194, 64, 92;
+  --accent: #b83a56;               /* filled buttons and the current page */
+  --accent-ink: #ffffff;
+  --accent-text: #ea7f97;          /* the accent as text or a small icon */
+  --card: #0d0a0b;
+  --card-2: #181314;               /* a surface on top of a card */
+  --card-line: rgba(255, 255, 255, .13);
+  --card-soft: rgba(236, 230, 232, .64);
+  --tile-bg: var(--card);
+  --tile-line: transparent;
+  --tile-line-hi: transparent;
+  --frame: #3a3033;
+  --well: #0d0a0b;
+  --photo: brightness(.9);
+
+  /* late at night: amber, with less blue */
+  &[data-theme="paper"] {
+    --ink: #f3cfa2;
+    --ink-soft: rgba(243, 207, 162, .64);
+    --wave: rgba(214, 130, 50, .11);
+    --wave-hi: rgba(214, 130, 50, .22);
+    --glass: #0d0905;
+    --glass-line: rgba(255, 190, 110, .2);
+    --glow: 214, 130, 50;
+    --accent: #a85a1c;
+    --accent-ink: #ffeedb;
+    --accent-text: #eda25c;
+    --card: #0d0905;
+    --card-2: #1b120a;
+    --card-line: rgba(255, 190, 110, .17);
+    --card-soft: rgba(243, 207, 162, .66);
+    --frame: #3d2c1a;
+    --well: #0d0905;
+    --photo: sepia(.4) brightness(.78);
+  }
+
+  .vignette, .tile-waves { display: none; }
+  .nav-shade { background: linear-gradient(to bottom, #000 62%, transparent); }
+  .nav-progress { background: var(--accent); }
+
+  /* ---------- the bar ---------- */
+
+  .logo-glow, .bolt { animation: none; }
+  .logo-glow { opacity: .28; }
+  .page-sq, .theme-toggle, .search-toggle, .lang-switch { box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .page-sq[aria-current] { border-color: transparent; background: var(--accent); color: var(--accent-ink); }
+  .pages-more { border-color: var(--glass-line); background: var(--card-2); color: var(--ink); }
+  .pages-more::after { display: none; }
+  @media (hover: hover) {
+    a.page-sq:hover, .pages-more:hover { background: var(--card-2); color: var(--ink); border-color: var(--accent-text); }
+    a.page-sq[aria-current]:hover { background: var(--accent); color: var(--accent-ink); }
+  }
+  .lang-thumb { background: var(--accent); box-shadow: none; }
+  .lang-switch button[aria-pressed="true"] { color: var(--accent-ink); }
+  .award-pill { background: #0d0a04; color: #e6bd5c; box-shadow: inset 0 0 0 1.5px rgba(230, 189, 92, .6); animation: none; }
+  .award-pill::after { display: none; }
+  .award-cup { fill: #e6bd5c; animation: none; }
+  .award-live i { background: var(--accent-text); animation: none; }
+  .pages-list { border-color: var(--card-line); background: var(--card); box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .55); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .pl-icon { background: var(--card-2); color: var(--ink); }
+  .pl-pill { background: var(--card-2); color: var(--accent-text); }
+  .pl-item[aria-current] { box-shadow: inset 0 0 0 1.5px var(--accent-text); }
+  a.pl-item:hover { background: var(--card-2); }
+  .search-panel { background: rgba(0, 0, 0, .8); }
+  .search-field { border-color: var(--card-line); background: var(--card-2); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .search-item a { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .search-item.is-picked a, .search-item a:hover { background: var(--card-2); }
+  .search-close { background: transparent; }
+
+  /* ---------- cards ---------- */
+
+  .tile, .vt-cat, .mg-card-in, .rv-item a, .meet-card, .rv-body, .deal, .acct, .ig, .tt, .app-card, .ab-card, .ab-strip {
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--card-line);
+  }
+  .ab-card, .ab-strip { border: 0; }
+  .g2-card { box-shadow: none; }
+  .fcard-inner, .card-inner { box-shadow: 0 0 0 1px var(--card-line); }
+  .tile:is(:hover, :focus-visible), .meet-card:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 1.5px var(--accent-text); }
+
+  .tile::before { opacity: .1; }
+  .tile:is(:hover, :focus-visible)::before { opacity: .17; }
+  .tile::after { display: none; }
+  .tile .tile-label { color: var(--ink); }
+  .tile .tile-sub { color: var(--card-soft); }
+  .tile .tile-arrow { color: var(--accent-text); }
+  .tile .tile-icon { filter: none; }
+  .tile--x, .tile--tiktok { --icon: var(--ink); }
+  .tile--discord { --icon: #7d88ff; }
+  .tile--twitch { --icon: #a970ff; }
+  .tile--games, .tile--email { --icon: var(--accent-text); }
+  .tile .tile-mark { opacity: .05; }
+  .tile--wishlist { --wl: var(--card); }
+  .tile--wishlist .tile-label, .tile--wishlist .tile-sub { text-shadow: 0 1px 8px #000; }
+  .mgw-btn, .wl-btn, .vt-submit, .mg-review, .nf a, .acct-follow, .ig-follow, .tt-follow { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+  .wl-btn svg, .mg-review svg { fill: currentColor; }
+  .mg-review .mg-review-go { color: inherit; }
+  :is(.mgw-btn, .vt-submit, .mg-review, .acct-follow, .ig-follow, .tt-follow):hover:not(:disabled), .tile--games:hover .mgw-btn, a.mg-card-in:hover .mg-review { background: color-mix(in srgb, var(--accent) 84%, #fff); }
+
+  /* pictures a little darker, so a bright one does not dazzle */
+  #view img { filter: var(--photo); }
+  .meet-hi { background: var(--card-2); color: var(--ink); }
+
+  .vt-jump-btn, .vt-due, .vt-banner, .mg-profile, .rv-back, .rv-btn, .rv-facts li, .live-more, .shelf-btn, .shelf-badge, .sec-badge, .mg-sec-icon,
+  .search, .chip, .acc-tabs, .nav-btn, .platform, .up2-month, .look button { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .chip.is-active, .chip.is-active:first-child, .up2-month[aria-pressed="true"], .look button[aria-pressed="true"] { border-color: transparent; background: var(--accent); color: var(--accent-ink); }
+  .chip.is-active .chip-dot { background: currentColor; }
+  .acc-tab-thumb { background: var(--accent); box-shadow: none; }
+  .acc-tab[aria-selected="true"] { color: var(--accent-ink); }
+  :is(.vt-title, .mg-title, .rv-h1, .free-title, .acc-title, .apps-title, .games-title) { text-shadow: none; }
+
+  /* vote */
+  .vt-trophy { fill: #c99b3b; filter: none; animation: none; }
+  .vt-bar span { background: #c99b3b; }
+  .vt-sec-part, .vt-due b { background: #2a200b; color: #e6bd5c; }
+  .vt-num { background: var(--card-2); color: var(--accent-text); }
+  .vt-jump-btn b, .vt-sec-count { background: var(--card-2); color: var(--ink); }
+  .vt-opt { --line: var(--card-line); --fill: transparent; }
+  .vt-opt:has(input[type="radio"]:checked) { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+  .vt-text { background: var(--card-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--card-line); }
+  .vt-text::placeholder { color: var(--card-soft); }
+  .vt-opt:has(input[type="radio"]:checked) .vt-text { background: #000; }
+  .vt-err { color: #ff9d92; }
+
+  /* games, reviews */
+  .mg-rating, .rv-scoreball { background: rgba(0, 0, 0, .8); color: var(--ink); box-shadow: none; }
+  .mg-date { background: #0b2417; color: #6fd8a0; }
+  .mg-dlc, .g2-dlc { background: var(--card-2); color: var(--ink); }
+  .rv-type, .rv-type.is-full { background: #2a200b; color: #e6bd5c; }
+  .rv-label { background: var(--card-2); color: var(--accent-text); }
+  .rv-text p { color: var(--ink); }
+  .rv-note { color: var(--card-soft); }
+  .rv-score { filter: var(--photo); box-shadow: 0 0 0 1px var(--card-line); }
+  .rv-score::before { background: #1c1014; }
+  .g2-plat { fill: var(--ink); }
+  .g2-players { background: #000; }
+  .g2-hot { filter: brightness(.85); }
+
+  /* free games */
+  .fcard-tag, .deal-type { background: #0b2417; color: #6fd8a0; box-shadow: none; }
+  .deal { --deal: #6fd8a0; }
+  .deal-timer { background: var(--card-2); }
+  .deal-old, .deal-end { color: var(--card-soft); }
+  .deal.is-ending .deal-timer { background: #2b1016; }
+  .live-badge { background: var(--accent); box-shadow: none; }
+  .live-dot { animation: none; }
+
+  /* accounts */
+  .acct-avatar { background: var(--card); box-shadow: none; }
+  .tt-avatar { box-shadow: 0 0 0 2px var(--card-line); }
+  .tt-glow { opacity: .16; }
+  .ig::before, .ig-avatar { filter: brightness(.75); }
+  .acct-handle, .acct-meta, .ig-handle, .ig-category, .ig-stats span, .tt-handle, .tt-stats span { color: var(--card-soft); }
+  .acct-bio { color: var(--ink); }
+  .acct-bio a, .acct-meta a, .ig-bio a, .ig-link, .tt-bio a, .tt-link { color: var(--accent-text); }
+
+  /* apps */
+  .app-card { background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--c) 11%, transparent), transparent 60%), var(--card); }
+  .app-mono { background: color-mix(in srgb, var(--c) 24%, #000); color: color-mix(in srgb, var(--c) 78%, #fff); box-shadow: none; }
+  .app-domain { color: var(--card-soft); }
+  .app-ext { color: var(--ink); }
+  .group-dot { box-shadow: none; }
+  .more-card { background: var(--card); }
+  .more-plus { background: color-mix(in srgb, var(--c) 24%, #000); box-shadow: none; }
+  .more-plus::before, .more-plus::after { background: color-mix(in srgb, var(--c) 78%, #fff); }
+
+  /* About me */
+  .about { --grid: rgba(255, 255, 255, .035); background: repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 56px), repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 56px), #000; }
+  .about-wires path { stroke: var(--card-line); }
+  .ab-card :is(p, h2, h3, b, .ab-title, .ab-role, .ab-intro) { color: var(--ink); text-shadow: none; }
+  .ab-card :is(.ab-name, .ab-title) { -webkit-text-fill-color: currentColor; background: none; filter: none; }
+  .ab-strip-field { background: var(--card-2); color: var(--ink); box-shadow: none; }
+  .ab-strip-field :is(b, span) { color: inherit; }
+  .ab-pf a, .ab-chips li { border-color: var(--card-line); background: var(--card-2); color: var(--ink); box-shadow: none; }
+  .ab-close { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+
+  .uni-loader { --bolt: var(--accent-text); }
+
+  /* the warm version also calms the brand and group colours */
+  &[data-theme="paper"] :is(.tile .tile-icon, .app-card, .more-card, .chip-dot, .group-dot, .acct-verified, .ig-verified, .g2-badges, .fcard-tag, .deal-type) { filter: sepia(.55) brightness(.9); }
+}

@@ -78,6 +78,7 @@
           '<button type="button" data-look-set="soft" data-i18n="look.soft"></button>' +
           '<button type="button" data-look-set="pixel" data-i18n="look.pixel"></button>' +
           '<button type="button" data-look-set="manga" data-i18n="look.manga"></button>' +
+          '<button type="button" data-look-set="night" data-i18n="look.night"></button>' +
         '</div>' +
       '</div>' +
     '</nav>' +

@@ -2487,14 +2487,15 @@ html[lang="ar"] .wl-btn { font-size: 17px; line-height: 1.35; padding: 8px 16px 
 }
 
 /* ==========================================================
-   Choosing the look (site.js, pixel.css, manga.css)
+   Choosing the look (site.js, pixel.css, manga.css, night.css)
    ========================================================== */
 
-.look { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 8px 2px; border-top: 1px solid var(--glass-line); }
-.look-label { flex: 1; font-family: var(--font-display); font-size: 16px; text-transform: uppercase; }
+.look { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 8px 2px; border-top: 1px solid var(--glass-line); }
+.look-label { flex: 1 0 100%; font-family: var(--font-display); font-size: 16px; text-transform: uppercase; }
 .look button {
+  flex: 1 1 auto;
   height: 38px;
-  padding: 0 16px;
+  padding: 0 10px;
   border: 0;
   border-radius: 999px;
   background: var(--glass);
@@ -2506,5 +2507,5 @@ html[lang="ar"] .wl-btn { font-size: 17px; line-height: 1.35; padding: 8px 16px 
 .look button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 /* the same choice at the end of the home page */
 .look--end { flex-wrap: wrap; justify-content: center; width: fit-content; margin: 26px auto 0; border-top: 0; }
-.look--end .look-label { flex: none; margin-inline-end: 6px; }
-@media (max-width: 400px) { .look button { padding: 0 12px; } }
+.look--end .look-label { text-align: center; }
+.look--end button { padding: 0 16px; }
