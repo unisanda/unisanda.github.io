@@ -60,6 +60,30 @@
 
 /* ---------- the grid ---------- */
 
+/* the months to choose from */
+.up2-months {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 0 26px;
+}
+.up2-months[hidden] { display: none; }
+.up2-month {
+  min-width: 112px;
+  height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 18px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.up2-month[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.up2-month:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
 .up2-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -182,6 +206,7 @@
 }
 .g2-ar.is-no { background: #e5363b; }
 .g2-ar.is-yes { background: #2fb34a; }
+.g2-ar.is-part { background: #f2d21b; color: #1d0d12; }
 .g2-players {
   display: flex;
   gap: 1px;

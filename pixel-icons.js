@@ -11,8 +11,8 @@
     outline    true draws the black line around the shape by itself
   Icons without `c` take the text colour around them (the menu icons).
 
-  nav.js puts them on every page as <symbol id="px-NAME">. Visitors can
-  switch to the smooth look (site.js); the smooth icons are at the end.
+  nav.js puts them on every page as <symbol id="px-NAME">. Visitors
+  pick the look in the menu (site.js); the smooth icons are at the end.
 */
 (function () {
   'use strict';
@@ -401,7 +401,7 @@
       Object.keys(fills).map(function (f) { return '<path style="fill:' + f + '" d="' + fills[f].join('') + '"/>'; }).join('') + '</symbol>';
   }
 
-  /* ---------- the smooth icons, for visitors who pick the smooth look ---------- */
+  /* ---------- the smooth icons, for the smooth look (the default) ---------- */
 
   var GRADS = '<defs><linearGradient id="ig-grad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".55" stop-color="#d62976"/><stop offset=".8" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient><linearGradient id="gold-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#ff8f5a"/></linearGradient></defs>';
   var SMOOTH = {
@@ -436,7 +436,7 @@
   window.UniIcons = {
     // every icon as <symbol id="px-NAME">, in the look 'pixel' or 'soft'
     sprite: function (look) {
-      if (look !== 'soft') return names.map(build).join('');
+      if (look === 'pixel') return names.map(build).join('');
       return GRADS + names.map(function (n) { return '<symbol id="px-' + n + '" viewBox="0 0 24 24">' + SMOOTH[n] + '</symbol>'; }).join('');
     }
   };
