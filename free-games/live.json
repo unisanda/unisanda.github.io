@@ -2,24 +2,24 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-30T01:59:38.949Z",
+  "updated": "2026-12-30T17:51:09.841Z",
   "items": [
     {
-      "id": "gp-3920",
-      "title": "The Survivalists",
+      "id": "gp-3922",
+      "title": "Another Crab's Treasure",
       "type": "keep",
       "kind": "game",
       "store": "epic",
       "storeLabel": "Epic Games",
-      "until": 1798675140000,
+      "until": 1798761540000,
       "untilPrecision": "day",
       "price": {
         "currency": "USD",
-        "old": 2499
+        "old": 2999
       },
-      "image": "https://www.gamerpower.com/offers/1b/6b33da71e62f7.jpg",
-      "url": "https://www.gamerpower.com/open/the-survivalists-epic-games-giveaway",
-      "published": 1798542417000,
+      "image": "https://www.gamerpower.com/offers/1b/6b352b122c532.jpg",
+      "url": "https://www.gamerpower.com/open/another-crabs-treasure-epic-games-giveaway",
+      "published": 1798628670000,
       "source": "gamerpower"
     },
     {
@@ -218,6 +218,24 @@
       "image": "https://www.gamerpower.com/offers/1b/69ca788f5d0d4.jpg",
       "url": "https://www.gamerpower.com/open/sleep-demon-itchio-giveaway",
       "published": 1782937459000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3921",
+      "title": "Anna's Quest",
+      "type": "keep",
+      "kind": "game",
+      "store": "gog",
+      "storeLabel": "GOG",
+      "until": 1798934340000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 1999
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b3510a9390fa.jpg",
+      "url": "https://www.gamerpower.com/open/annas-quest-gog-giveaway",
+      "published": 1798621937000,
       "source": "gamerpower"
     },
     {
