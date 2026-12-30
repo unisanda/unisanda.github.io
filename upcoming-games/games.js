@@ -108,8 +108,8 @@ window.UPCOMING2 = {
     { title: 'Until Dawn 2', date: '2027-01-28', platforms: ['ps'], players: ['single'], arabic: false, hot: true, poster: 'posters/until-dawn-2.jpg' },
     { title: 'Metroid Ravenous', date: '2027-01-28', platforms: ['switch'], players: ['single'], arabic: false, hot: true, poster: 'posters/metroid-ravenous.jpg' },
     { title: 'Fate/EXTRA Record', date: '2027-01-28', platforms: ['switch', 'pc', 'ps'], players: ['single'], arabic: false, poster: 'posters/fate-extra-record.jpg', url: 'https://store.steampowered.com/app/2155070/' },
-    { title: 'Tropico 7', date: '2027-01-28', platforms: ['switch', 'xbox', 'pc', 'ps'], players: ['single', 'coop'], arabic: false, poster: 'posters/tropico-7.jpg', url: 'https://store.steampowered.com/app/1853440/' },
-    { title: 'Mirth Island', date: '2027-01-28', platforms: ['switch', 'xbox', 'pc', 'ps'], players: ['single'], arabic: false, poster: 'posters/mirth-island.jpg', url: 'https://store.steampowered.com/app/2410360/' },
+    { title: 'Tropico 7', date: '2027-01-28', platforms: ['switch', 'xbox', 'pc', 'ps'], players: ['single', 'coop'], arabic: true, poster: 'posters/tropico-7.jpg', url: 'https://store.steampowered.com/app/1853440/' },
+    { title: 'Mirth Island', date: '2027-01-28', platforms: ['switch', 'xbox', 'pc', 'ps'], players: ['single'], arabic: true, poster: 'posters/mirth-island.jpg', url: 'https://store.steampowered.com/app/2410360/' },
 
     // January 2027, added: much-wishlisted games that are not in the posts
     { title: 'ALL PASSENGERS BUCKLE UP', date: '2027-01-12', platforms: ['pc'], players: ['single', 'coop'], arabic: false, poster: 'posters/all-passengers-buckle-up.jpg', url: 'https://store.steampowered.com/app/5604610/' },
