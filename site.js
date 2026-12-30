@@ -49,24 +49,22 @@
     document.getElementById('awardPill').hidden = false;
   })();
 
-  /* ---------- the look: smooth (default) or pixel ---------- */
+  /* ---------- the look: smooth (default), pixel or manga ---------- */
 
-  function look() { return html.dataset.look === 'pixel' ? 'pixel' : 'soft'; }
+  // each has its own stylesheet (pixel.css, manga.css); smooth has none
+  var LOOKS = ['soft', 'pixel', 'manga'];
+  function look() { return LOOKS.indexOf(html.dataset.look) > 0 ? html.dataset.look : 'soft'; }
   function syncLook() {
     var now = look();
     document.querySelectorAll('[data-look-set]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-look-set') === now ? 'true' : 'false');
     });
-    // the button at the end of the home page offers the other one
-    document.querySelectorAll('[data-look-toggle] span').forEach(function (t) {
-      t.setAttribute('data-i18n', now === 'pixel' ? 'look.toSoft' : 'look.toPixel');
-      t.textContent = I.t(t.getAttribute('data-i18n'));
-    });
   }
   function setLook(name) {
-    if (name === look()) return;
+    if (name === look() || LOOKS.indexOf(name) === -1) return;
     html.dataset.look = name;
     try { localStorage.setItem('uni-look', name); } catch (e) {}
+    window.UniTheme.refresh();
     document.getElementById('uniSprite').innerHTML = window.UniIcons.sprite(name);
     document.querySelectorAll('use[href^="#px-"]').forEach(function (u) { u.setAttribute('href', u.getAttribute('href')); });
     syncLook();
@@ -77,8 +75,8 @@
     window.dispatchEvent(new Event('resize'));   // sizes changed: the tiles' wave lines are drawn again
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-look-set], [data-look-toggle]');
-    if (b) setLook(b.getAttribute('data-look-set') || (look() === 'pixel' ? 'soft' : 'pixel'));
+    var b = e.target.closest && e.target.closest('[data-look-set]');
+    if (b) setLook(b.getAttribute('data-look-set'));
   });
 
   /* ---------- pages menu: squares + list that opens downward ---------- */

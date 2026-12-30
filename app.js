@@ -80,6 +80,7 @@
 
   function start() {
     cancelAnimationFrame(rafId);
+    if (root.dataset.look === 'manga') return;      // no waves to draw
     if (reduceMotion.matches || document.hidden) {
       draw(0);
     } else {
@@ -105,17 +106,32 @@
   var toggle = document.getElementById('themeToggle');
   var themeMeta = document.querySelector('meta[name="theme-color"]');
 
+  // the manga look has no waves and remembers its own light or dark page
+  function manga() { return root.dataset.look === 'manga'; }
+  function themeKey() { return manga() ? 'uni-theme-manga' : 'uni-theme'; }
+
   function applyTheme(name) {
     root.dataset.theme = name;
-    if (themeMeta) themeMeta.content = name === 'paper' ? '#f6efed' : '#5a2530';
+    if (themeMeta) {
+      themeMeta.content = manga() ? (name === 'paper' ? '#0f0f10' : '#f6f3ec') : (name === 'paper' ? '#f6efed' : '#5a2530');
+    }
     readColors();
-    draw(performance.now());
+    start();
   }
 
   toggle.addEventListener('click', function () {
     var next = root.dataset.theme === 'paper' ? 'maroon' : 'paper';
     applyTheme(next);
-    try { localStorage.setItem('uni-theme', next); } catch (e) {}
+    try { localStorage.setItem(themeKey(), next); } catch (e) {}
   });
   applyTheme(root.dataset.theme === 'paper' ? 'paper' : 'maroon');
+
+  // site.js calls this after changing the look
+  window.UniTheme = {
+    refresh: function () {
+      var saved = null;
+      try { saved = localStorage.getItem(themeKey()); } catch (e) {}
+      applyTheme(saved === 'paper' ? 'paper' : 'maroon');
+    }
+  };
 })();

@@ -263,7 +263,7 @@
 
 .vt-jump-btn, .vt-submit, .vt-change, .vt-cancel, .vt-due, .vt-banner, .mg-profile, .rv-back, .rv-btn, .rv-facts li,
 .live-more, .shelf-btn, .shelf-badge, .live-badge, .sec-badge, .mg-sec-icon, .search, .chip, .acc-tabs,
-.acct-follow, .ig-follow, .tt-follow, .nav-btn, .platform, .status, .look-toggle, .look button, .up2-month, .nf a,
+.acct-follow, .ig-follow, .tt-follow, .nav-btn, .platform, .status, .look button, .up2-month, .nf a,
 .ab-close, .ab-mail, .ab-strip {
   position: relative;
   border: 0;
@@ -275,7 +275,7 @@
 .vt-jump-btn::after, .vt-submit::after, .vt-change::after, .vt-cancel::after, .vt-due::after, .vt-banner::after, .mg-profile::after,
 .rv-back::after, .rv-btn::after, .rv-facts li::after, .live-more::after, .shelf-btn::after, .shelf-badge::after, .live-badge::after,
 .sec-badge::after, .mg-sec-icon::before, .search::after, .chip::after, .acc-tabs::after, .acct-follow::after, .ig-follow::after,
-.tt-follow::after, .nav-btn::after, .platform::after, .status::after, .look-toggle::after, .look button::after, .up2-month::after, .nf a::after,
+.tt-follow::after, .nav-btn::after, .platform::after, .status::after, .look button::after, .up2-month::after, .nf a::after,
 .ab-close::after, .ab-mail::after, .ab-strip::after {
   content: "";
   position: absolute;
@@ -288,11 +288,11 @@
 }
 /* glass ones get the menu's solid face; all get its light and shade */
 .vt-jump-btn, .vt-due, .vt-banner, .mg-profile, .rv-back, .rv-btn, .rv-facts li, .live-more, .shelf-btn, .shelf-badge, .sec-badge,
-.mg-sec-icon, .search, .chip:not([aria-pressed="true"]), .acc-tabs, .nav-btn, .platform, .look-toggle, .look button:not([aria-pressed="true"]), .up2-month:not([aria-pressed="true"]) {
+.mg-sec-icon, .search, .chip:not([aria-pressed="true"]), .acc-tabs, .nav-btn, .platform, .look button:not([aria-pressed="true"]), .up2-month:not([aria-pressed="true"]) {
   background-color: var(--px-face);
 }
 .vt-jump-btn, .vt-submit, .vt-change, .vt-cancel, .mg-profile, .rv-back, .rv-btn, .rv-facts li, .live-more, .shelf-btn, .shelf-badge,
-.live-badge, .sec-badge, .mg-sec-icon, .chip, .acct-follow, .ig-follow, .tt-follow, .nav-btn, .platform, .status, .look-toggle, .look button, .up2-month {
+.live-badge, .sec-badge, .mg-sec-icon, .chip, .acct-follow, .ig-follow, .tt-follow, .nav-btn, .platform, .status, .look button, .up2-month {
   box-shadow: inset 0 6px 0 var(--px-lit), inset 0 -7px 0 var(--px-dim);
 }
 .search, .acc-tabs, .vt-due { box-shadow: inset 0 7px 0 var(--px-dim); }          /* pressed in */
@@ -300,12 +300,11 @@
 .vt-submit { min-height: 48px; }
 .vt-jump-btn, .rv-facts li { padding-block: 11px 11px; }
 .mg-profile, .rv-back { padding-block: 11px; }
-.look-toggle { padding: 13px 22px 14px; }
 .search { height: 48px; }
 .chip { height: 42px; padding-inline: 16px; }
 .toolbar .chips { row-gap: 8px; }
 :is(.vt-jump-btn, .vt-submit, .vt-change, .vt-cancel, .mg-profile, .rv-back, .rv-btn, .live-more, .shelf-btn, .chip, .acct-follow, .ig-follow,
-.tt-follow, .nav-btn, .look-toggle, .look button, .nf a, .ab-close, .ab-mail):focus-visible { outline: none; filter: drop-shadow(0 0 0 #f5c044) brightness(1.15); --px-lit: #f5c044; --px-dim: #f5c044; }
+.tt-follow, .nav-btn, .look button, .nf a, .ab-close, .ab-mail):focus-visible { outline: none; filter: drop-shadow(0 0 0 #f5c044) brightness(1.15); --px-lit: #f5c044; --px-dim: #f5c044; }
 :is(.mg-card-in, .rv-item a, .g2-card, .fcard, .deal, .app):focus-visible { outline: 3px solid #f5c044; outline-offset: 2px; clip-path: none; }
 
 .vt-sec-part, .vt-sec-count, .vt-jump-btn b, .vt-num, .vt-tag, .vt-due b, .vt-done, .vt-opt, .vt-opt-cover, .vt-text,

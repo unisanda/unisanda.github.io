@@ -2487,7 +2487,7 @@ html[lang="ar"] .wl-btn { font-size: 17px; line-height: 1.35; padding: 8px 16px 
 }
 
 /* ==========================================================
-   Pixel / smooth look (site.js; the pixel look is in pixel.css)
+   Choosing the look (site.js, pixel.css, manga.css)
    ========================================================== */
 
 .look { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 8px 2px; border-top: 1px solid var(--glass-line); }
@@ -2503,15 +2503,8 @@ html[lang="ar"] .wl-btn { font-size: 17px; line-height: 1.35; padding: 8px 16px 
   cursor: pointer;
 }
 .look button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-.look button:focus-visible, .look-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.look-toggle {
-  display: block;
-  margin: 26px auto 0;
-  padding: 10px 20px;
-  border: 1px solid var(--glass-line);
-  border-radius: 999px;
-  background: var(--glass);
-  color: var(--ink);
-  font: 700 14px/1.3 var(--font-body);
-  cursor: pointer;
-}
+.look button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+/* the same choice at the end of the home page */
+.look--end { flex-wrap: wrap; justify-content: center; width: fit-content; margin: 26px auto 0; border-top: 0; }
+.look--end .look-label { flex: none; margin-inline-end: 6px; }
+@media (max-width: 400px) { .look button { padding: 0 12px; } }
