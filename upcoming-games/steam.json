@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-29T20:53:50.913Z",
+  "updated": "2026-12-30T23:51:02.842Z",
   "games": [
     {
       "appid": 2694490,
@@ -244,6 +244,11 @@
   ],
   "gamePassTitles": [
     "Hela: of Mice & Magic",
-    "REPLACED"
+    "REPLACED",
+    "Armatus",
+    "Stranger Than Heaven",
+    "Forza Horizon 6",
+    "Witchbrook",
+    "Tropico 7"
   ]
 }
