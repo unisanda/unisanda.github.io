@@ -58,6 +58,12 @@ const SKIP_APPIDS = new Set([
   2540650   // Keyframes
 ]);
 
+// games with this Steam tag are not picked automatically (owner's choice);
+// games listed by hand in upcoming-games/games.js are not affected
+const SKIP_TAGS = new Set([
+  44868     // LGBTQ+
+]);
+
 const UA = 'unisanda-site-feeds/1.0 (+https://unisanda.com)';
 
 async function readJson(url) {
@@ -89,7 +95,7 @@ async function steamQuery(sort, filters, start, count) {
       filters: { ...filters, type_filters: { include_games: true } }
     },
     context: { language: 'english', country_code: 'US' },
-    data_request: { include_basic_info: true, include_release: true, include_assets: true, include_platforms: true }
+    data_request: { include_basic_info: true, include_release: true, include_assets: true, include_platforms: true, include_tag_count: 20 }
   };
   const url = 'https://api.steampowered.com/IStoreQueryService/Query/v1/?input_json=' + encodeURIComponent(JSON.stringify(input));
   const res = await fetch(url, { headers: { 'User-Agent': UA } });
@@ -122,6 +128,7 @@ async function pickSteam(sort, filters, month, pages, wanted) {
       if (monthKey(d) !== month) continue;
       if ((it.content_descriptorids || []).some((c) => ADULT_DESCRIPTORS.has(c))) continue;
       if (SKIP_APPIDS.has(it.appid)) continue;
+      if ((it.tags || []).some((t) => SKIP_TAGS.has(t.tagid))) continue;
       const poster = assetUrl(it, ['library_capsule_2x', 'library_capsule']);
       if (!poster) continue;
       picks.push({

@@ -4,8 +4,8 @@
    pixel-icons.js.
 
    Everything sits inside one rule that is only on while <html> says
-   data-look="pixel" (the default). Visitors can switch to the smooth look
-   (site.js), which is simply the site without this file. ":not(#_)" makes
+   data-look="pixel". The smooth look is the default and is simply the site
+   without this file; visitors pick the pixel look in the menu (site.js). ":not(#_)" makes
    these rules win over the pages' own styles.
    ========================================================== */
 
@@ -263,7 +263,7 @@
 
 .vt-jump-btn, .vt-submit, .vt-change, .vt-cancel, .vt-due, .vt-banner, .mg-profile, .rv-back, .rv-btn, .rv-facts li,
 .live-more, .shelf-btn, .shelf-badge, .live-badge, .sec-badge, .mg-sec-icon, .search, .chip, .acc-tabs,
-.acct-follow, .ig-follow, .tt-follow, .nav-btn, .platform, .status, .look-toggle, .look button, .nf a,
+.acct-follow, .ig-follow, .tt-follow, .nav-btn, .platform, .status, .look-toggle, .look button, .up2-month, .nf a,
 .ab-close, .ab-mail, .ab-strip {
   position: relative;
   border: 0;
@@ -275,7 +275,7 @@
 .vt-jump-btn::after, .vt-submit::after, .vt-change::after, .vt-cancel::after, .vt-due::after, .vt-banner::after, .mg-profile::after,
 .rv-back::after, .rv-btn::after, .rv-facts li::after, .live-more::after, .shelf-btn::after, .shelf-badge::after, .live-badge::after,
 .sec-badge::after, .mg-sec-icon::before, .search::after, .chip::after, .acc-tabs::after, .acct-follow::after, .ig-follow::after,
-.tt-follow::after, .nav-btn::after, .platform::after, .status::after, .look-toggle::after, .look button::after, .nf a::after,
+.tt-follow::after, .nav-btn::after, .platform::after, .status::after, .look-toggle::after, .look button::after, .up2-month::after, .nf a::after,
 .ab-close::after, .ab-mail::after, .ab-strip::after {
   content: "";
   position: absolute;
@@ -288,11 +288,11 @@
 }
 /* glass ones get the menu's solid face; all get its light and shade */
 .vt-jump-btn, .vt-due, .vt-banner, .mg-profile, .rv-back, .rv-btn, .rv-facts li, .live-more, .shelf-btn, .shelf-badge, .sec-badge,
-.mg-sec-icon, .search, .chip:not([aria-pressed="true"]), .acc-tabs, .nav-btn, .platform, .look-toggle, .look button:not([aria-pressed="true"]) {
+.mg-sec-icon, .search, .chip:not([aria-pressed="true"]), .acc-tabs, .nav-btn, .platform, .look-toggle, .look button:not([aria-pressed="true"]), .up2-month:not([aria-pressed="true"]) {
   background-color: var(--px-face);
 }
 .vt-jump-btn, .vt-submit, .vt-change, .vt-cancel, .mg-profile, .rv-back, .rv-btn, .rv-facts li, .live-more, .shelf-btn, .shelf-badge,
-.live-badge, .sec-badge, .mg-sec-icon, .chip, .acct-follow, .ig-follow, .tt-follow, .nav-btn, .platform, .status, .look-toggle, .look button {
+.live-badge, .sec-badge, .mg-sec-icon, .chip, .acct-follow, .ig-follow, .tt-follow, .nav-btn, .platform, .status, .look-toggle, .look button, .up2-month {
   box-shadow: inset 0 6px 0 var(--px-lit), inset 0 -7px 0 var(--px-dim);
 }
 .search, .acc-tabs, .vt-due { box-shadow: inset 0 7px 0 var(--px-dim); }          /* pressed in */

@@ -72,11 +72,11 @@
             '</a></li>';
           }).join('') +
         '</ul>' +
-        // pixel (the site's own look) or smooth, remembered on the visitor's device
+        // smooth (the site's own look) or pixel, remembered on the visitor's device
         '<div class="look" role="group" data-i18n-attr="aria-label:look.label">' +
           '<span class="look-label" data-i18n="look.label"></span>' +
-          '<button type="button" data-look-set="pixel" data-i18n="look.pixel"></button>' +
           '<button type="button" data-look-set="soft" data-i18n="look.soft"></button>' +
+          '<button type="button" data-look-set="pixel" data-i18n="look.pixel"></button>' +
         '</div>' +
       '</div>' +
     '</nav>' +

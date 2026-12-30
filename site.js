@@ -49,9 +49,9 @@
     document.getElementById('awardPill').hidden = false;
   })();
 
-  /* ---------- the look: pixel (default) or smooth ---------- */
+  /* ---------- the look: smooth (default) or pixel ---------- */
 
-  function look() { return html.dataset.look === 'soft' ? 'soft' : 'pixel'; }
+  function look() { return html.dataset.look === 'pixel' ? 'pixel' : 'soft'; }
   function syncLook() {
     var now = look();
     document.querySelectorAll('[data-look-set]').forEach(function (b) {

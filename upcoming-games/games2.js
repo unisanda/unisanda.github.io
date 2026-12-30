@@ -39,6 +39,7 @@
     return (list || []).slice().sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); });
   }
 
+  function arabicKey(g) { return 'up2.arabic.' + (g.arabic === 'partial' ? 'part' : g.arabic ? 'yes' : 'no'); }
   function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -54,8 +55,7 @@
   // steam.json is refreshed every hour by a GitHub Action. Hand-picked
   // entries in games.js win when both have the same game (their badges
   // were set by hand); Steam fills in the rest of the month.
-  function merge(feed) {
-    var month = (feed && feed.month) || data.month;
+  function merge(feed, month) {
     // Game Pass for hand-picked games comes from the feed's check
     var gp = {};
     ((feed && feed.gamePassTitles) || []).forEach(function (t) { gp[key(t)] = 1; });
@@ -80,14 +80,26 @@
     return { month: month, games: list };
   }
 
-  // The month's artwork comes from games.js, so it can show at once instead
-  // of leaving an empty frame while the Steam list loads. (If the feed says
-  // a different month, build() swaps it for the month title.)
+  /* ---------- which month ---------- */
+
   var now = new Date();
-  if (data.hero && data.month === now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0')) {
-    hero.src = data.hero;
-    hero.hidden = false;
+  var thisMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  var heroes = data.heroes || {};
+  var feedData = null;
+  // the months to choose from: this one and any later one with games
+  function months() {
+    var seen = {};
+    data.games.concat((feedData && feedData.games) || []).forEach(function (g) {
+      var m = g.date.slice(0, 7);
+      if (m >= thisMonth) seen[m] = 1;
+    });
+    return Object.keys(seen).sort();
   }
+  var month = data.month >= thisMonth ? data.month : thisMonth;
+
+  // the artwork is in games.js, so it can show at once instead of leaving an
+  // empty frame while the Steam list loads
+  if (heroes[month]) { hero.src = heroes[month]; hero.hidden = false; }
 
   // while steam.json is on its way: the loader above the grid and ghost
   // cards where the posters will be (only if the wait is noticeable)
@@ -110,16 +122,45 @@
     if (started) return;
     started = true;
     wait.done();
+    feedData = feed;
+    var list = months();
+    if (list.length && list.indexOf(month) === -1) month = list[0];
+    show();
+  }
+
+  var tabs = document.getElementById('months');
+  var texts = function () {};
+  function show() {
     grid.innerHTML = '';
-    var m = merge(feed);
-    build(m.games, m.month);
+    build(merge(feedData, month).games);
+    drawTabs();
+  }
+  function drawTabs() {
+    var list = months();
+    tabs.hidden = list.length < 2;
+    tabs.innerHTML = '';
+    if (tabs.hidden) return;
+    list.forEach(function (m) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'up2-month';
+      b.setAttribute('aria-pressed', m === month ? 'true' : 'false');
+      b.textContent = I.fmtDate(parse(m + '-01'), { month: 'long' });
+      b.addEventListener('click', function () {
+        if (m === month) return;
+        month = m;
+        show();
+        tabs.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+      });
+      tabs.appendChild(b);
+    });
   }
   fetch('steam.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(go, function () { go(null); });
   setTimeout(function () { go(null); }, 4000);
 
-  function build(games, month) {
+  function build(games) {
   var cards = games.map(function (g, i) {
     var li = document.createElement('li');
     li.className = 'g2';
@@ -134,7 +175,7 @@
           '<span class="g2-badges">' +
             // events (award shows) have no language or player badges
             (g.event ? '' :
-            '<span class="g2-ar ' + (g.arabic ? 'is-yes' : 'is-no') + '" aria-hidden="true">ع</span>' +
+            '<span class="g2-ar ' + (g.arabic === 'partial' ? 'is-part' : g.arabic ? 'is-yes' : 'is-no') + '" aria-hidden="true">ع</span>' +
             '<span class="g2-players">' + players(g).map(function (sym) {
               return '<svg class="g2-pl" aria-hidden="true"><use href="#' + sym + '"/></svg>';
             }).join('') + '</span>') +
@@ -155,17 +196,17 @@
     return li;
   });
 
-  function texts() {
+  texts = function () {
     var p = month.split('-');
     var first = new Date(+p[0], +p[1] - 1, 1);
     title.textContent = I.t('up2.title') + ' ' + I.fmtDate(first, { month: 'long', year: 'numeric' });
-    // the round artwork is made by hand for one month; for any other month
-    // show the title as text until a new artwork is added to games.js
-    var hasArt = month === data.month && data.hero;
+    // the round artwork is made by hand; a month without one shows the title
+    // as text until an artwork is added to games.js
+    var hasArt = !!heroes[month];
     hero.hidden = !hasArt;
-    title.classList.toggle('visually-hidden', !!hasArt);
+    title.classList.toggle('visually-hidden', hasArt);
     title.classList.toggle('up2-title', !hasArt);
-    if (hasArt) { hero.src = data.hero; hero.alt = title.textContent; }
+    if (hasArt) { hero.src = heroes[month]; hero.alt = title.textContent; }
     cards.forEach(function (li) {
       var g = li._g;
       var d = parse(g.date);
@@ -174,7 +215,7 @@
         ? I.fmtDate(d, { month: 'long' })
         : I.fmtDate(d, { month: 'short' }).replace('.', '').toUpperCase();
       var ar = li.querySelector('.g2-ar');
-      if (ar) ar.title = I.t(g.arabic ? 'up2.arabic.yes' : 'up2.arabic.no');
+      if (ar) ar.title = I.t(arabicKey(g));
       var gpEl = li.querySelector('.g2-gp');
       if (gpEl) gpEl.title = I.t('up2.gamepass');
       var hot = li.querySelector('.g2-hot');
@@ -182,10 +223,10 @@
       var card = li.querySelector('.g2-card');
       card.setAttribute('aria-label', g.title + ', ' + I.fmtDate(d, { day: 'numeric', month: 'long' }) + ', ' +
         (g.platforms || []).map(function (p) { return (PLATFORM[p] || [0, p])[1]; }).join(', ') +
-        (g.event ? '' : ', ' + I.t(g.arabic ? 'up2.arabic.yes' : 'up2.arabic.no')) +
+        (g.event ? '' : ', ' + I.t(arabicKey(g))) +
         (g.gamePass ? ', ' + I.t('up2.gamepass') : ''));
     });
-  }
+  };
 
   /* ---------- gentle tilt under the mouse, like the other pages ---------- */
 
@@ -208,6 +249,7 @@
   }
 
   texts();
-  I.onChange(texts);
   }
+
+  I.onChange(function () { texts(); drawTabs(); });
 })();
