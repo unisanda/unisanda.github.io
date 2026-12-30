@@ -49,10 +49,10 @@
     document.getElementById('awardPill').hidden = false;
   })();
 
-  /* ---------- the look: smooth (default), pixel, manga or night ---------- */
+  /* ---------- the look: smooth (default), pixel, manga, night or neon -------- */
 
-  // each has its own stylesheet (pixel.css, manga.css, night.css); smooth has none
-  var LOOKS = ['soft', 'pixel', 'manga', 'night'];
+  // each has its own stylesheet (pixel.css, manga.css, night.css, neon.css); smooth has none
+  var LOOKS = ['soft', 'pixel', 'manga', 'night', 'neon'];
   function look() { return LOOKS.indexOf(html.dataset.look) > 0 ? html.dataset.look : 'soft'; }
   function syncLook() {
     var now = look();

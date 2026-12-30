@@ -79,6 +79,7 @@
           '<button type="button" data-look-set="pixel" data-i18n="look.pixel"></button>' +
           '<button type="button" data-look-set="manga" data-i18n="look.manga"></button>' +
           '<button type="button" data-look-set="night" data-i18n="look.night"></button>' +
+          '<button type="button" data-look-set="neon" data-i18n="look.neon"></button>' +
         '</div>' +
       '</div>' +
     '</nav>' +
