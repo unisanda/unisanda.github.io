@@ -109,7 +109,7 @@
 
   // these looks remember their own side of the sun/moon button; the browser
   // bar takes the colour of the page: [first side, other side]
-  var OWN = { manga: ['#f6f3ec', '#0f0f10'], night: ['#000000', '#000000'] };
+  var OWN = { manga: ['#f6f3ec', '#0f0f10'], night: ['#000000', '#000000'], neon: ['#0a0714', '#050c0b'] };
   function own() { return OWN[root.dataset.look]; }
   function themeKey() { return own() ? 'uni-theme-' + root.dataset.look : 'uni-theme'; }
 

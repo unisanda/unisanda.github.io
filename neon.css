@@ -1,0 +1,229 @@
+/* ==========================================================
+   The neon look: an arcade at night. Glowing tubes in two colours around
+   dark glass, titles like neon signs, and a floor grid running to the
+   horizon.
+
+   On only while <html> says data-look="neon" (picked in the menu,
+   site.js). The sun/moon button switches the two colours: pink and cyan,
+   or green and violet. ":not(#_)" makes these rules win over the pages'
+   own styles.
+   ========================================================== */
+
+:root[data-look="neon"]:not(#_) {
+  --bg: #0a0714;
+  --bg-deep: #05030b;
+  --ink: #f4ecff;
+  --ink-soft: rgba(226, 210, 255, .72);
+  --a: #ff2d78;                    /* the two tubes */
+  --b: #00e5ff;
+  --a-fill: #d91a60;               /* the first one as a button, dark enough for white text */
+  --a-text: #ff7fae;               /* …and as small text */
+  --wave: rgba(255, 45, 120, .17);
+  --wave-hi: rgba(0, 229, 255, .26);
+  --vignette: transparent;
+  --glass: #130b22;
+  --glass-line: color-mix(in srgb, var(--a) 60%, transparent);
+  --glow: 255, 45, 120;
+  --card: #120a20;
+  --card-2: #20133a;
+  --card-soft: rgba(226, 210, 255, .72);
+  --tile-bg: linear-gradient(160deg, #1a0f30 0%, #0d0719 100%);
+  --tile-line: rgba(0, 229, 255, .11);
+  --tile-line-hi: rgba(255, 45, 120, .26);
+  --frame: var(--a);
+  --well: #120a20;
+
+  &[data-theme="paper"] {
+    --bg: #050c0b;
+    --bg-deep: #020605;
+    --ink: #ecfff4;
+    --ink-soft: rgba(205, 245, 222, .72);
+    --a: #39ff88;
+    --b: #b45cff;
+    --a-fill: #0c7a3c;
+    --a-text: #6dffa6;
+    --wave: rgba(57, 255, 136, .12);
+    --wave-hi: rgba(180, 92, 255, .32);
+    --glass: #08150f;
+    --glow: 57, 255, 136;
+    --card: #08140f;
+    --card-2: #11281c;
+    --card-soft: rgba(205, 245, 222, .72);
+    --tile-bg: linear-gradient(160deg, #0d2018 0%, #060e0b 100%);
+    --tile-line: rgba(180, 92, 255, .15);
+    --tile-line-hi: rgba(57, 255, 136, .22);
+    --well: #08140f;
+  }
+
+  /* ---------- the floor: a grid to the horizon ---------- */
+
+  .vignette { background: radial-gradient(70% 34% at 50% 100%, color-mix(in srgb, var(--a) 20%, transparent), transparent); overflow: hidden; }
+  .vignette::after {
+    content: "";
+    position: absolute;
+    left: -60%;
+    right: -60%;
+    bottom: 0;
+    height: 70vh;
+    background:
+      repeating-linear-gradient(90deg, var(--b) 0 2px, transparent 2px 72px),
+      repeating-linear-gradient(0deg, var(--a) 0 3px, transparent 3px 72px);
+    transform: perspective(420px) rotateX(66deg);
+    transform-origin: 50% 100%;
+    -webkit-mask-image: linear-gradient(to top, #000, transparent 88%);
+    mask-image: linear-gradient(to top, #000, transparent 88%);
+    opacity: .34;
+  }
+
+  /* titles are signs: they flicker on once */
+  :is(.vt-title, .mg-title, .rv-h1, .free-title, .acc-title, .apps-title, .games-title, .up2-title) {
+    color: #fff;
+    text-shadow: 0 0 6px color-mix(in srgb, var(--a) 80%, #fff), 0 0 20px var(--a), 0 0 46px var(--a);
+    animation: sign-on 1s linear;
+  }
+
+  /* ---------- the bar ---------- */
+
+  .nav-shade { background: linear-gradient(to bottom, var(--bg) 60%, transparent); }
+  .nav-progress { background: var(--b); box-shadow: 0 0 10px var(--b); }
+  .page-sq, .theme-toggle, .search-toggle, .lang-switch { box-shadow: 0 0 12px -5px var(--a); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .page-sq[aria-current] { border: 2px solid var(--b); background: color-mix(in srgb, var(--b) 18%, var(--card)); color: #fff; box-shadow: 0 0 16px -2px var(--b); }
+  .pages-more { background: var(--a-fill); color: #fff; }
+  .pages-more::after { border-color: var(--a); }
+  @media (hover: hover) {
+    a.page-sq:hover, .pages-more:hover { background: var(--card-2); color: #fff; border-color: var(--b); box-shadow: 0 0 16px -2px var(--b); }
+  }
+  .lang-thumb { background: var(--a-fill); box-shadow: 0 0 12px -2px var(--a); }
+  .lang-switch button[aria-pressed="true"] { color: #fff; }
+  .award-pill { background: #191204; color: #ffd84d; box-shadow: inset 0 0 0 1.5px #ffd84d, 0 0 16px -3px #ffd84d; animation: none; }
+  .award-pill::after { opacity: .35; }
+  .award-cup { fill: #ffd84d; }
+  .pages-list { border: 0; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--n, var(--a)), inset 0 0 14px -6px var(--n, var(--a)), 0 0 18px -5px var(--n, var(--a)), 0 30px 60px #000; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .pl-icon { background: var(--card-2); color: var(--b); }
+  .pl-pill { background: var(--card-2); color: var(--a-text); }
+  .pl-item[aria-current] { box-shadow: inset 0 0 0 1.5px var(--b); }
+  a.pl-item:hover { background: var(--card-2); }
+  .search-panel { background: rgba(4, 2, 10, .72); }
+  .search-field { --n: var(--b); border: 0; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--n, var(--a)), inset 0 0 14px -6px var(--n, var(--a)), 0 0 18px -5px var(--n, var(--a)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .search-item a { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .search-item.is-picked a, .search-item a:hover { background: var(--card-2); }
+
+  /* ---------- cards: glass inside a tube, in turns ---------- */
+
+  /* --n is the tube's colour. It is set on the card, so the shadow is
+     written out in full here instead of being kept in a variable above. */
+
+  .tile, .vt-cat, .mg-card-in, .rv-item a, .meet-card, .rv-body, .rv-score, .deal, .acct, .ig, .tt, .app-card, .ab-card, .ab-strip, .g2-card, .card-inner {
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px var(--n, var(--a)), inset 0 0 14px -6px var(--n, var(--a)), 0 0 18px -5px var(--n, var(--a));
+  }
+  .vt-cat, .mg-card-in, .rv-item a, .meet-card, .rv-body, .deal, .acct, .ig, .tt, .ab-card, .ab-strip { background: var(--card); }
+  .ab-card, .ab-strip { border: 0; }
+  .grid .tile:nth-child(even), .vt-cat:nth-child(even), .mg-card:nth-child(even), .rv-item:nth-child(even), .deal:nth-child(even), .acc-grid > :nth-child(even),
+  .meet-card, .rv-score, .ab-strip, .ab-goal { --n: var(--b); }
+  .tile:is(:hover, :focus-visible), .meet-card:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 2px var(--n, var(--a)), inset 0 0 22px -6px var(--n, var(--a)), 0 0 34px -4px var(--n, var(--a)); }
+
+  .tile::before { opacity: .16; }
+  .tile::after { opacity: 0; }
+  .tile .tile-label { color: #fff; text-shadow: 0 0 14px color-mix(in srgb, var(--n, var(--a)) 75%, transparent); }
+  .tile .tile-sub { color: var(--card-soft); }
+  .tile .tile-arrow { color: var(--n, var(--a)); opacity: .9; }
+  .tile .tile-icon { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--n, var(--a)) 70%, transparent)); }
+  .tile--x, .tile--tiktok { --icon: #fff; }
+  .tile--discord { --icon: #8b95ff; }
+  .tile--twitch { --icon: #b583ff; }
+  .tile--games { --icon: var(--a-text); }
+  .tile .tile-mark { opacity: .07; }
+  .tile--wishlist { --wl: var(--card); }
+  .mgw-btn, .wl-btn, .vt-submit, .mg-review, .nf a, .acct-follow, .ig-follow, .tt-follow {
+    background: var(--a-fill);
+    color: #fff;
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--a) 70%, #fff), 0 0 18px -4px var(--a);
+  }
+  .wl-btn svg, .mg-review svg { fill: currentColor; }
+  .mg-review .mg-review-go { color: inherit; }
+  :is(.vt-submit, .mg-review, .acct-follow, .ig-follow, .tt-follow):hover:not(:disabled), .tile--games:hover .mgw-btn, a.mg-card-in:hover .mg-review { background: color-mix(in srgb, var(--a-fill) 82%, #fff); }
+  .meet-hi { background: var(--b); color: #06121a; box-shadow: 0 0 16px -2px var(--b); }
+
+  .vt-jump-btn, .vt-due, .vt-banner, .mg-profile, .rv-back, .rv-btn, .rv-facts li, .live-more, .shelf-btn, .shelf-badge, .sec-badge, .mg-sec-icon,
+  .search, .chip, .acc-tabs, .nav-btn, .platform, .up2-month, .look button { box-shadow: 0 0 12px -5px var(--a); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .chip.is-active, .chip.is-active:first-child, .up2-month[aria-pressed="true"], .look button[aria-pressed="true"] { border-color: var(--b); background: color-mix(in srgb, var(--b) 22%, var(--card)); color: #fff; box-shadow: inset 0 0 0 1px var(--b), 0 0 16px -3px var(--b); }
+  .chip.is-active .chip-dot { background: currentColor; }
+  .acc-tab-thumb { background: var(--a-fill); box-shadow: 0 0 16px -2px var(--a); }
+  .acc-tab[aria-selected="true"] { color: #fff; }
+
+  /* vote */
+  .vt-trophy { fill: #ffd84d; filter: drop-shadow(0 0 14px rgba(255, 216, 77, .7)); }
+  .vt-bar span { background: linear-gradient(90deg, var(--a), var(--b)); box-shadow: 0 0 12px var(--a); }
+  .vt-sec-part { background: #ffd84d; color: #1b1300; }
+  .vt-num { background: var(--a-fill); color: #fff; }
+  .vt-jump-btn b, .vt-sec-count { background: var(--card-2); color: var(--ink); }
+  .vt-opt { --line: color-mix(in srgb, var(--n, var(--a)) 34%, transparent); --fill: rgba(255, 255, 255, .03); }
+  .vt-opt:has(input[type="radio"]:checked) { background: color-mix(in srgb, var(--b) 20%, var(--card)); color: #fff; box-shadow: inset 0 0 0 2px var(--b), 0 0 18px -4px var(--b); }
+  .vt-text { background: var(--card-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--glass-line); }
+  .vt-opt:has(input[type="radio"]:checked) .vt-text { background: var(--bg-deep); }
+  .vt-text::placeholder { color: var(--card-soft); }
+  .vt-err { color: #ffab9f; }
+
+  /* games, reviews */
+  .mg-rating, .rv-scoreball { background: rgba(5, 3, 11, .86); color: #fff; box-shadow: inset 0 0 0 1.5px #ffd84d; }
+  .mg-date { background: rgba(61, 220, 132, .16); color: #7ff0b2; }
+  .mg-dlc, .g2-dlc { background: var(--card-2); color: #fff; }
+  .rv-type, .rv-type.is-full { background: #ffd84d; color: #1b1300; }
+  .rv-label { background: var(--b); color: #06121a; }
+  .rv-text p { color: var(--ink); }
+  .rv-note { color: var(--card-soft); }
+  .rv-score::before { background: var(--card-2); }
+  .g2:nth-child(even) .g2-card { --frame: var(--b); --n: var(--b); }
+  .g2-card { box-shadow: 0 0 20px -5px var(--n, var(--a)); }
+  .g2-poster { border-color: var(--frame); }
+  .g2-players { background: var(--bg-deep); }
+  .g2-plat { fill: var(--ink); }
+
+  /* free games: no blur on the moving shelves */
+  .fcard-inner { box-shadow: 0 0 0 1.5px var(--a); }
+  .fcard:nth-child(even) .fcard-inner { box-shadow: 0 0 0 1.5px var(--b); }
+  .deal-timer { background: var(--card-2); }
+  .deal-old, .deal-end { color: var(--card-soft); }
+  .live-badge { background: var(--a-fill); box-shadow: 0 0 18px -2px var(--a); }
+
+  /* accounts */
+  .acct-avatar { background: var(--n, var(--a)); padding: 3px; box-shadow: 0 0 18px -2px var(--n, var(--a)); }
+  .tt-avatar { box-shadow: 0 0 0 2.5px var(--n, var(--a)), 0 0 18px var(--n, var(--a)); }
+  .tt-glow { opacity: .3; }
+  .acct-handle, .acct-meta, .ig-handle, .ig-category, .ig-stats span, .tt-handle, .tt-stats span { color: var(--card-soft); }
+  .acct-bio { color: var(--ink); }
+  .acct-bio a, .acct-meta a, .ig-bio a, .ig-link, .tt-bio a, .tt-link { color: var(--a-text); }
+
+  /* apps keep their group's own colour as the tube */
+  .app-card { --n: var(--c); background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--c) 20%, transparent), transparent 60%), var(--card); }
+  .app-mono { box-shadow: 0 0 16px -2px var(--c); }
+  .app-domain { color: var(--card-soft); }
+  .more-card { background: color-mix(in srgb, var(--c) 7%, var(--card)); box-shadow: 0 0 18px -6px var(--c); }
+
+  /* About me */
+  .about { --grid: color-mix(in srgb, var(--b) 13%, transparent); background: repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 56px), repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 56px), radial-gradient(120% 80% at 50% 0%, var(--card-2), var(--bg-deep) 75%); }
+  .about-wires path { stroke: var(--b); }
+  .ab-card :is(p, h2, h3, b, .ab-title, .ab-role, .ab-intro) { color: var(--ink); }
+  .ab-card :is(.ab-name, .ab-title) { -webkit-text-fill-color: #fff; background: none; filter: none; text-shadow: 0 0 18px var(--a); }
+  .ab-strip-field { background: var(--card-2); color: var(--ink); box-shadow: none; }
+  .ab-strip-field :is(b, span) { color: inherit; }
+  .ab-pf a, .ab-chips li { border-color: var(--glass-line); background: var(--card-2); color: var(--ink); box-shadow: none; }
+  .ab-close { background: var(--a-fill); color: #fff; box-shadow: 0 0 18px var(--a); }
+
+  .uni-loader { --bolt: var(--b); }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(.vt-title, .mg-title, .rv-h1, .free-title, .acc-title, .apps-title, .games-title, .up2-title) { animation: none; }
+  }
+}
+
+/* a gentle start: three small dips, never a strobe */
+@keyframes sign-on {
+  0% { opacity: .35; }
+  18% { opacity: .9; }
+  30% { opacity: .55; }
+  52% { opacity: 1; }
+  62% { opacity: .75; }
+  80%, 100% { opacity: 1; }
+}
