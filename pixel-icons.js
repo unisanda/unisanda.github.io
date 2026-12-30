@@ -434,10 +434,16 @@
 
   var names = Object.keys(ART);
   window.UniIcons = {
-    // every icon as <symbol id="px-NAME">, in the look 'pixel' or 'soft'
+    // every icon as <symbol id="px-NAME">, in the look 'soft', 'pixel' or
+    // 'manga' (the smooth ones in plain ink: no gradients, and YouTube's
+    // triangle in the colour of the panel)
     sprite: function (look) {
       if (look === 'pixel') return names.map(build).join('');
-      return GRADS + names.map(function (n) { return '<symbol id="px-' + n + '" viewBox="0 0 24 24">' + SMOOTH[n] + '</symbol>'; }).join('');
+      return GRADS + names.map(function (n) {
+        var art = SMOOTH[n];
+        if (look === 'manga') art = art.replace(/ fill="url\([^)]*\)"/, '').replace(/ fill="#fff"/, ' style="fill:var(--panel)"');
+        return '<symbol id="px-' + n + '" viewBox="0 0 24 24">' + art + '</symbol>';
+      }).join('');
     }
   };
 })();

@@ -24,7 +24,7 @@
   }
   readColors();
   var themeWatch = new MutationObserver(function () { readColors(); kick(); });
-  themeWatch.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  themeWatch.observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-look'] });
   page.onLeave(function () { themeWatch.disconnect(); });
 
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -120,7 +120,7 @@
       st.dirty = false;
       busy = true;
     });
-    if (busy && !page.left && !reduceMotion.matches && !document.hidden) raf = requestAnimationFrame(frame);
+    if (busy && !page.left && root.dataset.look !== 'manga' && !reduceMotion.matches && !document.hidden) raf = requestAnimationFrame(frame);
   }
   function kick() {
     if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
