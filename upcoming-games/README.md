@@ -6,7 +6,7 @@ The monthly releases page, styled after Unisanda's monthly posts, opened from "U
 - Below: one framed poster per game in date order (1st → end of month, same-day games by name). The date sits above each card, platform icons below (PlayStation, Xbox, PC, Switch, Mac/iOS, Android, and YouTube for award shows). Badges on the poster: Arabic support (green ع = supported, yellow = partial, red = not), players (one person = single player, two people = co-op, a group of three = multiplayer), a fire on the most anticipated games, and a DLC or text tag such as "1.0". Award shows (`event: true`) have no Arabic or player badges. Cards tilt slightly under the mouse; nothing scrolls on its own.
 - English/Arabic and the background switch work as on the other pages.
 
-To add a month, add its games to the `games` list in `games.js`, its artwork to `heroes`, and posters to `posters/` (2:3 works best). `month` is the month the page opens on; buttons under the artwork switch between months, and a month that is over disappears by itself.
+To add a month, add its games to the `games` list in `games.js`, its artwork to `heroes`, and posters to `posters/` (2:3 works best). `month` is the month the page opens on; buttons under the artwork switch between months, and a month that is over moves to "Past months" by itself, so keep its games and artwork. The Steam games of a finished month are saved in `past/YYYY-MM.json` by the hourly script and loaded only when a visitor opens that month.
 
 January 2027: games, dates, platforms and badges follow Unisanda's January posts, plus a few much-wishlisted games marked "added" in `games.js`. Among Shadows, Until Dawn 2, Metroid Ravenous and Wandering Sword are cut from the posts; the other posters are Steam library art.
 

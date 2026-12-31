@@ -1,0 +1,46 @@
+/* Indie spotlight (/indie/). The cards also carry .rv-body and .acct-follow,
+   so the pixel, manga, night and neon looks style them like the others. */
+.in-page { overflow-x: hidden; }
+.in-main { position: relative; z-index: 1; width: min(1180px, 100%); min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: var(--top) clamp(16px, 3.1vw, 42px) 34px; }
+.rv-head { margin-bottom: clamp(24px, 4vh, 40px); text-align: center; }
+.rv-kicker { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.rv-h1 { margin: 4px 0 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.05; text-transform: uppercase; }
+html[lang="ar"] .rv-h1 { line-height: 1.35; }
+
+.in-list { display: grid; grid-template-columns: minmax(0, 540px); justify-content: center; gap: clamp(16px, 2vw, 24px); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 1000px) {
+  .in-list { grid-template-columns: repeat(2, minmax(0, 540px)); }
+  .in-item:only-child { grid-column: 1 / -1; justify-self: center; width: min(540px, 100%); }
+}
+.in-list[hidden], .in-empty[hidden] { display: none; }
+.in-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(112px, 34%, 176px) minmax(0, 1fr);
+  gap: clamp(14px, 1.8vw, 22px);
+  align-items: start;
+  height: 100%;
+  padding: clamp(12px, 1.4vw, 18px);
+  border-radius: 26px;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(120, 30, 50, .35), transparent 60%), linear-gradient(160deg, #241015, #150a0d);
+  color: #fff;
+  box-shadow: 0 20px 40px -24px rgba(10, 2, 4, .9), inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.in-poster { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 14px; background: rgba(127, 127, 127, .25); }
+.in-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; height: 100%; }
+.in-name { margin: 4px 0 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(21px, 2vw, 28px); line-height: 1.1; text-transform: uppercase; overflow-wrap: anywhere; }
+.in-dev { margin: 6px 0 0; font-size: 14px; font-weight: 700; opacity: .78; }
+.in-platforms { display: flex; gap: 10px; margin: 12px 0 0; }
+.in-platforms svg { width: 20px; height: 20px; fill: currentColor; }
+.in-note { margin: 12px 0 16px; font-size: 15.5px; line-height: 1.6; }
+html[lang="ar"] .in-note { font-size: 16.5px; line-height: 1.75; }
+.in-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding: 12px 18px 11px; border-radius: 999px; background: #fff; color: #1d0d12; font-size: 14.5px; font-weight: 800; line-height: 1.2; text-decoration: none; }
+.in-link svg { width: 14px; height: 14px; }
+html[dir="rtl"] .in-link svg { scale: -1 1; }
+.in-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* no games yet */
+.in-empty { display: grid; justify-items: center; gap: 10px; width: min(560px, 100%); margin: 0 auto; padding: clamp(36px, 7vh, 64px) 24px; border: 2px dashed var(--glass-line); border-radius: 26px; background: var(--glass); text-align: center; }
+.in-empty svg { width: 72px; height: 72px; fill: currentColor; }
+.in-empty h2 { margin: 6px 0 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 3vw, 34px); line-height: 1.25; text-transform: uppercase; }
+.in-empty p { margin: 0; font-weight: 600; color: var(--ink-soft); }

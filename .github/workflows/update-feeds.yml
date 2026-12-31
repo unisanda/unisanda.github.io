@@ -37,7 +37,7 @@ jobs:
       - name: Commit changes
         id: commit
         run: |
-          git add upcoming-games/steam.json free-games/live.json accounts/profiles.json accounts/tiktok.json accounts/avatars upcoming-games-2/steam.json
+          git add upcoming-games/steam.json upcoming-games/past free-games/live.json accounts/profiles.json accounts/tiktok.json accounts/avatars upcoming-games-2/steam.json
           if git diff --cached --quiet; then
             echo "No changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"

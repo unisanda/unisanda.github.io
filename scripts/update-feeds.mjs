@@ -38,7 +38,7 @@
   A file is only rewritten when its content actually changes, so the scheduled
   run does not create a commit every time.
 */
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 
 const ROOT = new URL('../', import.meta.url);
 const STEAM_FILE = new URL('upcoming-games-2/steam.json', ROOT);
@@ -46,6 +46,7 @@ const FREE_FILE = new URL('free-games/live.json', ROOT);
 const ACCOUNTS_FILE = new URL('accounts/accounts.json', ROOT);
 const PROFILES_FILE = new URL('accounts/profiles.json', ROOT);
 const UP2_FILE = new URL('upcoming-games/steam.json', ROOT);
+const PAST_DIR = new URL('upcoming-games/past/', ROOT);
 const TIKTOK_FILE = new URL('accounts/tiktok.json', ROOT);
 const AVATAR_DIR = new URL('accounts/avatars/', ROOT);
 
@@ -439,13 +440,13 @@ async function gamePassCatalog() {
 }
 
 // titles of the hand-picked games in upcoming-games/games.js
-async function handPickedTitles() {
+async function handPickedTitles(month) {   // of this month and later: a saved month keeps its own
   try {
     const { runInNewContext } = await import('node:vm');
     const src = await readFile(new URL('upcoming-games/games.js', ROOT), 'utf8');
     const sandbox = { window: {} };
     runInNewContext(src, sandbox, { timeout: 1000 });
-    return (sandbox.window.UPCOMING2?.games || []).map((g) => g.title);
+    return (sandbox.window.UPCOMING2?.games || []).filter((g) => g.date.slice(0, 7) >= month).map((g) => g.title);
   } catch (err) {
     console.log(`::warning title=Hand-picked games::${err.message}`);
     return [];
@@ -467,8 +468,26 @@ const STEAM_SINGLE = 2;
 const STEAM_MULTI = new Set([1, 36, 49, 47, 27]);   // multi-player, online/LAN PvP
 const STEAM_COOP = new Set([9, 38, 48, 39, 24]);    // co-op, online/LAN co-op, shared screen
 
+// When a new month starts, the Steam games of the one that just ended are kept
+// in upcoming-games/past/YYYY-MM.json for "Past months" on the page. A saved
+// month is never written again. Returns every saved month.
+async function savePastMonth(month) {
+  const old = await readJson(UP2_FILE);
+  await mkdir(PAST_DIR, { recursive: true });
+  if (old?.month && old.month < month && old.games?.length) {
+    const file = new URL(old.month + '.json', PAST_DIR);
+    if (!(await readJson(file))) {
+      const { source, updated, games, gamePassTitles } = old;
+      await writeFile(file, JSON.stringify({ source, month: old.month, updated, games, gamePassTitles }, null, 2) + '\n');
+      console.log(`saved:     ${file.pathname}`);
+    }
+  }
+  return (await readdir(PAST_DIR)).filter((f) => /^\d{4}-\d\d\.json$/.test(f)).map((f) => f.slice(0, 7)).sort();
+}
+
 async function updateUpcoming2() {
   const month = monthKey(new Date());
+  const past = await savePastMonth(month);
   const gamePassIds = await gamePassCatalog();
   console.log(`fetched:   Game Pass catalog (${gamePassIds.size} products)`);
   const released = await pickSteam(SORT_TOP_SELLERS, { released_only: true }, month, 4, 6);
@@ -517,13 +536,13 @@ async function updateUpcoming2() {
   // Game Pass check for the hand-picked games too
   const gamePassTitles = [];
   if (gamePassIds.size) {
-    for (const t of await handPickedTitles()) {
+    for (const t of await handPickedTitles(month)) {
       const ms = await safe((x) => onMicrosoft(x, gamePassIds), t);
       if (ms?.gamePass) gamePassTitles.push(t);
     }
   }
-  const data = { source: 'Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog', month, updated: new Date().toISOString(), games, gamePassTitles };
-  await writeIfChanged(UP2_FILE, data, (d) => [d.month, d.games, d.gamePassTitles]);
+  const data = { source: 'Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog', month, updated: new Date().toISOString(), games, gamePassTitles, past };
+  await writeIfChanged(UP2_FILE, data, (d) => [d.month, d.games, d.gamePassTitles, d.past]);
 }
 
 /* ------------------------------------------------------------------ */
