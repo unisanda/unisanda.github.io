@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="maroon" data-look="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unisanda</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5a2530">
+<link rel="icon" type="image/png" href="../favicon.png.png">
+<link rel="preload" href="../assets/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css?v=20261231a">
+<link rel="stylesheet" href="../pixel.css?v=20261231a">
+<link rel="stylesheet" href="../manga.css?v=20261231a">
+<link rel="stylesheet" href="../night.css?v=20261231a">
+<link rel="stylesheet" href="../neon.css?v=20261231a">
+<link rel="stylesheet" data-page href="lock.css?v=20261231a">
+<script>
+  // Apply the saved background colour and language before first paint.
+  try {
+    var look = localStorage.getItem('uni-look');
+    if (/^(pixel|manga|night|neon)$/.test(look)) document.documentElement.dataset.look = look;
+    var t = localStorage.getItem(/^(manga|night|neon)$/.test(look) ? 'uni-theme-' + look : 'uni-theme');
+    if (t === 'paper' || t === 'maroon') document.documentElement.dataset.theme = t;
+    if (localStorage.getItem('uni-lang') === 'ar') {
+      document.documentElement.lang = 'ar';
+      document.documentElement.dir = 'rtl';
+    }
+  } catch (e) {}
+</script>
+</head>
+<body class="lk-page">
+<script data-shared src="../pixel-icons.js?v=20261231a"></script>
+<script data-shared src="../nav.js?v=20261231a"></script>
+
+<!-- everything in #view is swapped when moving to another page (site.js) -->
+<div id="view">
+<main class="lk">
+  <section class="lk-gate" id="lockGate">
+    <svg class="lk-icon" viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h1V0h4v1h1v1h1v4h1v1h1v6h-1v1H1v-1H0V7h1V6h1V2h1zM4 2v4h4V2zM5 8h2v2H5zM5.5 10h1v2h-1z"/></svg>
+    <h1 class="lk-title" data-i18n="lk.title">Coming soon</h1>
+    <p class="lk-text" data-i18n="lk.text">This page is private for now.</p>
+    <form class="lk-form" id="lockForm">
+      <input id="lockInput" type="password" autocomplete="current-password" dir="ltr" data-i18n-attr="placeholder:lk.password;aria-label:lk.password" placeholder="Password" aria-label="Password" required>
+      <label class="lk-keep"><input id="lockKeep" type="checkbox"><span data-i18n="lk.keep">Remember me on this device</span></label>
+      <button class="lk-go" id="lockGo" type="submit" data-i18n="lk.open">Open</button>
+      <p class="lk-note" id="lockNote" role="status" hidden></p>
+    </form>
+  </section>
+  <div class="lk-room" id="lockRoom" hidden></div>
+</main>
+</div>
+
+<!-- data-shared: the same on every page, stays while moving between pages -->
+<script data-shared src="../i18n.js?v=20261231a"></script>
+<script data-shared src="../app.js?v=20261231a"></script>
+<script data-shared src="../loader.js?v=20261231a"></script>
+<script data-shared src="../vote/polls.js?v=20261231a"></script>
+<script data-shared src="../site.js?v=20261231a"></script>
+<script src="lock.js?v=20261231a"></script>
+<!-- Cloudflare Web Analytics (data-shared: loads once, also counts moves between pages) -->
+<script data-shared type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f732eb92e00b4c6bb7de75e04c071771"}'></script>
+</body>
+</html>
