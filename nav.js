@@ -1,6 +1,6 @@
 /*
   The bar at the top of every page: logo, awards badge, search, theme
-  button and the row of page squares with its list.
+  button, and the menu of pages with its list.
 
   Loaded right after <body>, so the bar is there before the page is drawn.
   To add a page to the menu, add one line to PAGES below, its name to
@@ -11,15 +11,17 @@
 (function () {
   'use strict';
 
+  // key: the full name; short: the name in the menu; dock: the one-word name
+  // under the icon on phones (only the pages in the phone's bar have one)
   var PAGES = [
-    { href: '',                key: 'nav.home',     icon: 'home' },
-    { href: 'upcoming-games/', key: 'nav.upcoming', icon: 'calendar', pill: true },
-    { href: 'free-games/',     key: 'nav.free',     icon: 'gift',     pill: true },
-    { href: 'useful-apps/',    key: 'nav.apps',     icon: 'apps',     pill: true },
-    { href: 'accounts/',       key: 'nav.accounts', icon: 'users',    pill: true },
-    { href: 'my-games/',       key: 'nav.mygames',  icon: 'gamepad',  pill: true },
-    { href: 'my-reviews/',     key: 'nav.reviews',  icon: 'star',     pill: true },
-    { href: 'vote/',           key: 'nav.vote',     icon: 'trophy',   pill: true }
+    { href: '',                key: 'nav.home',     short: 'nav.home',       icon: 'home',     dock: 'nav.home' },
+    { href: 'upcoming-games/', key: 'nav.upcoming', short: 'nav.s.upcoming', icon: 'calendar', dock: 'nav.d.upcoming', pill: true },
+    { href: 'free-games/',     key: 'nav.free',     short: 'nav.free',       icon: 'gift',     dock: 'nav.d.free',     pill: true },
+    { href: 'useful-apps/',    key: 'nav.apps',     short: 'nav.apps',       icon: 'apps',     pill: true },
+    { href: 'accounts/',       key: 'nav.accounts', short: 'nav.s.accounts', icon: 'users',    pill: true },
+    { href: 'my-games/',       key: 'nav.mygames',  short: 'nav.mygames',    icon: 'gamepad',  pill: true },
+    { href: 'my-reviews/',     key: 'nav.reviews',  short: 'nav.reviews',    icon: 'star',     pill: true },
+    { href: 'vote/',           key: 'nav.vote',     short: 'nav.vote',       icon: 'trophy',   dock: 'nav.d.vote',     pill: true }
   ];
 
   var me = document.currentScript;
@@ -54,13 +56,25 @@
       '</span>' +
     '</a>' +
 
-    '<nav class="pages" id="pagesNav" data-i18n-attr="aria-label:explore">' +
-      '<ul class="pages-row">' +
-        PAGES.map(function (p, k) {
-          return '<li><a class="page-sq" href="' + root + p.href + '" data-nav data-i18n-attr="aria-label:' + p.key + ';title:' + p.key + '" style="--k:' + k + '">' + icon(p.icon) + '</a></li>';
-        }).join('') +
-        '<li><button class="page-sq pages-more" id="pagesMore" type="button" aria-expanded="false" aria-controls="pagesList" data-i18n-attr="aria-label:pages.more;title:pages.more">' + icon('chev-down') + '</button></li>' +
-      '</ul>' +
+    // Computers: a bar down the side that widens to show the names.
+    // Phones and tablets: a bar at the bottom with the main pages and "More".
+    '<nav class="menu" id="pagesNav" data-i18n-attr="aria-label:explore">' +
+      '<div class="mn-bar">' +
+        '<span class="mn-word" aria-hidden="true">Unisanda</span>' +
+        '<ul class="mn-row">' +
+          PAGES.map(function (p) {
+            return '<li' + (p.dock ? ' class="mn-main"' : '') + '><a class="mi" href="' + root + p.href + '" data-nav data-i18n-attr="aria-label:' + p.key + '">' + icon(p.icon) +
+              '<span class="mi-name" data-i18n="' + p.short + '"></span>' +
+              (p.dock ? '<span class="mi-dock" data-i18n="' + p.dock + '"></span>' : '') + '</a></li>';
+          }).join('') +
+          // the same button: "More" on phones, "Look" on computers, where every page is already in the bar
+          '<li class="mn-main mn-more"><button class="mi" id="pagesMore" type="button" aria-expanded="false" aria-controls="pagesList">' +
+            icon('look', 'on-side') + icon('more', 'on-dock') +
+            '<span class="mi-name" data-i18n="look.label"></span><span class="mi-dock" data-i18n="pages.more"></span>' +
+          '</button></li>' +
+        '</ul>' +
+        '<span class="mn-edge" aria-hidden="true"></span>' +
+      '</div>' +
       '<div class="pages-list" id="pagesList" hidden>' +
         '<p class="pl-title" data-i18n="explore"></p>' +
         '<ul>' +

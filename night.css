@@ -59,18 +59,19 @@
   .nav-shade { background: linear-gradient(to bottom, #000 62%, transparent); }
   .nav-progress { background: var(--accent); }
 
+  --mn-bg: var(--card);
+  --mn-dock: var(--card);
+  --mn-ink: var(--ink);
+  --mn-item: var(--card-2);
+  --mn-on: var(--accent);
+  --mn-on-ink: var(--accent-ink);
+  --mn-shadow: inset 0 0 0 1px var(--card-line);
+
   /* ---------- the bar ---------- */
 
   .logo-glow, .bolt { animation: none; }
   .logo-glow { opacity: .28; }
-  .page-sq, .theme-toggle, .search-toggle, .lang-switch { box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .page-sq[aria-current] { border-color: transparent; background: var(--accent); color: var(--accent-ink); }
-  .pages-more { border-color: var(--glass-line); background: var(--card-2); color: var(--ink); }
-  .pages-more::after { display: none; }
-  @media (hover: hover) {
-    a.page-sq:hover, .pages-more:hover { background: var(--card-2); color: var(--ink); border-color: var(--accent-text); }
-    a.page-sq[aria-current]:hover { background: var(--accent); color: var(--accent-ink); }
-  }
+  .theme-toggle, .search-toggle, .lang-switch { box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .lang-thumb { background: var(--accent); box-shadow: none; }
   .lang-switch button[aria-pressed="true"] { color: var(--accent-ink); }
   .award-pill { background: #0d0a04; color: #e6bd5c; box-shadow: inset 0 0 0 1.5px rgba(230, 189, 92, .6); animation: none; }

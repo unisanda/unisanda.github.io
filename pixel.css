@@ -129,7 +129,7 @@
 
 /* ---------- the bar on every page ---------- */
 
-.page-sq, .theme-toggle, .search-toggle, .lang-switch, .award-pill {
+.theme-toggle, .search-toggle, .lang-switch, .award-pill {
   isolation: isolate;
   border: 0;
   border-radius: 0;
@@ -139,7 +139,7 @@
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-.page-sq::before, .theme-toggle::before, .search-toggle::before, .lang-switch::before, .award-pill::before {
+.theme-toggle::before, .search-toggle::before, .lang-switch::before, .award-pill::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -154,27 +154,14 @@
   transform: none;
   transition: background-color .2s;
 }
-.page-sq svg, .search-toggle svg, .theme-toggle svg { width: 24px; height: 24px; }
-.page-sq svg { transition: transform .2s; }
+.mi svg, .search-toggle svg, .theme-toggle svg { width: 24px; height: 24px; }
 
-/* the page on screen: a white outline and a lit face */
-.page-sq[aria-current] { border: 0; background: var(--ink); }
-.page-sq[aria-current]::before { background: #8a3a4c; }
-&[data-theme="paper"] .page-sq[aria-current]::before { background: #d3b3b2; }
-.page-sq[aria-current] svg { translate: none; }
 
-.pages-more { background: var(--px-line); color: var(--bg); }
-.pages-more::before { background: var(--ink); box-shadow: inset 0 -3px 0 rgba(90, 37, 48, .3); }
-.pages-more::after { display: none; }
-.pages-more svg { animation: px-hop 1.6s steps(1) 3s infinite; }
-.pages.is-open .pages-more svg { animation: none; }
 
 @media (hover: hover) {
-  a.page-sq:hover, .pages-more:hover { transform: translateY(-3px); background: var(--px-line); color: var(--bg); }
-  a.page-sq:hover::before, .pages-more:hover::before { background: var(--ink); }
   .theme-toggle:hover, .search-toggle:hover { transform: translateY(-2px); }
 }
-.page-sq:focus-visible, .theme-toggle:focus-visible, .search-toggle:focus-visible, .award-pill:focus-visible { outline: none; background: #f5c044; }
+.theme-toggle:focus-visible, .search-toggle:focus-visible, .award-pill:focus-visible { outline: none; background: #f5c044; }
 
 .lang-switch { padding: 5px; }
 .lang-switch button { width: 41px; height: 34px; border-radius: 0; }
@@ -196,7 +183,26 @@
 .award-pill .award-cup { width: 24px; height: 24px; color: #5a2530; }
 .award-live i { border-radius: 0; animation: px-blink 1.2s steps(1) infinite; }
 
-/* the list under the arrow */
+/* the pages menu: straight edges and the black outline */
+& {
+  --mn-bg: linear-gradient(180deg, #5d2735, #35121c);
+  --mn-dock: #471c27;
+  --mn-r: 0px;
+  --mn-ri: 0px;
+  --mn-notch: 0px;
+  --mn-on: #ffffff;
+  --mn-shadow: inset 0 4px 0 rgba(255, 225, 232, .16), inset 0 -5px 0 rgba(15, 3, 6, .4), 4px 0 0 var(--px-line), -4px 0 0 var(--px-line), 0 4px 0 var(--px-line), 0 -4px 0 var(--px-line);
+}
+.mn-edge { inset-block: 0; width: 4px; }
+.mi[aria-current] { box-shadow: inset 0 -4px 0 rgba(90, 37, 48, .3); }
+@media (max-width: 1179px) {
+  .mn-bar { border-radius: 0; }
+  .mi[aria-current] { box-shadow: none; }
+  .mi::before { border-radius: 0; clip-path: var(--cut-s); box-shadow: inset 0 -4px 0 rgba(90, 37, 48, .3); }
+  .menu { inset-inline: 16px; }
+}
+
+/* the list */
 .pages-list {
   border: 0;
   border-radius: 0;
@@ -210,9 +216,8 @@
 .pl-icon { border-radius: 0; box-shadow: inset 0 -3px 0 rgba(90, 37, 48, .3); }
 .pl-icon svg { width: 24px; height: 24px; }
 
-/* phones: nine narrow squares, so their icons are smaller */
+/* phones */
 @media (max-width: 640px) {
-  .page-sq svg { width: 18px; height: 18px; }
   .tile { min-height: 140px; }
   .tile .tile-text { margin-top: 8px; }
   &[data-theme] .tile.tile--wishlist { padding-bottom: 20px; }
@@ -224,7 +229,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pages-more svg, .award-live i { animation: none; }
+  .award-live i { animation: none; }
 }
 
 /* ==========================================================
@@ -358,5 +363,4 @@
 .ab-close { position: absolute; z-index: 6; top: 16px; inset-inline-end: 16px; width: 46px; height: 46px; }
 }
 
-@keyframes px-hop { 0%, 40%, 80%, 100% { translate: 0 0; } 20%, 60% { translate: 0 3px; } }
 @keyframes px-blink { 50% { opacity: .25; } }
