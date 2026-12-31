@@ -1,7 +1,7 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2026-12",
-  "updated": "2026-12-31T15:32:21.431Z",
+  "updated": "2026-12-31T22:00:49.088Z",
   "games": [
     {
       "appid": 2694490,
@@ -126,24 +126,6 @@
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1752080/library_600x900_2x.jpg?t=1796336786",
       "url": "https://store.steampowered.com/app/1752080/",
       "rank": 6
-    },
-    {
-      "appid": 3764180,
-      "title": "Lone City",
-      "date": "2026-12-31",
-      "platforms": [
-        "pc"
-      ],
-      "players": [
-        "single"
-      ],
-      "arabic": false,
-      "dlc": false,
-      "gamePass": false,
-      "hot": true,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764180/17bf7ffbdaa68f1ee874e0e7b34133c58f4f9301/library_capsule_2x.jpg?t=1798574564",
-      "url": "https://store.steampowered.com/app/3764180/",
-      "rank": 7
     }
   ],
   "gamePassTitles": [

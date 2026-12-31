@@ -2,44 +2,8 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-30T23:50:47.007Z",
+  "updated": "2026-12-31T22:00:03.540Z",
   "items": [
-    {
-      "id": "gp-3922",
-      "title": "Another Crab's Treasure",
-      "type": "keep",
-      "kind": "game",
-      "store": "epic",
-      "storeLabel": "Epic Games",
-      "until": 1798761540000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 2999
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6b352b122c532.jpg",
-      "url": "https://www.gamerpower.com/open/another-crabs-treasure-epic-games-giveaway",
-      "published": 1798628670000,
-      "source": "gamerpower"
-    },
-    {
-      "id": "gp-3909",
-      "title": "Calico",
-      "type": "keep",
-      "kind": "game",
-      "store": "epic",
-      "storeLabel": "Mobile",
-      "until": 1798761540000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 1199
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6b2d4400c38b7.jpg",
-      "url": "https://www.gamerpower.com/open/calico-mobile-giveaway",
-      "published": 1798110802000,
-      "source": "gamerpower"
-    },
     {
       "id": "gp-3697",
       "title": "NIGHTBELL",
@@ -380,6 +344,42 @@
       "image": "https://www.gamerpower.com/offers/1b/626ffdf25e02f.jpg",
       "url": "https://www.gamerpower.com/open/will-glow-the-wisp-itchio",
       "published": 1796985524000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3924",
+      "title": "Mark of the Deep",
+      "type": "keep",
+      "kind": "game",
+      "store": "epic",
+      "storeLabel": "Mobile",
+      "until": 1799366340000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 1999
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b3683c6f3c55.jpg",
+      "url": "https://www.gamerpower.com/open/mark-of-the-deep-mobile-epic-games-giveaway",
+      "published": 1798716948000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3923",
+      "title": "PAYDAY 3",
+      "type": "keep",
+      "kind": "game",
+      "store": "epic",
+      "storeLabel": "Epic Games",
+      "until": 1799366340000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 2999
+      },
+      "image": "https://www.gamerpower.com/offers/1b/6b367c9252a53.jpg",
+      "url": "https://www.gamerpower.com/open/payday-3-epic-games-giveaway",
+      "published": 1798715174000,
       "source": "gamerpower"
     },
     {
