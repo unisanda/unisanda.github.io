@@ -79,7 +79,7 @@
     if (b) setLook(b.getAttribute('data-look-set'));
   });
 
-  /* ---------- pages menu: squares + list that opens downward ---------- */
+  /* ---------- pages menu: the list behind "More" / "Look" ---------- */
 
   var more = document.getElementById('pagesMore');
   var list = document.getElementById('pagesList');
@@ -87,9 +87,6 @@
   function setOpen(open) {
     more.setAttribute('aria-expanded', open ? 'true' : 'false');
     nav.classList.toggle('is-open', open);
-    var k = open ? 'pages.less' : 'pages.more';
-    more.setAttribute('aria-label', I.t(k));
-    more.title = I.t(k);
     if (open) {
       list.hidden = false;
       requestAnimationFrame(function () { list.classList.add('is-open'); });
@@ -105,20 +102,22 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); more.focus(); }
   });
-  I.onChange(function () { setOpen(nav.classList.contains('is-open')); }, true);
 
-  // light up the square of the page on screen (a review counts as My reviews)
+  // light up the page on screen (a review counts as My reviews); on phones
+  // "More" lights up for the pages that are behind it
   function markCurrent(url) {
     var here = keyOf(url);
+    var shown = false;
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       var on = a.href === ROOT ? here === ROOT : here.indexOf(a.href) === 0;
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (on && a.parentNode.classList.contains('mn-main')) shown = true;
     });
+    more.classList.toggle('is-here', !shown && NAV.pages.some(function (p) { return p.href && here.indexOf(ROOT + p.href) === 0; }));
   }
 
-  // Phones and tablets have the squares on a second row: it tucks away while
-  // scrolling down and comes back on scrolling up. (Computers show one row;
-  // styles.css ignores nav-tucked there.)
+  // Phones and tablets: the bar at the bottom gets lower (icons only) while
+  // scrolling down and grows back on scrolling up.
   var lastY = window.scrollY;
   function onScroll() {
     var y = Math.max(0, window.scrollY);

@@ -86,7 +86,7 @@
 
   /* ---------- buttons ---------- */
 
-  .page-sq, .theme-toggle, .search-toggle, .lang-switch, .look button, .up2-month,
+  .theme-toggle, .search-toggle, .lang-switch, .look button, .up2-month,
   .vt-jump-btn, .vt-due, .vt-banner, .mg-profile, .rv-back, .rv-btn, .rv-facts li, .live-more, .shelf-btn, .shelf-badge, .live-badge,
   .sec-badge, .mg-sec-icon, .search, .chip, .acc-tabs, .nav-btn, .platform, .status {
     border: 2.5px solid var(--ink);
@@ -97,13 +97,9 @@
   }
   .lang-switch { padding: 2.5px; }
   .lang-thumb { top: 2.5px; left: 2.5px; border-radius: 3px; box-shadow: none; }
-  .page-sq[aria-current], .chip.is-active, .chip.is-active:first-child { background: var(--red); color: #fff; }
+  .chip.is-active, .chip.is-active:first-child { background: var(--red); color: #fff; }
   .chip.is-active .chip-dot { background: #fff; }
   .chip-dot, .group-dot { background: var(--ink); box-shadow: none; }
-  .pages-more::after { display: none; }
-  @media (hover: hover) {
-    a.page-sq:hover, .pages-more:hover { background: var(--red); color: #fff; border-color: var(--ink); }
-  }
   :is(.vt-submit, .vt-change, .vt-cancel, .acct-follow, .ig-follow, .tt-follow, .mgw-btn, .wl-btn, .nf a) { border-radius: 5px; }
   .vt-submit, .mgw-btn, .mg-review, .nf a { background: var(--red); color: #fff; }
   .mg-review .mg-review-go { color: #fff; }
@@ -124,6 +120,20 @@
   .theme-toggle .icon-moon { opacity: 0; transform: scale(.4) rotate(-60deg); }
   &[data-theme="paper"] .theme-toggle .icon-sun { opacity: 0; transform: scale(.4) rotate(60deg); }
   &[data-theme="paper"] .theme-toggle .icon-moon { opacity: 1; transform: none; }
+
+  /* the pages menu: a panel with a red tab */
+  --mn-bg: var(--panel);
+  --mn-dock: var(--panel);
+  --mn-ink: var(--panel-ink);
+  --mn-item: color-mix(in srgb, var(--panel-ink) 10%, transparent);
+  --mn-on: var(--red);
+  --mn-on-ink: #ffffff;
+  --mn-r: 7px;
+  --mn-ri: 5px;
+  --mn-notch: 0px;
+  --mn-shadow: var(--panel-line);
+  .mn-edge { inset-block: 0; }
+  @media (max-width: 1179px) { .mn-bar { border-radius: 9px; } .mi::before { border-radius: 5px; } .menu { inset-inline: 15px; } }
 
   .nav-shade { background: linear-gradient(to bottom, var(--bg) 60%, transparent); }
   .nav-progress { background: var(--red); }

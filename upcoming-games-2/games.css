@@ -105,7 +105,7 @@
 .ring {
   --glow-color: var(--now-accent);
   position: relative;
-  width: 100vw;
+  width: calc(100vw - var(--side, 0px));
   padding: 6px 0;
   perspective: 1150px;
   perspective-origin: 50% 50%;
