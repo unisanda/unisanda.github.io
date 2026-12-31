@@ -10,6 +10,7 @@
   var grid = document.getElementById('grid');
   var title = document.getElementById('up2-title');
   var hero = document.getElementById('heroArt');
+  var page = window.UniPage;
 
   var PLATFORM = {
     switch: ['p-switch', 'Nintendo Switch'],
@@ -86,15 +87,16 @@
   var thisMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
   var heroes = data.heroes || {};
   var feedData = null;
-  // the months to choose from: this one and any later one with games
-  function months() {
+  // every month with games: the ones to come (with this one), and the past ones
+  function allMonths() {
     var seen = {};
-    data.games.concat((feedData && feedData.games) || []).forEach(function (g) {
-      var m = g.date.slice(0, 7);
-      if (m >= thisMonth) seen[m] = 1;
-    });
+    data.games.concat((feedData && feedData.games) || []).forEach(function (g) { seen[g.date.slice(0, 7)] = 1; });
+    ((feedData && feedData.past) || []).forEach(function (m) { seen[m] = 1; });
     return Object.keys(seen).sort();
   }
+  function isPast(m) { return m < thisMonth; }
+  function months() { return allMonths().filter(function (m) { return !isPast(m); }); }
+  function pastMonths() { return allMonths().filter(isPast).reverse(); }   // latest first
   var month = data.month >= thisMonth ? data.month : thisMonth;
 
   // the artwork is in games.js, so it can show at once instead of leaving an
@@ -124,36 +126,99 @@
     wait.done();
     feedData = feed;
     var list = months();
-    if (list.length && list.indexOf(month) === -1) month = list[0];
+    if (list.length && list.indexOf(month) === -1) month = home = list[0];
     show();
   }
 
+  // A past month's Steam games were saved in past/YYYY-MM.json when it ended
+  // (scripts/update-feeds.mjs). The file is fetched only if a visitor opens
+  // that month.
+  var saved = {};
+  function feedOf(m) {
+    if (!isPast(m)) return Promise.resolve(feedData);
+    if (!saved[m]) {
+      saved[m] = fetch('past/' + m + '.json').then(function (r) {
+        if (r.ok) return r.json();
+        if (r.status === 404) return null;
+        throw new Error(r.status);
+      }).catch(function () { delete saved[m]; return null; });
+    }
+    return saved[m];
+  }
+
   var tabs = document.getElementById('months');
+  var pastBox = document.getElementById('pastMonths');
+  var pastNote = document.getElementById('pastNote');
+  var pastTag = document.getElementById('pastTag');   // on the artwork
+  var home = month;                  // the month "Back to …" returns to
+  var pastOpen = false;
   var texts = function () {};
   function show() {
-    grid.innerHTML = '';
-    build(merge(feedData, month).games);
+    var m = month;
     drawTabs();
+    return feedOf(m).then(function (feed) {
+      if (m !== month || (page && page.left)) return;   // another month was chosen meanwhile
+      grid.innerHTML = '';
+      build(merge(feed, m).games);
+    });
+  }
+  function choose(m) {
+    if (m === month) return;
+    month = m;
+    if (!isPast(m)) { home = m; pastOpen = false; }
+    show();
+    var on = document.querySelector('.up2 .up2-month[aria-pressed="true"]');
+    if (on) on.focus({ preventScroll: true });
+  }
+  function monthButton(m, opts) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'up2-month';
+    b.setAttribute('aria-pressed', m === month ? 'true' : 'false');
+    b.textContent = I.fmtDate(parse(m + '-01'), opts);
+    b.addEventListener('click', function () { choose(m); });
+    return b;
   }
   function drawTabs() {
-    var list = months();
-    tabs.hidden = list.length < 2;
+    var next = months(), past = pastMonths();
+    tabs.hidden = next.length < 2 && !past.length;
     tabs.innerHTML = '';
-    if (tabs.hidden) return;
-    list.forEach(function (m) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'up2-month';
-      b.setAttribute('aria-pressed', m === month ? 'true' : 'false');
-      b.textContent = I.fmtDate(parse(m + '-01'), { month: 'long' });
-      b.addEventListener('click', function () {
-        if (m === month) return;
-        month = m;
-        show();
-        tabs.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    next.forEach(function (m) { tabs.appendChild(monthButton(m, { month: 'long' })); });
+
+    // "Past months" opens the list of months that are over
+    if (past.length) {
+      var t = document.createElement('button');
+      t.type = 'button';
+      t.className = 'up2-month up2-past-toggle';
+      t.setAttribute('aria-expanded', pastOpen ? 'true' : 'false');
+      t.setAttribute('aria-controls', 'pastMonths');
+      t.innerHTML = '<span></span><svg aria-hidden="true"><use href="#px-n-chev-down"/></svg>';
+      t.firstChild.textContent = I.t('up2.past');
+      t.addEventListener('click', function () {
+        pastOpen = !pastOpen;
+        t.setAttribute('aria-expanded', pastOpen ? 'true' : 'false');
+        pastBox.hidden = !pastOpen;
       });
-      tabs.appendChild(b);
-    });
+      tabs.appendChild(t);
+    }
+    pastBox.innerHTML = '';
+    pastBox.hidden = !past.length || !pastOpen;
+    past.forEach(function (m) { pastBox.appendChild(monthButton(m, { month: 'long', year: 'numeric' })); });
+
+    // a past month says so, right above its games
+    pastNote.innerHTML = '';
+    pastNote.hidden = pastTag.hidden = !isPast(month);
+    grid.classList.toggle('is-past', isPast(month));
+    if (isPast(month)) {
+      var tag = document.createElement('strong'), text = document.createElement('span'), back = document.createElement('button');
+      tag.textContent = I.t('up2.past.tag');
+      text.textContent = I.fmtDate(parse(month + '-01'), { month: 'long', year: 'numeric' }) + ' ' + I.t('up2.past.text');
+      back.type = 'button';
+      back.className = 'up2-back';
+      back.textContent = I.t('up2.past.back') + ' ' + I.fmtDate(parse(home + '-01'), { month: 'long' });
+      back.addEventListener('click', function () { choose(home); });
+      pastNote.append(tag, text, back);
+    }
   }
   fetch('steam.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -199,7 +264,7 @@
   texts = function () {
     var p = month.split('-');
     var first = new Date(+p[0], +p[1] - 1, 1);
-    title.textContent = I.t('up2.title') + ' ' + I.fmtDate(first, { month: 'long', year: 'numeric' });
+    title.textContent = I.t('up2.title') + ' ' + I.fmtDate(first, { month: 'long', year: 'numeric' }) + (isPast(month) ? ' (' + I.t('up2.past.tag') + ')' : '');
     // the round artwork is made by hand; a month without one shows the title
     // as text until an artwork is added to games.js
     var hasArt = !!heroes[month];

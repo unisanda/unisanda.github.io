@@ -14,11 +14,11 @@
 <link rel="icon" type="image/png" href="favicon.png.png">
 <link rel="apple-touch-icon" href="favicon.png.png">
 <link rel="preload" href="assets/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261231d">
-<link rel="stylesheet" href="pixel.css?v=20261231d">
-<link rel="stylesheet" href="manga.css?v=20261231d">
-<link rel="stylesheet" href="night.css?v=20261231d">
-<link rel="stylesheet" href="neon.css?v=20261231d">
+<link rel="stylesheet" href="styles.css?v=20270101a">
+<link rel="stylesheet" href="pixel.css?v=20270101a">
+<link rel="stylesheet" href="manga.css?v=20270101a">
+<link rel="stylesheet" href="night.css?v=20270101a">
+<link rel="stylesheet" href="neon.css?v=20270101a">
 <script>
   // Apply the saved background colour and language before first paint.
   try {
@@ -34,8 +34,8 @@
 </script>
 </head>
 <body>
-<script data-shared src="pixel-icons.js?v=20261231d"></script>
-<script data-shared src="nav.js?v=20261231d"></script>
+<script data-shared src="pixel-icons.js?v=20270101a"></script>
+<script data-shared src="nav.js?v=20270101a"></script>
 
 <!-- everything in #view is swapped when moving to another page (site.js) -->
 <div id="view">
@@ -245,6 +245,22 @@
             <svg aria-hidden="true"><use href="#px-arrow"/></svg>
           </a>
         </div>
+
+        <!-- Indie spotlight: posters from indie/games.js -->
+        <div class="tile tile--wide tile--games tile--indie">
+          <span class="mgw-head">
+            <svg class="tile-icon" aria-hidden="true"><use href="#px-indie"/></svg>
+            <span class="tile-text">
+              <span class="tile-label" data-i18n="nav.indie">Indie spotlight</span>
+              <span class="tile-sub" data-i18n="in.sub">Indie games worth a look</span>
+            </span>
+          </span>
+          <span class="mgw-shelf" id="indieShelf"></span>
+          <a class="mgw-btn" href="indie/">
+            <span data-i18n="in.view">See the spotlight</span>
+            <svg aria-hidden="true"><use href="#px-arrow"/></svg>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -282,17 +298,19 @@
 </div>
 
 <!-- data-shared: the same on every page, stays while moving between pages -->
-<script data-shared src="i18n.js?v=20261231d"></script>
-<script data-shared src="app.js?v=20261231d"></script>
-<script data-shared src="loader.js?v=20261231d"></script>
-<script data-shared src="vote/polls.js?v=20261231d"></script>
-<script data-shared src="site.js?v=20261231d"></script>
-<script src="tile-waves.js?v=20261231d"></script>
-<script src="my-games/games.js?v=20261231d"></script>
-<script src="my-games/shared.js?v=20261231d"></script>
-<script src="my-games/widget.js?v=20261231d"></script>
-<script src="home.js?v=20261231d"></script>
-<script src="about.js?v=20261231d"></script>
+<script data-shared src="i18n.js?v=20270101a"></script>
+<script data-shared src="app.js?v=20270101a"></script>
+<script data-shared src="loader.js?v=20270101a"></script>
+<script data-shared src="vote/polls.js?v=20270101a"></script>
+<script data-shared src="site.js?v=20270101a"></script>
+<script src="tile-waves.js?v=20270101a"></script>
+<script src="my-games/games.js?v=20270101a"></script>
+<script src="my-games/shared.js?v=20270101a"></script>
+<script src="my-games/widget.js?v=20270101a"></script>
+<script src="indie/games.js?v=20270101a"></script>
+<script src="indie/widget.js?v=20270101a"></script>
+<script src="home.js?v=20270101a"></script>
+<script src="about.js?v=20270101a"></script>
 <!-- Cloudflare Web Analytics (data-shared: loads once, also counts moves between pages) -->
 <script data-shared type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f732eb92e00b4c6bb7de75e04c071771"}'></script>
 </body>

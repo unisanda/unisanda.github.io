@@ -23,6 +23,8 @@
     { href: 'my-reviews/',     key: 'nav.reviews',  short: 'nav.reviews',    icon: 'star',     pill: true },
     { href: 'vote/',           key: 'nav.vote',     short: 'nav.vote',       icon: 'trophy',   dock: 'nav.d.vote',     pill: true }
   ];
+  // pages that are not in the menu, but open without a reload like the others
+  var EXTRA = [{ href: 'indie/', key: 'nav.indie' }];
 
   var me = document.currentScript;
   var root = new URL('./', me.src).href;      // the site's home address
@@ -154,5 +156,5 @@
   }
 
   window.UniPage = newPage();
-  window.UniNav = { root: root, pages: PAGES, version: me.src, newPage: newPage };
+  window.UniNav = { root: root, pages: PAGES, extra: EXTRA, version: me.src, newPage: newPage };
 })();

@@ -2065,6 +2065,17 @@ html[dir="rtl"] .tile--games:hover .mgw-btn svg { transform: translate(-2px, -2p
   html[dir="rtl"] .mgw-btn { padding-inline: 16px; }
 }
 
+/* the Indie spotlight block: built like the My games tile, a little lower */
+.tile--indie { --c1: #57b873; --c2: #bdeec9; --icon: #7ddc97; min-height: 124px; cursor: pointer; }
+:root[data-theme="maroon"] .tile--indie { --icon: #1f7a3c; }
+.tile--indie .mgw-head { flex-basis: 380px; }
+.tile--indie .mgw-shelf { align-items: center; }
+.tile--indie .mgc { height: 96px; }
+.in-soon { padding: 9px 16px 8px; border: 1.5px dashed currentColor; border-radius: 999px; font-size: 14px; font-weight: 700; text-align: center; opacity: .8; }
+@media (max-width: 640px) {
+  .tile--indie .mgw-shelf { justify-content: flex-start; }
+}
+
 /* ==========================================================
    Unisanda loader (loader.js): the unicorn logo with lightning
    striking around it, one bolt after another, and "Loading…"

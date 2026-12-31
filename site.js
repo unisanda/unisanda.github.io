@@ -296,7 +296,7 @@
   function ours(url) {               // a page this script can swap in
     var k = keyOf(url);
     if (k === ROOT) return true;
-    return NAV.pages.some(function (p) { return p.href && k.indexOf(ROOT + p.href) === 0; }) && /\/$/.test(k);
+    return NAV.pages.concat(NAV.extra).some(function (p) { return p.href && k.indexOf(ROOT + p.href) === 0; }) && /\/$/.test(k);
   }
 
   function text(url) {

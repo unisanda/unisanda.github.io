@@ -2,8 +2,9 @@
   Upcoming games — layout test 2 (static grid, like the social posts)
 
   month      YYYY-MM: the month the page opens on. The buttons under the
-             artwork switch to the other months in the list; a month that
-             is over disappears by itself.
+             artwork switch to the other months in the list. A month that
+             is over moves to "Past months" by itself: keep its games and
+             its artwork here.
   heroes     the round artwork at the top, one per month
   games      one entry per game, any order (the page sorts by date):
     title      game name
@@ -27,7 +28,8 @@
   The page also loads steam.json (refreshed hourly by a GitHub Action):
   the month's 12 most popular Steam games, with Arabic support, player
   modes and the consoles each one is also on. Games listed here win over
-  the same game from Steam.
+  the same game from Steam. When a month ends, its Steam games are saved in
+  past/YYYY-MM.json, which is loaded only when a visitor opens that month.
 
   Games, dates, platforms and badges follow Unisanda's December 2026 and
   January 2027 posts, except the ones marked "added" below.
