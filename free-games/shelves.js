@@ -211,13 +211,14 @@
     var dt = Math.min(64, now - last) / 16.667;
     last = now;
     rows.forEach(function (row) {
+      if (!row.visible) return;    // waits at its first games until it is on screen
       if (!row.dragging) {
         var base = autoVel(row);
         var f = Math.pow(FRICTION, dt);
         row.vel = base + (row.vel - base) * f;
         row.offset += row.vel * dt;
       }
-      if (row.visible) render(row);
+      render(row);
     });
     raf = requestAnimationFrame(frame);
   }
@@ -369,8 +370,8 @@
 
   rows.forEach(function (row) {
     layout(row);
-    // start each row a little shifted so they don't line up
-    row.offset = -row.pitch * 0.35 * (rows.indexOf(row) + 1);
+    // start with the first game in view, each row a little shifted so they don't line up
+    row.offset = row.pitch * (1.32 - 0.1 * rows.indexOf(row));
     render(row);
   });
 

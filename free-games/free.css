@@ -7,6 +7,7 @@
   --fcard-w: clamp(140px, 13vw, 200px);
   --tag-free: #4ade80;
   --tag-plus: #ffcc33;
+  --tag-extra: #7cc8ff;
   --tag-gamepass: #7ed957;
 }
 
@@ -264,6 +265,7 @@
 
 .fcard--free     { --tag-color: var(--tag-free); }
 .fcard--plus     { --tag-color: var(--tag-plus); }
+.fcard--extra    { --tag-color: var(--tag-extra); }
 .fcard--gamepass { --tag-color: var(--tag-gamepass); }
 
 /* ---------- footer note ---------- */

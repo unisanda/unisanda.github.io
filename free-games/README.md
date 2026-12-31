@@ -6,18 +6,15 @@ The background and colour switch come from `../styles.css` and `../app.js`.
 
 ## Changing the games
 
-Edit `data.js`. Each shelf has a title, an icon, a subtitle and a list of games; each game has a title, a poster (600×900), a tag (`free`, `plus` or `gamepass`, which sets the badge colour), the badge text, an optional small note and a link.
+Edit `data.js`. Each shelf has a title, an icon, a subtitle and a list of games; each game has a title, a poster (600×900), a tag (`free`, `plus`, `extra` or `gamepass`, which sets the badge colour), the badge text, an optional small note and a link.
 
-## Sources (checked 21 November 2026)
+## Sources
 
-- PC: Steam lists ROB RUN, Palia, Heartopia, AION 2 and Marvel Rivals as free to play.
-- PlayStation Plus monthly games for November 2026, claimable 3–30 November: Dead Island 2, Tomb Raider IV–VI Remastered and Monster Train 2 (gg.deals, PlayStation LifeStyle, TheGamer).
-- Xbox Game Pass: High On Life 2 joined Game Pass Premium on 18 November; Arkheron arrives day one on 27 November and Gravhounds joined on 2 November, both as Game Preview (Pure Xbox, Game Rant, Windows Report).
-- Free to play on consoles: Marvel Rivals, Call of Duty: Warzone and Halo Infinite multiplayer.
+What was checked, when and where is written at the top of `data.js`.
 
 ## Posters
 
-All artwork belongs to its publishers. Steam library art for Palia, Marvel Rivals, Dead Island 2, Tomb Raider IV–VI Remastered, Monster Train 2, Halo Infinite and Call of Duty: Warzone. ROB RUN, Heartopia, AION 2, High On Life 2 and Gravhounds have no portrait art at Steam's standard path, so their posters are cropped Steam screenshots. Arkheron reuses the poster from `../upcoming-games/posters/`.
+All artwork belongs to its publishers. Steam library art, except Astro Bot and Ghost of Yōtei Legends (cover art from Wikipedia, not on Steam). AION 2 is a cropped Steam screenshot. The dated Game Pass games reuse the posters in `../upcoming-games/posters/`.
 
 ## Free for a limited time (live)
 
