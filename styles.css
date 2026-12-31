@@ -362,8 +362,10 @@ body {
 .grid .tile:nth-child(8) { animation-delay: .40s; }
 .grid .tile:nth-child(9) { animation-delay: .45s; }
 
+/* The tiles stay solid while they slide in: a see-through tile shows the dark
+   page behind it, and the last ones (Email) looked dark until they arrived. */
 @keyframes tile-in {
-  from { opacity: 0; transform: translateY(22px) scale(.97); }
+  from { transform: translateY(22px) scale(.97); }
 }
 
 .tile--wide { grid-column: span 2; }
@@ -439,7 +441,7 @@ body {
 .tile-label {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(21px, 2.35vw, 40px);
+  font-size: clamp(21px, calc((100vw - var(--side)) * .0235), 40px);   /* follows the tile, not the window: the side bar takes room */
   line-height: 1;
   letter-spacing: .02em;
   text-transform: uppercase;
@@ -785,6 +787,15 @@ html[dir="rtl"] .tile-arrow { scale: -1 1; }
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+
+/* the longest name: a little smaller, and it may take a second line (for
+   example while the display font is missing) instead of being cut */
+@media (min-width: 641px) {
+  .tile--x .tile-label { font-size: clamp(19px, calc((100vw - var(--side)) * .022), 38px); white-space: normal; }
+}
+@media (min-width: 641px) and (max-width: 1020px) {
+  .tile--x .tile-label { font-size: clamp(18px, 2.85vw, 28px); }
 }
 
 @media (hover: none) {
