@@ -22,5 +22,11 @@
 */
 window.INDIE_SPOTLIGHT = {
   games: [
+    {
+      title: 'Duck Side of the Moon', developer: 'Starbrew Games', platforms: ['pc'], poster: 'posters/duck-side-of-the-moon.jpg',
+      note: 'A cozy space adventure where Doug, an overworked duck astronaut, explores a strange side of the galaxy at his own pace, crafts gadgets, and makes his spaceship a home.',
+      note_ar: 'مغامرة فضائية هادئة تلعب فيها بدور Doug، بطة رائد فضاء مرهقة من العمل، تستكشف جهة غريبة من المجرة على مهلها، وتصنع أدوات، وتحوّل سفينتها إلى بيت.',
+      url: 'https://store.steampowered.com/app/2959770/', link: 'store'
+    }
   ]
 };

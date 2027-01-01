@@ -21,7 +21,7 @@
       return '<li class="in-item"><article class="in-card rv-body" style="--i:' + i + '">' +
         '<img class="in-poster" src="' + esc(g.poster) + '" alt="" width="600" height="900" loading="lazy" decoding="async">' +
         '<div class="in-text">' +
-          '<h2 class="in-name" dir="auto">' + esc(g.title) + '</h2>' +
+          '<h2 class="in-name"><bdi>' + esc(g.title) + '</bdi></h2>' +
           '<p class="in-dev">' + esc(I.t('in.by')) + ' <bdi>' + esc(g.developer) + '</bdi></p>' +
           '<p class="in-platforms">' + (g.platforms || []).map(function (p) {
             var x = PLATFORM[p];
