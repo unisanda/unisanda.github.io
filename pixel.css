@@ -202,6 +202,11 @@
   .menu { inset-inline: 16px; }
 }
 
+/* partners: straight edges and the black outline */
+.pt-logo { border: 0; border-radius: 0; box-shadow: 0 0 0 3px var(--px-line), inset 0 -4px 0 rgba(20, 4, 8, .25); }
+.pt-plate, .pt-item, .pt-tags span { border-radius: 0; }
+.pt-all { border: 0; border-radius: 0; box-shadow: 0 0 0 3px var(--px-line); }
+
 /* the list */
 .pages-list {
   border: 0;

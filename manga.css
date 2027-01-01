@@ -135,6 +135,12 @@
   .mn-edge { inset-block: 0; }
   @media (max-width: 1179px) { .mn-bar { border-radius: 9px; } .mi::before { border-radius: 5px; } .menu { inset-inline: 15px; } }
 
+  /* partners */
+  .pt-logo { border: 0; border-radius: 6px; background: var(--panel); color: var(--panel-ink); box-shadow: var(--panel-line); }
+  .pt-plate, .pt-item { border-radius: 5px; }
+  .pt-tags span { border-radius: 4px; }
+  .pt-row { gap: 18px; }
+
   .nav-shade { background: linear-gradient(to bottom, var(--bg) 60%, transparent); }
   .nav-progress { background: var(--red); }
   .pages-list { margin: 3px; border: 0; border-radius: 6px; background: var(--panel); box-shadow: var(--panel-line); -webkit-backdrop-filter: none; backdrop-filter: none; }

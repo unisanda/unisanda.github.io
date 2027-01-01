@@ -1680,7 +1680,7 @@ html[lang="ar"] .ab-intro, html[lang="ar"] .ab-goal p { font-size: 16px; }
   html[dir="rtl"] .mi[aria-current]::after { background: radial-gradient(circle at 100% 100%, transparent calc(var(--mn-notch) - .5px), var(--mn-on) var(--mn-notch)); }
 }
 /* low windows: a tighter bar */
-@media (min-width: 1180px) and (max-height: 640px) {
+@media (min-width: 1180px) and (max-height: 710px) {
   .mn-bar { padding-top: 84px; }
   .mn-row { gap: 3px; }
   .mi { height: 40px; }
@@ -1735,6 +1735,11 @@ html[lang="ar"] .ab-intro, html[lang="ar"] .ab-goal p { font-size: 16px; }
   max-height: calc(100dvh - 170px);
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+/* phones: nine pages and the looks fit without scrolling */
+@media (max-width: 1179px) {
+  .menu .pages-list ul { gap: 2px; }
+  .menu .pl-item { padding-block: 5px; }
 }
 /* computers: every page is already in the bar, so only the looks are left */
 @media (min-width: 1180px) {
@@ -2075,6 +2080,38 @@ html[dir="rtl"] .tile--games:hover .mgw-btn svg { transform: translate(-2px, -2p
 @media (max-width: 640px) {
   .tile--indie .mgw-shelf { justify-content: flex-start; }
 }
+
+/* ==========================================================
+   Partners (partners/): the logo plates, and the home page block.
+   A logo sits on its own light or dark plate in every look, so it always
+   reads; a partner without a logo shows its name instead.
+   ========================================================== */
+
+.pt-plate { display: grid; place-items: center; overflow: hidden; border-radius: 16px; font-family: var(--font-display); font-weight: 400; line-height: 1.1; text-align: center; }
+.pt-plate--light { background: #fbf8f8; }
+.pt-plate--dark { background: #17090d; }
+.pt-plate img { display: block; max-width: 78%; max-height: 62%; width: auto; height: auto; object-fit: contain; }
+.pt-plate img[src$=".svg"] { width: 78%; height: 62%; }
+.pt-plate--name { padding: 8px 12px; overflow-wrap: break-word; }
+
+.pt-home { margin-top: clamp(30px, 5vh, 48px); text-align: center; }
+.pt-home[hidden] { display: none; }
+.pt-home .section-title { padding: 0; text-align: center; opacity: 1; }
+.pt-row { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 14px; margin: 16px 0 18px; padding: 0; list-style: none; }
+.pt-logo { display: block; border: 1px solid var(--glass-line); border-radius: 18px; background: var(--glass); color: var(--ink); text-decoration: none; transition: translate .3s var(--ease), border-color .2s; }
+.pt-logo .pt-plate { height: 96px; font-size: clamp(17px, 1.9vw, 25px); }
+.pt-logo:hover { translate: 0 -3px; border-color: var(--ink); }
+.pt-logo:focus-visible, .pt-all:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pt-all { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 20px; border: 1px solid var(--glass-line); border-radius: 999px; background: var(--glass); color: var(--ink); font-size: 15px; font-weight: 800; text-decoration: none; }
+.pt-all:hover { background: var(--ink); color: var(--bg); }
+.pt-all svg { width: 14px; height: 14px; }
+html[dir="rtl"] .pt-all svg { scale: -1 1; }
+@media (max-width: 760px) {
+  /* three in a row where they fit, else two */
+  .pt-row { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; }
+  .pt-logo .pt-plate { height: 84px; padding-inline: 6px; font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .pt-logo { transition: none; } }
 
 /* ==========================================================
    Unisanda loader (loader.js): the unicorn logo with lightning

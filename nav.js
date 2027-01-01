@@ -21,6 +21,7 @@
     { href: 'accounts/',       key: 'nav.accounts', short: 'nav.s.accounts', icon: 'users',    pill: true },
     { href: 'my-games/',       key: 'nav.mygames',  short: 'nav.mygames',    icon: 'gamepad',  pill: true },
     { href: 'my-reviews/',     key: 'nav.reviews',  short: 'nav.reviews',    icon: 'star',     pill: true },
+    { href: 'partners/',       key: 'nav.partners', short: 'nav.s.partners', icon: 'handshake', pill: true },
     { href: 'vote/',           key: 'nav.vote',     short: 'nav.vote',       icon: 'trophy',   dock: 'nav.d.vote',     pill: true }
   ];
   // pages that are not in the menu, but open without a reload like the others

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="maroon" data-look="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="pt.doc">Partners &amp; Collaborations — Unisanda</title>
+<meta name="description" content="The studios, publishers and PR agencies Unisanda has worked with.">
+<meta name="theme-color" content="#5a2530">
+<link rel="icon" type="image/png" href="../favicon.png.png">
+<link rel="preload" href="../assets/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css?v=20270101c">
+<link rel="stylesheet" href="../pixel.css?v=20270101c">
+<link rel="stylesheet" href="../manga.css?v=20270101c">
+<link rel="stylesheet" href="../night.css?v=20270101c">
+<link rel="stylesheet" href="../neon.css?v=20270101c">
+<link rel="stylesheet" data-page href="partners.css?v=20270101c">
+<script>
+  // Apply the saved background colour and language before first paint.
+  try {
+    var look = localStorage.getItem('uni-look');
+    if (/^(pixel|manga|night|neon)$/.test(look)) document.documentElement.dataset.look = look;
+    var t = localStorage.getItem(/^(manga|night|neon)$/.test(look) ? 'uni-theme-' + look : 'uni-theme');
+    if (t === 'paper' || t === 'maroon') document.documentElement.dataset.theme = t;
+    if (localStorage.getItem('uni-lang') === 'ar') {
+      document.documentElement.lang = 'ar';
+      document.documentElement.dir = 'rtl';
+    }
+  } catch (e) {}
+</script>
+</head>
+<body class="pt-page">
+<script data-shared src="../pixel-icons.js?v=20270101c"></script>
+<script data-shared src="../nav.js?v=20270101c"></script>
+
+<!-- everything in #view is swapped when moving to another page (site.js) -->
+<div id="view">
+<main class="pt-main">
+  <header class="rv-head">
+    <h1 class="rv-h1" data-i18n="nav.partners">Partners &amp; collaborations</h1>
+    <p class="pt-intro" data-i18n="pt.intro">The studios, publishers and PR agencies I have worked with through UNISANDA.</p>
+  </header>
+  <!-- the cards come from partners.js -->
+  <ul class="pt-grid" id="ptGrid"></ul>
+  <p class="pt-contact">
+    <a class="acct-follow" href="mailto:mohd@unisanda.com"><svg aria-hidden="true"><use href="#px-mail"/></svg><span data-i18n="pt.contact">Contact me to collaborate</span></a>
+    <bdi>mohd@unisanda.com</bdi>
+  </p>
+</main>
+</div>
+
+<!-- data-shared: the same on every page, stays while moving between pages -->
+<script data-shared src="../i18n.js?v=20270101c"></script>
+<script data-shared src="../app.js?v=20270101c"></script>
+<script data-shared src="../loader.js?v=20270101c"></script>
+<script data-shared src="../vote/polls.js?v=20270101c"></script>
+<script data-shared src="../site.js?v=20270101c"></script>
+<script src="partners.js?v=20270101c"></script>
+<script src="shared.js?v=20270101c"></script>
+<script src="page.js?v=20270101c"></script>
+<!-- Cloudflare Web Analytics (data-shared: loads once, also counts moves between pages) -->
+<script data-shared type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f732eb92e00b4c6bb7de75e04c071771"}'></script>
+</body>
+</html>
