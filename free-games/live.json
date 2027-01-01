@@ -2,98 +2,8 @@
   "sources": [
     "GamerPower"
   ],
-  "updated": "2026-12-31T22:00:03.540Z",
+  "updated": "2027-01-01T02:57:43.950Z",
   "items": [
-    {
-      "id": "gp-3697",
-      "title": "NIGHTBELL",
-      "type": "keep",
-      "kind": "game",
-      "store": "itch",
-      "storeLabel": "Itch.io",
-      "until": 1798761540000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 399
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6a456f543d3c9.jpg",
-      "url": "https://www.gamerpower.com/open/nightbell-itch-io-giveaway",
-      "published": 1798040980000,
-      "source": "gamerpower"
-    },
-    {
-      "id": "gp-3676",
-      "title": "Dire Echo",
-      "type": "keep",
-      "kind": "game",
-      "store": "itch",
-      "storeLabel": "itchio",
-      "until": 1798761540000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 599
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6a27eafa35794.jpg",
-      "url": "https://www.gamerpower.com/open/dire-echo-itchio-giveaway",
-      "published": 1798037599000,
-      "source": "gamerpower"
-    },
-    {
-      "id": "gp-3886",
-      "title": "Bunnyhop",
-      "type": "keep",
-      "kind": "game",
-      "store": "epic",
-      "storeLabel": "Epic Games",
-      "until": 1798761540000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 499
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6b207153c5fa5.jpg",
-      "url": "https://www.gamerpower.com/open/bunnyhop-epic-games-giveaway",
-      "published": 1797270651000,
-      "source": "gamerpower"
-    },
-    {
-      "id": "gp-3861",
-      "title": "Rulebound",
-      "type": "keep",
-      "kind": "game",
-      "store": "itch",
-      "storeLabel": "itch.io",
-      "until": 1798761540000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 699
-      },
-      "image": "https://www.gamerpower.com/offers/1b/6b0a0de4276dc.jpg",
-      "url": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway",
-      "published": 1795803028000,
-      "source": "gamerpower"
-    },
-    {
-      "id": "gp-3096",
-      "title": "Madness Inside",
-      "type": "keep",
-      "kind": "game",
-      "store": "itch",
-      "storeLabel": "itch.io",
-      "until": 1798761599000,
-      "untilPrecision": "day",
-      "price": {
-        "currency": "USD",
-        "old": 699
-      },
-      "image": "https://www.gamerpower.com/offers/1b/67c76007697b3.jpg",
-      "url": "https://www.gamerpower.com/open/madness-inside-itch-io-giveaway",
-      "published": 1798016623000,
-      "source": "gamerpower"
-    },
     {
       "id": "gp-3913",
       "title": "Hotdog Killer",
@@ -434,6 +344,24 @@
       "image": "https://www.gamerpower.com/offers/1b/6b319c067c7f1.jpg",
       "url": "https://www.gamerpower.com/open/two-skateboards-driving-simulator-epic-games-giveaway",
       "published": 1798395892000,
+      "source": "gamerpower"
+    },
+    {
+      "id": "gp-3096",
+      "title": "Madness Inside",
+      "type": "keep",
+      "kind": "game",
+      "store": "itch",
+      "storeLabel": "itch.io",
+      "until": 1830297599000,
+      "untilPrecision": "day",
+      "price": {
+        "currency": "USD",
+        "old": 699
+      },
+      "image": "https://www.gamerpower.com/offers/1b/67c76007697b3.jpg",
+      "url": "https://www.gamerpower.com/open/madness-inside-itch-io-giveaway",
+      "published": 1798016623000,
       "source": "gamerpower"
     },
     {

@@ -1,51 +1,40 @@
 {
   "source": "Steam store (IStoreQueryService/Query)",
-  "month": "2026-12",
-  "updated": "2026-12-31T22:00:03.336Z",
+  "month": "2027-01",
+  "updated": "2027-01-01T02:57:43.809Z",
   "games": [
     {
-      "appid": 2694490,
-      "title": "Path of Exile 2",
-      "date": "2026-12-11",
+      "appid": 1846700,
+      "title": "Witchbrook",
+      "date": "2027-01-28",
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/c7c5fdc822e3dcb4cc39faf79d90d2d7d9a8834e/library_capsule_2x.jpg?t=1797984923",
-      "url": "https://store.steampowered.com/app/2694490/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1846700/7ff8df9d2f9dd858d43888de7662aaae58922688/library_capsule_2x.jpg?t=1795105957",
+      "url": "https://store.steampowered.com/app/1846700/",
       "rank": 1
     },
     {
-      "appid": 2272360,
-      "title": "Warhammer 40,000: Dawn of War IV",
-      "date": "2026-12-03",
+      "appid": 5072600,
+      "title": "Family Time",
+      "date": "2027-01-20",
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/c7dfb77d135e6da1b8a392af39b4272c59b1162a/library_capsule_2x.jpg?t=1797861289",
-      "url": "https://store.steampowered.com/app/2272360/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5072600/ed41d7473b483cd84755c7c8e4e90ace55cbedd8/library_capsule_2x.jpg?t=1798746345",
+      "url": "https://store.steampowered.com/app/5072600/",
       "rank": 2
     },
     {
-      "appid": 5275590,
-      "title": "Dirt Town",
-      "date": "2026-12-04",
+      "appid": 4814120,
+      "title": "ANANTA",
+      "date": "2027-01-15",
       "platforms": [
         "pc"
       ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/6ce1124c96cfa948c053162ce696a2e89cb3a71d/library_capsule_2x.jpg?t=1797984112",
-      "url": "https://store.steampowered.com/app/5275590/",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4814120/f610b5bd66222fc1bfad97a46a3f03933d35c382/library_capsule_2x.jpg?t=1798443062",
+      "url": "https://store.steampowered.com/app/4814120/",
       "rank": 3
-    },
-    {
-      "appid": 5246700,
-      "title": "Defilade",
-      "date": "2026-12-15",
-      "platforms": [
-        "pc"
-      ],
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5246700/97e21636c08765a32f7e97479aaab92393251d79/library_capsule_2x.jpg?t=1797346593",
-      "url": "https://store.steampowered.com/app/5246700/",
-      "rank": 4
     }
   ]
 }
