@@ -1,8 +1,28 @@
 {
   "source": "Steam + PlayStation / Microsoft / Nintendo store search + Game Pass catalog",
   "month": "2027-01",
-  "updated": "2027-01-01T03:00:42.314Z",
+  "updated": "2027-01-02T15:38:46.803Z",
   "games": [
+    {
+      "appid": 5402540,
+      "title": "UNFIT",
+      "date": "2027-01-01",
+      "platforms": [
+        "pc"
+      ],
+      "players": [
+        "single",
+        "multi",
+        "coop"
+      ],
+      "arabic": true,
+      "dlc": false,
+      "gamePass": false,
+      "hot": true,
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5402540/58156a19d6078cfdd1613dc3ac96a34f529e9f79/library_capsule_2x.jpg?t=1798793962",
+      "url": "https://store.steampowered.com/app/5402540/",
+      "rank": 1
+    },
     {
       "appid": 1846700,
       "title": "Witchbrook",
@@ -23,7 +43,7 @@
       "hot": true,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1846700/7ff8df9d2f9dd858d43888de7662aaae58922688/library_capsule_2x.jpg?t=1795105957",
       "url": "https://store.steampowered.com/app/1846700/",
-      "rank": 1
+      "rank": 2
     },
     {
       "appid": 5072600,
@@ -41,7 +61,7 @@
       "hot": true,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5072600/ed41d7473b483cd84755c7c8e4e90ace55cbedd8/library_capsule_2x.jpg?t=1798746345",
       "url": "https://store.steampowered.com/app/5072600/",
-      "rank": 2
+      "rank": 3
     },
     {
       "appid": 4814120,
@@ -58,10 +78,10 @@
       "arabic": true,
       "dlc": false,
       "gamePass": false,
-      "hot": true,
+      "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4814120/f610b5bd66222fc1bfad97a46a3f03933d35c382/library_capsule_2x.jpg?t=1798443062",
       "url": "https://store.steampowered.com/app/4814120/",
-      "rank": 3
+      "rank": 4
     },
     {
       "appid": 2295170,
@@ -79,7 +99,7 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2295170/b16156ab24436ad83c2de5996ba5933a88dcfaaa/library_capsule_2x.jpg?t=1798657778",
       "url": "https://store.steampowered.com/app/2295170/",
-      "rank": 4
+      "rank": 5
     },
     {
       "appid": 4260840,
@@ -99,7 +119,7 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4260840/b0056b5de9974b7cb60ca7b73590567fdd182572/library_capsule_2x.jpg?t=1798102567",
       "url": "https://store.steampowered.com/app/4260840/",
-      "rank": 5
+      "rank": 6
     },
     {
       "appid": 3517740,
@@ -120,7 +140,7 @@
       "hot": false,
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3517740/39ecf1218cc991840b29b9437a77bbc54736b43c/library_capsule_2x.jpg?t=1797864676",
       "url": "https://store.steampowered.com/app/3517740/",
-      "rank": 6
+      "rank": 7
     }
   ],
   "gamePassTitles": [
